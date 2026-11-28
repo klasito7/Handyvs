@@ -93,6 +93,11 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
   text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,255,255,.08)}
 .brand b i{color:var(--orange);font-style:inherit}
 .brand small{font-size:9px}
+.eco{display:flex;align-items:center;gap:7px;font-size:10px}
+.eco .sl{width:38px;height:18px;border-radius:4px;background:#0d0e10;box-shadow:inset 0 2px 3px #000,0 1px 0 rgba(255,255,255,.06);position:relative}
+.eco .sl i{position:absolute;top:2px;left:2px;width:16px;height:14px;border-radius:3px;background:linear-gradient(180deg,#6a6f76,#3a3e43);transition:left .12s}
+.eco.on .sl i{left:20px;background:linear-gradient(180deg,#ffb15a,#e2700e);box-shadow:0 0 8px var(--orange)}
+.eco.on .silk{color:var(--orange)}
 
 /* ====== Parlante + PTT ====== */
 .grille{flex:1;min-height:150px;position:relative;border-radius:22px;display:flex;align-items:center;justify-content:center;
@@ -307,7 +312,7 @@ textarea{text-transform:none;font-size:12px}
         <div class="ln" id="l4"></div>
       </div>
     </div>
-    <div class="brand"><b>HANDY<i>VS</i></b><small class="silk">FM · 12K · AES-256</small></div>
+    <div class="brand"><b>HANDY<i>VS</i></b><button class="eco" id="kEcho" aria-label="Escuchar lo que mandé"><span class="sl"><i></i></span><span class="silk">ECO</span></button></div>
     <div class="grille" id="grille">
       <button id="ptt" aria-label="Hablar"><span class="ptt-ring" id="pttRing"></span><span id="pttLbl">PTT</span><small class="silk" id="pttSub">MANTENÉ</small></button>
     </div>
@@ -339,7 +344,7 @@ textarea{text-transform:none;font-size:12px}
 <!-- Hoja: tutorial -->
 <section class="sheet hidden" id="shHelp"><div class="sheet-in">
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title" id="tutTitle">TUTORIAL 1/6</div></div></div>
-  <div class="sheet-body"><div class="panel tpanel"><div class="tstep" data-step="0"><div class="tbig">PTT</div><div class="ttl">MANTENÉ PARA HABLAR</div><div class="help tx">Apretá el botón grande <b>PTT</b> y hablá. Soltalo para cortar: suena el "cambio" y los demás saben que terminaste. Si otro está hablando dice <b>OCUPADO</b>, como en un handy de verdad.</div></div><div class="tstep hidden" data-step="1"><div class="tbig">CH</div><div class="ttl">CANALES</div><div class="help tx">Cada canal es un grupo con código secreto (Familia, Amigos…). La perilla <b>CANAL</b> pasa de uno a otro y <b>VOL</b> sube el volumen. Para sumar gente: tecla <b>CANAL → INVITAR</b> y mandás el link por WhatsApp.</div></div><div class="tstep hidden" data-step="2"><div class="tbig">LCD</div><div class="ttl">LA PANTALLA</div><div class="help tx">Arriba: señal, TX (hablás) o RX (escuchás), hora y batería. Después el canal y cuántos hay conectados. En grande: <b>LISTO</b>, tu tiempo al aire o quién te habla, con su distancia. El LED se pone <b>rojo</b> al hablar y <b>verde</b> al escuchar.</div></div><div class="tstep hidden" data-step="3"><div class="tbig">KEYS</div><div class="ttl">LAS TECLAS</div><div class="help tx"><b>LLAMAR</b> le hace sonar un timbre a todos. <b>UBIC</b> elige cómo compartís tu ubicación. <b>MAPA</b> muestra dónde está cada uno. <b>CANAL</b>: quién está y lo último que se dijo. <b>LUZ</b> deja la pantalla prendida. <b>MENÚ</b>: todo lo demás.</div></div><div class="tstep hidden" data-step="4"><div class="tbig">✓</div><div class="ttl">VERIFICÁ A TU GENTE</div><div class="help tx">Cualquiera con el link puede entrar y ponerse cualquier nombre. Para estar seguro: tecla <b>CANAL</b>, tocá a la persona y comparen el número de 12 cifras (por teléfono o en persona). Si coincide, aparece <b>✓</b>. Si después alguien usa su nombre desde otro celu, aparece <b>!</b>.</div></div><div class="tstep hidden" data-step="5"><div class="tbig">ON</div><div class="ttl">PARA QUE TE LLEGUE</div><div class="help tx">La app tiene que estar <b>abierta</b> para escuchar: con el celu bloqueado no llega el audio. Si lo vas a dejar quieto, tocá <b>LUZ</b>. Agregala a la pantalla de inicio para usarla como app y en pantalla completa.</div></div></div><div class="tdots"><i data-d="0"></i><i data-d="1"></i><i data-d="2"></i><i data-d="3"></i><i data-d="4"></i><i data-d="5"></i></div></div>
+  <div class="sheet-body"><div class="panel tpanel"><div class="tstep" data-step="0"><div class="tbig">PTT</div><div class="ttl">MANTENÉ PARA HABLAR</div><div class="help tx">Apretá el botón grande <b>PTT</b> y hablá. Soltalo para cortar: suena el "cambio" y los demás saben que terminaste. Si otro está hablando dice <b>OCUPADO</b>, como en un handy de verdad.</div></div><div class="tstep hidden" data-step="1"><div class="tbig">CH</div><div class="ttl">CANALES</div><div class="help tx">Cada canal es un grupo con código secreto (Familia, Amigos…). La perilla <b>CANAL</b> pasa de uno a otro y <b>VOL</b> sube el volumen. Para sumar gente: tecla <b>CANAL → INVITAR</b> y mandás el link por WhatsApp.</div></div><div class="tstep hidden" data-step="2"><div class="tbig">LCD</div><div class="ttl">LA PANTALLA</div><div class="help tx">Arriba: señal, TX (hablás) o RX (escuchás), hora y batería. Después el canal y cuántos hay conectados. En grande: <b>LISTO</b>, tu tiempo al aire o quién te habla, con su distancia. El LED se pone <b>rojo</b> al hablar y <b>verde</b> al escuchar.</div></div><div class="tstep hidden" data-step="3"><div class="tbig">KEYS</div><div class="ttl">LAS TECLAS</div><div class="help tx"><b>LLAMAR</b> le hace sonar un timbre a todos. <b>UBIC</b> elige cómo compartís tu ubicación. <b>MAPA</b> muestra dónde está cada uno. <b>CANAL</b>: quién está y lo último que se dijo. <b>LUZ</b> deja la pantalla prendida. <b>MENÚ</b>: todo lo demás. El interruptor <b>ECO</b> (al lado del logo) repite lo que mandaste para que escuches cómo salió.</div></div><div class="tstep hidden" data-step="4"><div class="tbig">✓</div><div class="ttl">VERIFICÁ A TU GENTE</div><div class="help tx">Cualquiera con el link puede entrar y ponerse cualquier nombre. Para estar seguro: tecla <b>CANAL</b>, tocá a la persona y comparen el número de 12 cifras (por teléfono o en persona). Si coincide, aparece <b>✓</b>. Si después alguien usa su nombre desde otro celu, aparece <b>!</b>.</div></div><div class="tstep hidden" data-step="5"><div class="tbig">ON</div><div class="ttl">PARA QUE TE LLEGUE</div><div class="help tx">La app tiene que estar <b>abierta</b> para escuchar: con el celu bloqueado no llega el audio. Si lo vas a dejar quieto, tocá <b>LUZ</b>. Agregala a la pantalla de inicio para usarla como app y en pantalla completa.</div></div></div><div class="tdots"><i data-d="0"></i><i data-d="1"></i><i data-d="2"></i><i data-d="3"></i><i data-d="4"></i><i data-d="5"></i></div></div>
   <div class="sheet-foot">
     <button class="key" id="tutPrev"><svg><use href="#i-back"/></svg><span class="silk" id="tutPrevL">SALTAR</span></button>
     <button class="key orange" id="tutNext"><span id="tutNextL">SIGUIENTE ▶</span></button>
@@ -349,7 +354,7 @@ textarea{text-transform:none;font-size:12px}
 <!-- Hoja: preguntas -->
 <section class="sheet hidden" id="shFaq"><div class="sheet-in">
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title">PREGUNTAS</div></div></div>
-  <div class="sheet-body"><div class="panel"><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, en Safari. Para pantalla completa: Compartir → Agregar a inicio, y abrila desde ese ícono.</div></details></div></div>
+  <div class="sheet-body"><div class="panel"><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Puedo escuchar lo que mandé?</summary><div class="help tx">Sí: prendé el interruptor ECO al lado del logo HANDYVS. Al soltar el PTT se repite tu mensaje tal cual les llegó a los demás. También queda en CANAL como "VOS ▲" para escucharlo de nuevo.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, en Safari. Para pantalla completa: Compartir → Agregar a inicio, y abrila desde ese ícono.</div></details></div></div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
 
@@ -456,7 +461,7 @@ textarea{text-transform:none;font-size:12px}
       <div class="ph">08 · AYUDA</div>
       <div class="lseg"><button class="lbtn" id="oTut">TUTORIAL</button><button class="lbtn" id="oFaq">PREGUNTAS</button></div>
     </div>
-    <div class="help" style="text-align:center">HANDYVS V2.1 · hecho para los tuyos</div>
+    <div class="help" style="text-align:center">HANDYVS V2.2 · hecho para los tuyos</div>
   </div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
@@ -787,6 +792,7 @@ async function getMic(){
   mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true, channelCount:1 } });
   return mic;
 }
+function stopMic(){ clearTimeout(micStop); if (mic) mic.getTracks().forEach(t => t.stop()); mic = null; }
 function releaseMicSoon(){ clearTimeout(micStop); micStop = setTimeout(() => { if (tx) return; mic && mic.getTracks().forEach(t=>t.stop()); mic = null; }, 45000); }
 function packet(type, txid, seq, payload){
   const p = payload || new Uint8Array(0), out = new Uint8Array(13 + p.length);
@@ -865,10 +871,10 @@ function pttUp(){
     if (mu.length > RATE * 0.3) {
       const h = { uid:S.uid, n:S.name, c:S.color, t:me.start, dur: mu.length / RATE, mu, loc: S.loc !== 'off' ? sharedLoc : null, mine:true };
       addHist(h);
-      if (S.echo) setTimeout(() => { if (!tx && !rx.size) replayEntry(h, true); }, 450);
+      if (S.echo) setTimeout(() => { if (!tx && !rx.size) replayEntry(h, true); }, 600);
     }
   }
-  releaseMicSoon(); setLevel(0); setPtt(); renderStatus();
+  stopMic(); setLevel(0); setPtt(); renderStatus();
 }
 function fmtSec(s){ s = Math.floor(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
 
@@ -953,7 +959,7 @@ function replay(i){ const h = txHist[i]; if (h) replayEntry(h); }
 function replayEntry(h, echo){
   initAudio(); if (replaySrc) try { replaySrc.stop(); } catch(e){}
   const s = ctx.createBufferSource(); s.buffer = makeBuffer(muToF32(h.mu)); s.connect(rxIn); s.start(); replaySrc = s;
-  lcdMsg((echo ? 'ASI SALIO: ' : '▶ ') + (h.mine ? 'VOS' : h.n) + ' ' + fmtSec(h.dur), Math.max(2000, h.dur * 1000));
+  lcdMsg((echo ? 'ECO ▶ ' : '▶ ') + (h.mine ? 'VOS' : h.n) + ' ' + fmtSec(h.dur), Math.max(2000, h.dur * 1000));
 }
 
 /* ---------------- Timbre ---------------- */
@@ -1327,6 +1333,7 @@ function renderLocInfo(){
   $('#kLoc').classList.toggle('on', S.loc === 'live');
   renderLcd();
 }
+function renderEcho(){ const b = $('#kEcho'); if (b) b.classList.toggle('on', !!S.echo); }
 function renderWake(){ $('#kLight').classList.toggle('on', !!wakeLock); if (wakeLock) $('#lcd').classList.add('lit'); }
 
 function renderMembers(){
@@ -1504,7 +1511,8 @@ function bind(){
   $$('#oFxSeg button').forEach(b => b.onclick = () => { S.fx = b.dataset.v; save(); initAudio(); buildFx(); fillSettings(); demoFx(); });
   $$('#oLcd button').forEach(b => b.onclick = () => { S.lcd = b.dataset.v; save(); applyLcdColor(); fillSettings(); });
   $$('#oHist button').forEach(b => b.onclick = () => setHistMode(b.dataset.v));
-  $('#oEcho').onclick = () => { S.echo = !S.echo; save(); fillSettings(); };
+  $('#oEcho').onclick = () => { S.echo = !S.echo; save(); fillSettings(); renderEcho(); };
+  $('#kEcho').onclick = () => { initAudio(); S.echo = !S.echo; save(); renderEcho(); clickSnd(3000); lcdMsg(S.echo ? 'ECO ON: ESCUCHAS LO QUE MANDASTE' : 'ECO OFF', 2500); };
   $('#oHistDel').onclick = () => { if (!confirm('¿Borrar todas las transmisiones guardadas?')) return; txHist.length = 0; histClearDB(true); renderHistory(); toast('Historial borrado'); };
   $('#peerMap').onclick = () => { const u = peerUid; openSheet('shMap'); setTimeout(() => focusMember(u), 200); };
   $('#oVol').oninput = e => { S.vol = +e.target.value; save(); if (master) master.gain.value = S.vol; applyKnobs(); };
@@ -1585,7 +1593,7 @@ async function finishSetup(g, created){
 }
 async function openApp(code, booted){
   $('#device').classList.remove('hidden');
-  applyLcdColor(); applyKnobs(); sizeLcd();
+  applyLcdColor(); applyKnobs(); renderEcho(); sizeLcd();
   if (document.fonts) document.fonts.ready.then(sizeLcd);
   await initIdentity();
   bind(); startNet();

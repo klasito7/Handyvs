@@ -249,7 +249,10 @@ code{background:var(--panel2);padding:2px 6px;border-radius:6px;font-size:13px;w
       <div class="sec-title"><h3>Opciones</h3></div>
       <div class="card" style="padding:4px 12px">
         <div class="switch"><div><div>Tocar para hablar</div><div class="mut small">Un toque empieza, otro toque corta (manos libres)</div></div><button class="tgl" id="oToggle"></button></div>
-        <div class="switch"><div><div>Sonido de radio</div><div class="mut small">Filtro tipo handy y "cambio" al terminar</div></div><button class="tgl" id="oFx"></button></div>
+        <div class="switch"><div><div>Sonidos del handy</div><div class="mut small">Chirrido al apretar, "cambio" y ruido al soltar</div></div><button class="tgl" id="oChirp"></button></div>
+        <div style="padding:10px 2px"><div style="margin-bottom:8px">Filtro de voz</div>
+          <div class="seg" id="oFxSeg"><button data-v="off">Sin filtro</button><button data-v="soft">Suave</button><button data-v="real">Handy real</button></div>
+          <div class="mut small" style="margin-top:6px">"Handy real": voz finita y rasposa con estática de fondo, como un walkie de verdad.</div></div>
         <div class="switch"><div><div>Vibrar</div><div class="mut small">Cuando alguien empieza a hablar o te llama</div></div><button class="tgl" id="oVib"></button></div>
         <div class="switch"><div><div>Volumen de entrada</div></div><input type="range" id="oVol" min="0.3" max="2.5" step="0.1" style="width:140px;padding:0"></div>
       </div>
@@ -267,7 +270,7 @@ code{background:var(--panel2);padding:2px 6px;border-radius:6px;font-size:13px;w
           </div>
         </details>
       </div>
-      <div class="mut small" style="text-align:center;padding:18px 0 6px">Handyvs v1 · hecho para los tuyos</div>
+      <div class="mut small" style="text-align:center;padding:18px 0 6px">Handyvs v1.1 · hecho para los tuyos</div>
     </div>
   </main>
 
@@ -301,7 +304,7 @@ const DEFAULT_BROKERS = [
   'wss://test.mosquitto.org:8081/mqtt'
 ];
 const RATE = 12000;            // muestras por segundo de la voz (calidad handy)
-const CHUNK = RATE / 5;        // 200 ms por paquete
+const CHUNK = RATE / 10;       // 100 ms por paquete (menos demora)
 const MAX_TX = 90;             // segundos máximos por transmisión
 const ONLINE_MS = 80000;
 const dbg = window.__hvs = { tx:0, rx:0, rxStart:0, rxEnd:0, buzz:0, pres:0, errors:[] };
@@ -314,11 +317,12 @@ function load(){
   try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
   return Object.assign({
     uid: null, name: '', color: COLORS[0], groups: [], active: null,
-    loc: 'talk', toggle: false, fx: true, vib: true, vol: 1.2, brokers: null, setupDone: false
+    loc: 'talk', toggle: false, fx: 'real', chirp: true, vib: true, vol: 1.2, brokers: null, setupDone: false
   }, s);
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 if (!S.uid) { S.uid = rid(8); save(); }
+if (S.fx === true) S.fx = 'real'; else if (S.fx === false) S.fx = 'off';
 const qs = new URLSearchParams(location.search);
 function brokers(){
   if (qs.get('broker')) return qs.getAll('broker');           // para pruebas o servidor propio
@@ -523,13 +527,34 @@ function initAudio(){
 function buildFx(){
   if (!rxIn) return;
   try { rxIn.disconnect(); } catch(e){}
-  if (S.fx) {
-    const hp = ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=320;
-    const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3300;
-    const sh = ctx.createWaveShaper(); const n=1024, cur=new Float32Array(n);
-    for (let i=0;i<n;i++){ const x=i/(n-1)*2-1; cur[i]=Math.tanh(1.6*x)/Math.tanh(1.6); } sh.curve=cur;
-    rxIn.connect(hp); hp.connect(lp); lp.connect(sh); sh.connect(master);
-  } else rxIn.connect(master);
+  if (S.fx === 'off') { rxIn.connect(master); return; }
+  const real = S.fx === 'real';
+  const f = (type, freq, q, gain) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = freq; if (q) n.Q.value = q; if (gain) n.gain.value = gain; return n; };
+  // banda angosta de radio: corta graves y agudos (doble filtro = corte más brusco)
+  const chain = real
+    ? [f('highpass',480,0.9), f('highpass',480,0.9), f('peaking',1700,1.1,7), f('lowpass',2700,0.9), f('lowpass',2700,0.9)]
+    : [f('highpass',320), f('lowpass',3300)];
+  const sh = ctx.createWaveShaper(), n = 2048, cur = new Float32Array(n), drive = real ? 5 : 1.6;
+  for (let i = 0; i < n; i++){ const x = i/(n-1)*2-1; cur[i] = Math.tanh(drive*x)/Math.tanh(drive); }
+  sh.curve = cur; sh.oversample = '2x';
+  const out = ctx.createGain(); out.gain.value = real ? 0.75 : 1;
+  let prev = rxIn; for (const node of [...chain, sh, out]) { prev.connect(node); prev = node; }
+  out.connect(master);
+}
+let hiss = null;
+function startHiss(){
+  if (!audioReady() || S.fx !== 'real' || hiss) return;
+  const len = ctx.sampleRate * 2, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random()*2-1;
+  const s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+  s.buffer = b; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.6;
+  g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(0.022, ctx.currentTime + 0.05);
+  s.connect(bp); bp.connect(g); g.connect(master); s.start(); hiss = { s, g };
+}
+function stopHiss(delay = 0){
+  if (!hiss) return; const h = hiss; hiss = null;
+  const t = ctx.currentTime + delay; h.g.gain.setValueAtTime(0.022, t); h.g.gain.linearRampToValueAtTime(0, t + 0.06);
+  try { h.s.stop(t + 0.08); } catch(e){}
 }
 function tone(freq, t0, dur, vol=0.12, type='sine'){
   if (!audioReady()) return;
@@ -538,18 +563,29 @@ function tone(freq, t0, dur, vol=0.12, type='sine'){
   g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0+0.008); g.gain.setValueAtTime(vol, t0+dur-0.015); g.gain.linearRampToValueAtTime(0, t0+dur);
   o.connect(g); g.connect(master); o.start(t0); o.stop(t0+dur+0.02);
 }
-function noise(t0, dur, vol=0.06){
+function noise(t0, dur, vol=0.06, freq=2200, q=0.7){
   if (!audioReady()) return;
   const n = Math.floor(ctx.sampleRate*dur), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
   for (let i=0;i<n;i++) d[i] = (Math.random()*2-1) * (1 - i/n);
   const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-  f.type='bandpass'; f.frequency.value=2200; f.Q.value=0.7; g.gain.value=vol;
+  f.type='bandpass'; f.frequency.value=freq; f.Q.value=q; g.gain.value=vol;
   s.buffer=b; s.connect(f); f.connect(g); g.connect(master); s.start(t0);
 }
 const sfx = {
-  open(){ if(!audioReady())return; const t=ctx.currentTime; if(S.fx) noise(t,0.09,0.07); },
-  roger(){ if(!audioReady())return; const t=ctx.currentTime+0.02; if(S.fx){ tone(1250,t,0.09,0.08,'square'); noise(t+0.1,0.14,0.05); } else tone(880,t,0.1,0.08); },
-  permit(){ if(!audioReady())return; const t=ctx.currentTime; tone(1400,t,0.05,0.07); },
+  // al apretar (vos): click del botón + chirrido de "canal abierto"
+  press(){ if(!audioReady()||!S.chirp)return; const t=ctx.currentTime;
+    noise(t, 0.018, 0.25, 5000, 0.5);
+    tone(1950, t+0.025, 0.045, 0.09, 'square'); tone(2450, t+0.075, 0.06, 0.09, 'square'); },
+  // al soltar (vos): click + "cambio" corto
+  release(){ if(!audioReady()||!S.chirp)return; const t=ctx.currentTime;
+    noise(t, 0.015, 0.22, 4500, 0.5); tone(1250, t+0.03, 0.08, 0.07, 'square'); },
+  // cuando otro empieza a hablar: se abre el squelch
+  open(){ if(!audioReady()||!S.chirp)return; const t=ctx.currentTime;
+    noise(t, 0.07, 0.09, 2400, 0.6); tone(2100, t+0.05, 0.05, 0.05, 'square'); },
+  // cuando otro suelta: roger beep + "kssshh" de cola
+  roger(){ if(!audioReady()||!S.chirp)return; const t=ctx.currentTime+0.02;
+    tone(1250, t, 0.085, 0.08, 'square'); tone(950, t+0.09, 0.07, 0.07, 'square');
+    noise(t+0.17, 0.22, 0.11, 2600, 0.5); },
   busy(){ if(!audioReady())return; const t=ctx.currentTime; tone(420,t,0.12,0.1,'square'); tone(420,t+0.18,0.12,0.1,'square'); },
   ring(){ if(!audioReady())return; const t=ctx.currentTime; for(let i=0;i<6;i++) tone(i%2?660:990, t+i*0.16, 0.14, 0.16, 'triangle'); }
 };
@@ -593,7 +629,7 @@ async function pttDown(){
   if (S.loc === 'talk') grabLocation(true);
   const startInfo = { n:S.name, c:S.color }; if (S.loc !== 'off' && sharedLoc) startInfo.loc = sharedLoc;
   sendTx(1, te.encode(JSON.stringify(startInfo)));
-  sfx.permit(); vib(25);
+  sfx.press(); vib(25);
   me.start = Date.now(); me.ready = true;
   const src = ctx.createMediaStreamSource(stream);
   const proc = ctx.createScriptProcessor(2048, 1, 1);
@@ -642,7 +678,7 @@ function pttUp(){
     sendTx(3, te.encode(JSON.stringify({ d: Math.round((Date.now()-me.start)/100)/10 })), me);
     clearInterval(me.timer);
     me.nodes.forEach(n => { try { n.disconnect(); } catch(e){} });
-    sfx.roger();
+    sfx.release();
   }
   releaseMicSoon(); setLevel(0); setPtt(); renderStatus();
 }
@@ -669,7 +705,7 @@ function onAudio(p){
     st = { uid, txid, n: String(info.n || m.n || '?').slice(0,20), c: info.c || m.c || '#888', t: Date.now(), chunks: [], samples: 0, next: 0, loc: validLoc(info.loc) };
     rx.set(uid, st); dbg.rxStart++;
     if (st.loc) { const mm = members.get(uid); if (mm) { mm.loc = st.loc; updateMap(); } }
-    sfx.open(); vib(40);
+    sfx.open(); startHiss(); vib(40);
     if (!audioReady()) showUnlock();
     renderStatus(); renderMembers();
   }
@@ -685,7 +721,7 @@ function playChunk(st, f){
   if (!audioReady()) return;
   const b = makeBuffer(f), s = ctx.createBufferSource(); s.buffer = b; s.connect(rxIn);
   const now = ctx.currentTime;
-  if (st.next < now + 0.03) st.next = now + 0.18;   // colchón contra cortes
+  if (st.next < now + 0.02) st.next = now + 0.12;   // colchón chico contra cortes
   s.start(st.next); st.next += b.duration;
   let lvl = 0; for (let i = 0; i < f.length; i += 4) lvl = Math.max(lvl, Math.abs(f[i]));
   setTimeout(() => { if (rx.get(st.uid) === st) setLevel(Math.min(1, lvl*1.6), st.c); }, Math.max(0, (st.next - b.duration - now) * 1000));
@@ -702,6 +738,7 @@ function endRx(uid, silent){
   const st = rx.get(uid); if (!st) return;
   clearTimeout(st.to); rx.delete(uid); dbg.rxEnd++;
   const wait = audioReady() ? Math.max(0, (st.next - ctx.currentTime) * 1000) : 0;
+  stopHiss(wait/1000);
   setTimeout(() => { if (!silent && !rx.size) sfx.roger(); if (!rx.size) setLevel(0); renderStatus(); renderMembers(); }, wait);
   if (st.samples > RATE * 0.3) {
     const all = new Float32Array(st.samples); let o = 0; st.chunks.forEach(c => { all.set(c, o); o += c.length; });
@@ -713,6 +750,16 @@ function endRx(uid, silent){
 function stopAllRx(){ [...rx.keys()].forEach(u => endRx(u, true)); }
 function currentTalker(){ for (const st of rx.values()) return st; return null; }
 function who(uid){ return members.get(uid) || { n:'?', c:'#888' }; }
+function demoFx(){
+  if (!audioReady()) return;
+  if (txHist[0]) { replay(0); return; }
+  const n = Math.floor(RATE*1.1), f = new Float32Array(n);     // "vocal" sintética para escuchar el filtro
+  for (let i = 0; i < n; i++){ const t = i/RATE, f0 = 140 + 30*Math.sin(t*6), env = Math.min(1, t*20, (1.1-t)*20);
+    let v = 0; for (let h = 1; h < 25; h++) v += Math.sin(2*Math.PI*f0*h*t) / h * (h===5||h===6 ? 2.5 : 1);
+    f[i] = v * 0.18 * env; }
+  const s = ctx.createBufferSource(); s.buffer = makeBuffer(f); s.connect(rxIn);
+  sfx.open(); startHiss(); s.start(ctx.currentTime + 0.1); s.onended = () => { stopHiss(); sfx.roger(); };
+}
 let replaySrc = null;
 function replay(i){
   const h = txHist[i]; if (!h) return;
@@ -945,7 +992,7 @@ function swatches(el, onPick){
 function fillSettings(){
   $('#cfName').value = S.name;
   swatches($('#cfColors'), () => { pubPresence(); renderMembers(); updateMap(); });
-  $('#oToggle').classList.toggle('on', S.toggle); $('#oFx').classList.toggle('on', S.fx); $('#oVib').classList.toggle('on', S.vib);
+  $('#oToggle').classList.toggle('on', S.toggle); $('#oChirp').classList.toggle('on', S.chirp); $$('#oFxSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === S.fx)); $('#oVib').classList.toggle('on', S.vib);
   $('#oVol').value = S.vol; $('#cfBrokers').value = brokers().join('\n');
   renderGroups();
 }
@@ -988,7 +1035,8 @@ function bind(){
   $('#mMe').onclick = () => { if (myPos && map) map.setView([myPos.la, myPos.lo], 16); else grabLocation(false); };
   $('#cfName').onchange = e => { const v = e.target.value.trim(); if (v) { S.name = v.slice(0,20); save(); pubPresence(); renderMembers(); updateMap(); } };
   $('#oToggle').onclick = () => { S.toggle = !S.toggle; save(); fillSettings(); renderStatus(); };
-  $('#oFx').onclick = () => { S.fx = !S.fx; save(); buildFx(); fillSettings(); };
+  $('#oChirp').onclick = () => { S.chirp = !S.chirp; save(); fillSettings(); initAudio(); sfx.press(); };
+  $$('#oFxSeg button').forEach(b => b.onclick = () => { S.fx = b.dataset.v; save(); initAudio(); buildFx(); fillSettings(); demoFx(); });
   $('#oVib').onclick = () => { S.vib = !S.vib; save(); fillSettings(); };
   $('#oVol').oninput = e => { S.vol = +e.target.value; save(); if (master) master.gain.value = S.vol; };
   $('#cfBrokSave').onclick = () => { const l = $('#cfBrokers').value.split(/\s+/).filter(u => /^wss?:\/\//.test(u)); if (!l.length) { toast('Poné al menos un servidor wss://'); return; } S.brokers = l; save(); startNet(); toast('Servidores guardados'); };

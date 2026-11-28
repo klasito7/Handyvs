@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0e1015">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Handyvs</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#0e1015; --panel:#171a22; --panel2:#1f232d; --line:#2a2f3b;
+  --tx:#eef0f4; --mut:#8a91a0; --acc:#ff9f1c; --acc2:#ffbf5c; --red:#ff4d5e; --ok:#3ddc84;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);
+  font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;width:100%;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+.hidden{display:none!important}
+input[type=range]{accent-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:14px;
+  background:var(--panel2);border:1px solid var(--line);font-weight:600}
+.btn.pri{background:var(--acc);color:#1a1205;border-color:var(--acc)}
+.btn.red{color:var(--red)}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 12px;border-radius:11px;font-size:14px}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+h1,h2,h3{margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+.row{display:flex;align-items:center;gap:10px}
+.col{display:flex;flex-direction:column;gap:10px}
+.grow{flex:1;min-width:0}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Primer uso ---------- */
+#setup{min-height:100%;padding:calc(28px + var(--safe-t)) 20px calc(28px + var(--safe-b));max-width:480px;margin:0 auto;
+  display:flex;flex-direction:column;gap:18px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:52px;height:52px;border-radius:14px}
+.logo b{font-size:26px;letter-spacing:.5px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid transparent}
+.sw.on{border-color:#fff}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;padding:10px 6px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mut)}
+.seg button.on{background:var(--acc);color:#1a1205}
+
+/* ---------- App ---------- */
+#app{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+header{padding:calc(10px + var(--safe-t)) 14px 8px;display:flex;align-items:center;gap:10px}
+header select{flex:1;font-weight:700;font-size:17px;padding:10px 12px;background:var(--panel)}
+.net{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#555;flex:none}
+.dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.dot.warn{background:var(--acc)}
+main{flex:1;overflow:auto;padding:4px 14px 14px;-webkit-overflow-scrolling:touch}
+nav{display:flex;border-top:1px solid var(--line);background:var(--panel);padding-bottom:var(--safe-b)}
+nav button{flex:1;padding:10px 0 9px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mut)}
+nav button span{font-size:21px;line-height:1}
+nav button.on{color:var(--acc)}
+
+/* Radio */
+.talkbox{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 4px}
+.status{min-height:46px;text-align:center}
+.status b{font-size:18px}
+.ptt-wrap{position:relative;width:224px;height:224px}
+.ptt-ring{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(var(--ring,var(--acc)) calc(var(--lvl,0)*1turn),transparent 0);opacity:.85;transition:--lvl .08s}
+#ptt{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2b303c,#181b23 70%);
+  border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;
+  box-shadow:0 10px 40px #0008, inset 0 2px 0 #ffffff10;transition:transform .08s, background .15s}
+#ptt .ico{font-size:52px;line-height:1}
+#ptt .lbl{font-weight:800;letter-spacing:.6px;font-size:13px;color:var(--mut);text-align:center;padding:0 24px}
+#ptt.tx{background:radial-gradient(circle at 50% 35%,#ff6b78,#c81e33 72%);transform:scale(.97);border-color:#ff8a95}
+#ptt.tx .lbl{color:#fff}
+#ptt.rx{background:radial-gradient(circle at 50% 35%,#2e3a33,#18211c 70%)}
+#ptt.busy .lbl{color:var(--acc2)}
+#ptt.off{opacity:.5}
+.quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%}
+.quick .btn{padding:11px 4px;font-size:13px;flex-direction:column;gap:3px}
+.quick .btn span{font-size:20px}
+.quick .btn.on{border-color:var(--acc);color:var(--acc2)}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}
+.sec-title h3{font-size:14px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut)}
+.member{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.member:last-child{border:0}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;
+  color:#111;flex:none;position:relative;font-size:16px}
+.av i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;border:2px solid var(--panel);background:#555}
+.av i.on{background:var(--ok)}
+.av.talk{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ok);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px var(--bg),0 0 0 9px #3ddc8466}}
+.hist{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.hist:last-child{border:0}
+.chip{width:12px;height:12px;border-radius:50%;flex:none}
+.empty{padding:14px 4px;color:var(--mut);font-size:14px}
+
+/* Mapa */
+#mapwrap{position:relative;height:100%;min-height:360px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+#map{position:absolute;inset:0;background:#1a1d24}
+.map-btns{position:absolute;right:10px;top:10px;z-index:500;display:flex;flex-direction:column;gap:8px}
+.map-btns .btn{background:#171a22ee;padding:10px 12px}
+#mapmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--mut)}
+.pin{display:flex;flex-direction:column;align-items:center;transform:translateY(-6px)}
+.pin .b{width:34px;height:34px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;
+  font-weight:800;color:#111;box-shadow:0 3px 10px #0009}
+.pin .n{margin-top:2px;background:#000c;color:#fff;font-size:12px;font-weight:700;padding:1px 7px;border-radius:8px;white-space:nowrap}
+.pin.old .b{opacity:.55}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--tx)}
+.leaflet-popup-content a{color:var(--acc2)}
+.leaflet-container{font:inherit}
+#mapa.on{display:flex;flex-direction:column;height:100%}
+
+/* Ajustes */
+.list-g{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.list-g:last-child{border:0}
+.tag{font-size:11px;font-weight:700;color:#1a1205;background:var(--acc);padding:2px 7px;border-radius:7px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px}
+.tgl{width:50px;height:30px;border-radius:15px;background:#3a3f4c;position:relative;flex:none;transition:.15s}
+.tgl::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.15s}
+.tgl.on{background:var(--acc)}
+.tgl.on::after{left:23px}
+details summary{cursor:pointer;color:var(--mut);padding:6px 0}
+code{background:var(--panel2);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+
+/* Capas */
+#unlock{position:fixed;inset:0;background:#0e1015f2;z-index:2000;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:18px;padding:30px;text-align:center}
+#unlock button{width:150px;height:150px;border-radius:50%;background:var(--acc);color:#1a1205;font-size:56px;
+  box-shadow:0 0 0 12px #ff9f1c22,0 0 60px #ff9f1c55}
+#toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%) translateY(20px);
+  background:#262b36;border:1px solid var(--line);padding:11px 16px;border-radius:14px;z-index:3000;opacity:0;
+  transition:.2s;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 8px 30px #000a}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#ring{position:fixed;inset:0;z-index:2500;background:#ff9f1ccc;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;color:#1a1205;font-weight:800;font-size:22px;text-align:center;padding:30px}
+#ring .big{font-size:80px;animation:shake .3s infinite}
+@keyframes shake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.warnbar{background:#3a2a10;border:1px solid #6b4a14;color:var(--acc2);border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<!-- ================= PRIMER USO ================= -->
+<section id="setup" class="hidden">
+  <div class="logo"><img src="icon-192.png" alt=""><div><b>Handyvs</b><div class="mut small">El handy de tu gente, con ubicación</div></div></div>
+
+  <div id="st1" class="col">
+    <div class="card col">
+      <label class="mut small">¿Cómo te van a ver los demás?</label>
+      <input id="stName" maxlength="20" placeholder="Tu nombre (ej. Franco)" autocomplete="off">
+      <label class="mut small" style="margin-top:4px">Tu color</label>
+      <div class="swatches" id="stColors"></div>
+    </div>
+    <button class="btn pri wide" id="stNext">Seguir</button>
+  </div>
+
+  <div id="st2" class="col hidden">
+    <div class="seg" id="stMode"><button data-v="join" class="on">Unirme a un grupo</button><button data-v="new">Crear grupo</button></div>
+    <div class="card col" id="stJoin">
+      <label class="mut small">Pegá el link o el código que te pasaron</label>
+      <input id="stCode" placeholder="XXXX-XXXX-XXXX-XXXX o link" autocomplete="off" autocapitalize="characters">
+      <input id="stJoinName" maxlength="24" placeholder="Nombre del grupo (ej. Familia)">
+    </div>
+    <div class="card col hidden" id="stNew">
+      <label class="mut small">Nombre del grupo</label>
+      <input id="stNewName" maxlength="24" placeholder="Familia, Amigos, Fútbol…">
+      <div class="mut small">Se crea un código secreto. Solo quien lo tenga puede escuchar y ver ubicaciones.</div>
+    </div>
+    <button class="btn pri wide" id="stGo">Entrar</button>
+    <button class="btn wide" id="stBack">Volver</button>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<section id="app" class="hidden">
+  <header>
+    <select id="grpSel" aria-label="Grupo"></select>
+    <div class="net"><div class="dot" id="netDot"></div><span id="netTxt">…</span></div>
+  </header>
+
+  <main>
+    <!-- RADIO -->
+    <div id="radio" class="tab on">
+      <div id="hiddenWarn" class="warnbar hidden">Para escuchar, la app tiene que estar abierta. Activá "Pantalla prendida" si vas a dejar el celu quieto.</div>
+      <div class="talkbox">
+        <div class="status" id="status"><b>Listo</b><div class="mut small">Mantené apretado para hablar</div></div>
+        <div class="ptt-wrap"><div class="ptt-ring" id="pttRing"></div>
+          <button id="ptt"><div class="ico">🎙️</div><div class="lbl" id="pttLbl">MANTENÉ PARA HABLAR</div></button>
+        </div>
+        <div class="quick">
+          <button class="btn" id="qBuzz"><span>🔔</span>Llamar</button>
+          <button class="btn" id="qLoc"><span>📍</span>Ubicación</button>
+          <button class="btn" id="qWake"><span>💡</span>Pantalla prendida</button>
+        </div>
+        <div class="card" style="width:100%;padding:10px 12px">
+          <div class="row" style="margin-bottom:8px"><span class="small mut grow">Compartir mi ubicación</span><span class="small" id="locInfo"></span></div>
+          <div class="seg" id="locSeg">
+            <button data-v="live">Siempre</button><button data-v="talk">Al hablar</button><button data-v="manual">Con botón</button><button data-v="off">No</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-title"><h3>En el grupo</h3><button class="btn sm" id="qInvite">＋ Invitar</button></div>
+      <div class="card" style="padding:4px 12px" id="members"></div>
+
+      <div class="sec-title"><h3>Últimas transmisiones</h3></div>
+      <div class="card" style="padding:4px 12px" id="history"><div class="empty">Todavía nadie habló.</div></div>
+    </div>
+
+    <!-- MAPA -->
+    <div id="mapa" class="tab hidden">
+      <div id="mapwrap">
+        <div id="map"></div>
+        <div id="mapmsg" class="hidden"></div>
+        <div class="map-btns">
+          <button class="btn" id="mAll" title="Ver a todos">👥</button>
+          <button class="btn" id="mMe" title="Dónde estoy">🎯</button>
+        </div>
+      </div>
+      <div class="mut small" style="padding:8px 2px">Se ve la última ubicación que compartió cada uno. Más transparente = más vieja.</div>
+    </div>
+
+    <!-- AJUSTES -->
+    <div id="ajustes" class="tab hidden">
+      <div class="sec-title"><h3>Vos</h3></div>
+      <div class="card col">
+        <input id="cfName" maxlength="20" placeholder="Tu nombre">
+        <div class="swatches" id="cfColors"></div>
+      </div>
+
+      <div class="sec-title"><h3>Grupos</h3></div>
+      <div class="card" style="padding:4px 12px" id="grpList"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn grow" id="gNew">＋ Crear grupo</button>
+        <button class="btn grow" id="gJoin">Unirme con código</button>
+      </div>
+
+      <div class="sec-title"><h3>Opciones</h3></div>
+      <div class="card" style="padding:4px 12px">
+        <div class="switch"><div><div>Tocar para hablar</div><div class="mut small">Un toque empieza, otro toque corta (manos libres)</div></div><button class="tgl" id="oToggle"></button></div>
+        <div class="switch"><div><div>Sonido de radio</div><div class="mut small">Filtro tipo handy y "cambio" al terminar</div></div><button class="tgl" id="oFx"></button></div>
+        <div class="switch"><div><div>Vibrar</div><div class="mut small">Cuando alguien empieza a hablar o te llama</div></div><button class="tgl" id="oVib"></button></div>
+        <div class="switch"><div><div>Volumen de entrada</div></div><input type="range" id="oVol" min="0.3" max="2.5" step="0.1" style="width:140px;padding:0"></div>
+      </div>
+
+      <div class="sec-title"><h3>Privacidad</h3></div>
+      <div class="card small mut col">
+        <div>🔒 La voz y las ubicaciones viajan <b style="color:var(--tx)">cifradas</b> con el código del grupo. Los servidores por donde pasan no pueden escucharlas ni leerlas.</div>
+        <div>🗝️ El código es la llave: pasáselo solo a quien quieras en el grupo. Si se filtra, creá un grupo nuevo.</div>
+        <div>🙈 No hay cuentas ni se guarda nada en ningún servidor. Las transmisiones quedan solo en tu celu mientras la app está abierta.</div>
+        <details><summary>Avanzado: servidores de radio</summary>
+          <div class="col" style="padding-top:6px">
+            <div>Todos en el grupo tienen que tener la misma lista. La voz sale por el primero que funcione.</div>
+            <textarea id="cfBrokers" rows="4"></textarea>
+            <div class="row"><button class="btn sm grow" id="cfBrokSave">Guardar</button><button class="btn sm grow" id="cfBrokReset">Volver a los de fábrica</button></div>
+          </div>
+        </details>
+      </div>
+      <div class="mut small" style="text-align:center;padding:18px 0 6px">Handyvs v1 · hecho para los tuyos</div>
+    </div>
+  </main>
+
+  <nav>
+    <button data-tab="radio" class="on"><span>📻</span>Radio</button>
+    <button data-tab="mapa"><span>🗺️</span>Mapa</button>
+    <button data-tab="ajustes"><span>⚙️</span>Ajustes</button>
+  </nav>
+</section>
+
+<div id="unlock" class="hidden"><button id="unlockBtn">📻</button><div><b style="font-size:20px">Prender la radio</b><div class="mut small" style="margin-top:6px">Tocá para poder escuchar a los demás</div></div></div>
+<div id="ring" class="hidden"><div class="big">🔔</div><div id="ringTxt"></div><div style="font-size:15px;font-weight:600">Tocá para cerrar</div></div>
+<div id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+'use strict';
+/* =====================================================================
+   Handyvs — walkie-talkie con ubicación.
+   Transporte: MQTT sobre WebSocket a servidores públicos (sin cuentas).
+   Todo lo que se manda va cifrado con AES-GCM (llave = código del grupo).
+   ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const te = new TextEncoder(), td = new TextDecoder();
+const COLORS = ['#ff9f1c','#3ddc84','#4dabf7','#ff6b9a','#b197fc','#ffd43b','#63e6be','#ff8787'];
+const DEFAULT_BROKERS = [
+  'wss://broker.emqx.io:8084/mqtt',
+  'wss://broker.hivemq.com:8884/mqtt',
+  'wss://test.mosquitto.org:8081/mqtt'
+];
+const RATE = 12000;            // muestras por segundo de la voz (calidad handy)
+const CHUNK = RATE / 5;        // 200 ms por paquete
+const MAX_TX = 90;             // segundos máximos por transmisión
+const ONLINE_MS = 80000;
+const dbg = window.__hvs = { tx:0, rx:0, rxStart:0, rxEnd:0, buzz:0, pres:0, errors:[] };
+
+/* ---------------- Estado guardado ---------------- */
+const KEY = 'handyvs1';
+let S = load();
+function load(){
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+  return Object.assign({
+    uid: null, name: '', color: COLORS[0], groups: [], active: null,
+    loc: 'talk', toggle: false, fx: true, vib: true, vol: 1.2, brokers: null, setupDone: false
+  }, s);
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+if (!S.uid) { S.uid = rid(8); save(); }
+const qs = new URLSearchParams(location.search);
+function brokers(){
+  if (qs.get('broker')) return qs.getAll('broker');           // para pruebas o servidor propio
+  return (S.brokers && S.brokers.length) ? S.brokers : DEFAULT_BROKERS;
+}
+
+function rid(n){ const a='abcdefghijkmnpqrstuvwxyz23456789'; const r=crypto.getRandomValues(new Uint8Array(n)); return [...r].map(x=>a[x%a.length]).join(''); }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'), ms); }
+function vib(p){ if (S.vib && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){} }
+function ago(t){ if(!t) return ''; const s=Math.max(0,(Date.now()-t)/1000|0);
+  if(s<45) return 'recién'; if(s<3600) return 'hace '+Math.round(s/60)+' min'; if(s<86400) return 'hace '+Math.round(s/3600)+' h';
+  return 'hace '+Math.round(s/86400)+' d'; }
+function dist(a,b){ const R=6371000, r=Math.PI/180; const dLa=(b.la-a.la)*r, dLo=(b.lo-a.lo)*r;
+  const x=Math.sin(dLa/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+function fmtDist(m){ return m<1000 ? Math.round(m/10)*10+' m' : (m/1000).toFixed(m<10000?1:0).replace('.',',')+' km'; }
+
+/* ---------------- Código de grupo y cifrado ---------------- */
+const B32 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function newCode(){ const r=crypto.getRandomValues(new Uint8Array(16)); let s=''; r.forEach((x,i)=>{ s+=B32[x&31]; if(i%4===3&&i<15) s+='-'; }); return s; }
+function normCode(c){ return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+function fmtCode(c){ return normCode(c).replace(/(.{4})(?=.)/g,'$1-'); }
+function parseInvite(txt){
+  txt = String(txt||'').trim();
+  const m = txt.match(/[#&?]g=([A-Za-z0-9-]+)/);
+  let code = m ? m[1] : txt, name = '';
+  const n = txt.match(/[#&]n=([^&]+)/); if (n) try{ name = decodeURIComponent(n[1]); }catch(e){}
+  code = normCode(code);
+  return code.length >= 12 ? { code, name } : null;
+}
+const keyCache = {};
+async function groupCrypto(code){
+  code = normCode(code);
+  if (keyCache[code]) return keyCache[code];
+  const base = await crypto.subtle.importKey('raw', te.encode(code), 'PBKDF2', false, ['deriveKey','deriveBits']);
+  const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:te.encode('handyvs-key-v1'), iterations:150000, hash:'SHA-256' },
+    base, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name:'PBKDF2', salt:te.encode('handyvs-topic-v1'), iterations:150000, hash:'SHA-256' }, base, 128));
+  const tid = [...bits].map(b=>b.toString(16).padStart(2,'0')).join('');
+  return keyCache[code] = { key, tid, base:'hvs1/'+tid };
+}
+async function seal(key, bytes){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, bytes));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return out;
+}
+async function unseal(key, buf){
+  if (buf.length < 29) return null;
+  try { return new Uint8Array(await crypto.subtle.decrypt({ name:'AES-GCM', iv:buf.subarray(0,12) }, key, buf.subarray(12))); }
+  catch(e){ return null; }
+}
+
+/* ---------------- Cliente MQTT mínimo (3.1.1, QoS 0) ---------------- */
+class Mqtt {
+  constructor(url, prio, handlers){ this.url=url; this.prio=prio; this.h=handlers; this.subs=new Set(); this.ok=false; this.wait=1000; this.pid=1; this.buf=new Uint8Array(0); this.connect(); }
+  connect(){
+    clearTimeout(this.rt);
+    let ws; try { ws = new WebSocket(this.url, 'mqtt'); } catch(e){ return this.retry(); }
+    this.ws = ws; ws.binaryType = 'arraybuffer';
+    ws.onopen = () => {
+      const id = ('hvs' + rid(16)).slice(0, 23);
+      const vh = [0,4,77,81,84,84, 4, 0x02, 0, 60];            // "MQTT", nivel 4, sesión limpia, keepalive 60 s
+      ws.send(this.pkt(0x10, [...vh, ...this.str(id)]));
+    };
+    ws.onmessage = e => this.feed(new Uint8Array(e.data));
+    ws.onclose = ws.onerror = () => { if (this.ws !== ws) return; this.ws = null; this.down(); this.retry(); };
+    this.ct = setTimeout(() => { if (!this.ok && this.ws === ws) { try{ ws.close(); }catch(e){} } }, 9000);
+  }
+  retry(){ clearTimeout(this.rt); if (this.closed) return; this.rt = setTimeout(() => this.connect(), this.wait); this.wait = Math.min(this.wait*2, 30000); }
+  down(){ const was=this.ok; this.ok=false; clearInterval(this.pt); if (was) this.h.state(); }
+  close(){ this.closed=true; clearTimeout(this.rt); try{ this.ws && this.ws.close(); }catch(e){} this.ws=null; this.down(); }
+  kick(){ if (!this.ok && !this.closed) { this.wait = 1000; if (!this.ws) this.connect(); } }
+  str(s){ const b = te.encode(s); return [b.length>>8, b.length&255, ...b]; }
+  pkt(h, body){
+    const len = body.length, lb = []; let x = len;
+    do { let d = x % 128; x = Math.floor(x/128); if (x > 0) d |= 128; lb.push(d); } while (x > 0);
+    const out = new Uint8Array(1 + lb.length + len); out[0] = h; out.set(lb, 1); out.set(body, 1 + lb.length); return out;
+  }
+  send(p){ if (this.ws && this.ws.readyState === 1) { try { this.ws.send(p); return true; } catch(e){} } return false; }
+  sub(t){ this.subs.add(t); if (this.ok) this.send(this.pkt(0x82, [0, this.nextId(), ...this.str(t), 0])); }
+  unsub(t){ this.subs.delete(t); if (this.ok) this.send(this.pkt(0xA2, [0, this.nextId(), ...this.str(t)])); }
+  nextId(){ this.pid = this.pid % 250 + 1; return this.pid; }
+  pub(topic, payload, retain){
+    if (!this.ok) return false;
+    const t = this.str(topic), body = new Uint8Array(t.length + payload.length); body.set(t); body.set(payload, t.length);
+    return this.send(this.pkt(0x30 | (retain ? 1 : 0), body));
+  }
+  feed(chunk){
+    let b = this.buf.length ? (()=>{ const n=new Uint8Array(this.buf.length+chunk.length); n.set(this.buf); n.set(chunk,this.buf.length); return n; })() : chunk;
+    let i = 0;
+    while (b.length - i >= 2) {
+      let mul = 1, len = 0, j = i + 1, d;
+      do { if (j >= b.length) { this.buf = b.slice(i); return; } d = b[j++]; len += (d & 127) * mul; mul *= 128; } while (d & 128);
+      if (b.length - j < len) break;
+      this.handle(b[i], b.subarray(j, j + len));
+      i = j + len;
+    }
+    this.buf = b.slice(i);
+  }
+  handle(h, p){
+    const type = h >> 4;
+    if (type === 2) {                                         // CONNACK
+      clearTimeout(this.ct);
+      if (p[1] !== 0) { try{ this.ws.close(); }catch(e){} return; }
+      this.ok = true; this.wait = 1000;
+      for (const t of this.subs) this.send(this.pkt(0x82, [0, this.nextId(), ...this.str(t), 0]));
+      clearInterval(this.pt); this.pt = setInterval(() => this.send(new Uint8Array([0xC0, 0])), 25000);
+      this.h.state();
+    } else if (type === 3) {                                  // PUBLISH
+      const qos = (h >> 1) & 3, tl = (p[0] << 8) | p[1];
+      const topic = td.decode(p.subarray(2, 2 + tl));
+      let o = 2 + tl; if (qos) o += 2;
+      this.h.msg(topic, p.slice(o), this);
+    }
+  }
+}
+
+let conns = [];
+function startNet(){
+  conns.forEach(c => c.close());
+  conns = brokers().map((u, i) => new Mqtt(u, i, { state: netChanged, msg: onMsg }));
+  if (G) conns.forEach(c => c.sub(G.base + '/#'));
+}
+function bestConn(){ return conns.filter(c => c.ok).sort((a,b) => a.prio - b.prio)[0] || null; }
+function netChanged(){
+  const n = conns.filter(c => c.ok).length;
+  $('#netDot').className = 'dot ' + (n ? 'ok' : 'warn');
+  if (n && !netChanged.was) pubPresence();
+  netChanged.was = n;
+  renderNet();
+}
+function renderNet(){
+  const n = conns.filter(c => c.ok).length;
+  if (!n) { $('#netTxt').textContent = 'Conectando…'; return; }
+  const on = [...members.values()].filter(m => m.uid !== S.uid && isOnline(m)).length;
+  $('#netTxt').textContent = on ? (on + ' en línea') : 'Solo vos';
+}
+async function publish(sub, obj, retain, everywhere){
+  if (!G) return false;
+  const g = G, bytes = obj instanceof Uint8Array ? obj : te.encode(JSON.stringify(obj));
+  const pl = await seal(g.key, bytes);
+  const targets = everywhere ? conns.filter(c => c.ok) : [bestConn()].filter(Boolean);
+  let sent = false; for (const c of targets) sent = c.pub(g.base + '/' + sub, pl, retain) || sent;
+  return sent;
+}
+
+/* ---------------- Grupo activo ---------------- */
+let G = null;              // { code, name, key, tid, base }
+const members = new Map(); // uid -> { uid, n, c, ts, on, loc, m, b }
+const txHist = [];
+async function activate(code){
+  const g = S.groups.find(x => x.code === code) || S.groups[0];
+  if (!g) return;
+  if (G) { const old = G.base + '/#'; conns.forEach(c => c.unsub(old)); }
+  stopAllRx();
+  members.clear(); txHist.length = 0;
+  S.active = g.code; save();
+  const k = await groupCrypto(g.code);
+  G = Object.assign({ code: g.code, name: g.name }, k);
+  members.set(S.uid, { uid:S.uid, n:S.name, c:S.color, ts:Date.now(), on:true, loc:sharedLoc, m:S.loc });
+  conns.forEach(c => c.sub(G.base + '/#'));
+  renderGroups(); renderMembers(); renderHistory(); updateMap();
+  pubPresence();
+}
+
+/* ---------------- Mensajes entrantes ---------------- */
+async function onMsg(topic, payload){
+  if (!G || !topic.startsWith(G.base + '/')) return;
+  const g = G, sub = topic.slice(g.base.length + 1);
+  if (sub.startsWith('p/')) {
+    const uid = sub.slice(2);
+    if (uid === S.uid || !payload.length) { if (!payload.length && uid !== S.uid) { members.delete(uid); renderMembers(); updateMap(); } return; }
+    const raw = await unseal(g.key, payload); if (!raw || G !== g) return;
+    let p; try { p = JSON.parse(td.decode(raw)); } catch(e){ return; }
+    const old = members.get(uid);
+    if (old && old.ts > p.ts) return;
+    dbg.pres++;
+    members.set(uid, { uid, n:String(p.n||'?').slice(0,20), c:/^#[0-9a-f]{6}$/i.test(p.c)?p.c:'#888888', ts:+p.ts||0, on:!!p.on,
+      loc: validLoc(p.loc), m:p.m, b: (typeof p.b === 'number') ? p.b : null });
+    renderMembers(); updateMap(); renderNet();
+  } else if (sub === 'a') {
+    const raw = await unseal(g.key, payload); if (!raw || G !== g || raw.length < 13) return;
+    onAudio(raw);
+  }
+}
+function validLoc(l){ return (l && isFinite(l.la) && isFinite(l.lo) && Math.abs(l.la)<=90 && Math.abs(l.lo)<=180) ? { la:+l.la, lo:+l.lo, ac:+l.ac||0, t:+l.t||0 } : null; }
+function isOnline(m){ return m.uid === S.uid || (m.on && Date.now() - m.ts < ONLINE_MS); }
+
+/* ---------------- Audio: contexto, sonidos ---------------- */
+let ctx = null, rxIn = null, master = null;
+function audioReady(){ return ctx && ctx.state === 'running'; }
+function initAudio(){
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC({ latencyHint: 'interactive' });
+    master = ctx.createGain(); master.gain.value = S.vol; master.connect(ctx.destination);
+    rxIn = ctx.createGain(); buildFx();
+  }
+  if (ctx.state !== 'running') ctx.resume().catch(()=>{});
+  return ctx;
+}
+function buildFx(){
+  if (!rxIn) return;
+  try { rxIn.disconnect(); } catch(e){}
+  if (S.fx) {
+    const hp = ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=320;
+    const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3300;
+    const sh = ctx.createWaveShaper(); const n=1024, cur=new Float32Array(n);
+    for (let i=0;i<n;i++){ const x=i/(n-1)*2-1; cur[i]=Math.tanh(1.6*x)/Math.tanh(1.6); } sh.curve=cur;
+    rxIn.connect(hp); hp.connect(lp); lp.connect(sh); sh.connect(master);
+  } else rxIn.connect(master);
+}
+function tone(freq, t0, dur, vol=0.12, type='sine'){
+  if (!audioReady()) return;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0+0.008); g.gain.setValueAtTime(vol, t0+dur-0.015); g.gain.linearRampToValueAtTime(0, t0+dur);
+  o.connect(g); g.connect(master); o.start(t0); o.stop(t0+dur+0.02);
+}
+function noise(t0, dur, vol=0.06){
+  if (!audioReady()) return;
+  const n = Math.floor(ctx.sampleRate*dur), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i=0;i<n;i++) d[i] = (Math.random()*2-1) * (1 - i/n);
+  const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type='bandpass'; f.frequency.value=2200; f.Q.value=0.7; g.gain.value=vol;
+  s.buffer=b; s.connect(f); f.connect(g); g.connect(master); s.start(t0);
+}
+const sfx = {
+  open(){ if(!audioReady())return; const t=ctx.currentTime; if(S.fx) noise(t,0.09,0.07); },
+  roger(){ if(!audioReady())return; const t=ctx.currentTime+0.02; if(S.fx){ tone(1250,t,0.09,0.08,'square'); noise(t+0.1,0.14,0.05); } else tone(880,t,0.1,0.08); },
+  permit(){ if(!audioReady())return; const t=ctx.currentTime; tone(1400,t,0.05,0.07); },
+  busy(){ if(!audioReady())return; const t=ctx.currentTime; tone(420,t,0.12,0.1,'square'); tone(420,t+0.18,0.12,0.1,'square'); },
+  ring(){ if(!audioReady())return; const t=ctx.currentTime; for(let i=0;i<6;i++) tone(i%2?660:990, t+i*0.16, 0.14, 0.16, 'triangle'); }
+};
+
+/* ---------------- Códec µ-law (G.711) ---------------- */
+function lin2mu(s){
+  let sign = (s >> 8) & 0x80; if (sign) s = -s; if (s > 32635) s = 32635; s += 0x84;
+  let exp = 7; for (let m = 0x4000; (s & m) === 0 && exp > 0; exp--, m >>= 1);
+  return (~(sign | (exp << 4) | ((s >> (exp + 3)) & 0x0F))) & 0xFF;
+}
+const MU = new Float32Array(256);
+for (let u = 0; u < 256; u++){ const x = ~u & 0xFF; const e=(x>>4)&7, m=x&15; let s=((m<<3)+0x84)<<e; s-=0x84; MU[u]=((x&0x80)?-s:s)/32768; }
+
+/* ---------------- Transmitir ---------------- */
+let mic = null, micStop = null, tx = null;
+async function getMic(){
+  clearTimeout(micStop);
+  if (mic && mic.getAudioTracks().some(t => t.readyState === 'live')) return mic;
+  mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true, channelCount:1 } });
+  return mic;
+}
+function releaseMicSoon(){ clearTimeout(micStop); micStop = setTimeout(() => { if (tx) return; mic && mic.getTracks().forEach(t=>t.stop()); mic = null; }, 45000); }
+function packet(type, txid, seq, payload){
+  const p = payload || new Uint8Array(0), out = new Uint8Array(13 + p.length);
+  out[0]=type; out[1]=txid>>8; out[2]=txid&255; out[3]=seq>>8; out[4]=seq&255; out.set(te.encode(S.uid).subarray(0,8), 5); out.set(p, 13);
+  return out;
+}
+async function pttDown(){
+  if (tx || !G) return;
+  initAudio();
+  const talker = currentTalker();
+  if (talker) { sfx.busy(); vib([60,60,60]); toast((talker.n||'Alguien') + ' está hablando'); return; }
+  const conn = bestConn();
+  if (!conn) { sfx.busy(); toast('Sin conexión con la radio. Probando de nuevo…'); conns.forEach(c=>c.kick()); return; }
+  const me = tx = { txid: (Math.random()*65535)|0, seq: 0, start: 0, conn, acc:0, cnt:0, ph:0, buf:new Float32Array(CHUNK), bl:0, ready:false };
+  setPtt('tx'); $('#status').innerHTML = '<b>Abriendo micrófono…</b><div class="mut small">&nbsp;</div>';
+  let stream;
+  try { stream = await getMic(); }
+  catch(e){ tx = null; setPtt(); renderStatus(); toast('No pude usar el micrófono. Revisá el permiso del navegador.', 4000); return; }
+  if (tx !== me) { releaseMicSoon(); return; }   // soltó antes de que abriera el micrófono
+  if (S.loc === 'talk') grabLocation(true);
+  const startInfo = { n:S.name, c:S.color }; if (S.loc !== 'off' && sharedLoc) startInfo.loc = sharedLoc;
+  sendTx(1, te.encode(JSON.stringify(startInfo)));
+  sfx.permit(); vib(25);
+  me.start = Date.now(); me.ready = true;
+  const src = ctx.createMediaStreamSource(stream);
+  const proc = ctx.createScriptProcessor(2048, 1, 1);
+  const ratio = ctx.sampleRate / RATE;
+  proc.onaudioprocess = ev => {
+    ev.outputBuffer.getChannelData(0).fill(0);
+    if (tx !== me) return;
+    const d = ev.inputBuffer.getChannelData(0); let peak = 0;
+    for (let i = 0; i < d.length; i++) {
+      const v = d[i]; if (v > peak) peak = v; else if (-v > peak) peak = -v;
+      me.acc += v; me.cnt++; me.ph += 1;
+      if (me.ph >= ratio) { me.buf[me.bl++] = me.acc / me.cnt; me.acc = 0; me.cnt = 0; me.ph -= ratio;
+        if (me.bl === CHUNK) { flushTx(me); } }
+    }
+    setLevel(Math.min(1, peak * 1.6));
+  };
+  src.connect(proc); proc.connect(ctx.destination);
+  me.nodes = [src, proc];
+  me.timer = setInterval(() => {
+    const s = (Date.now() - me.start) / 1000;
+    $('#status').innerHTML = '<b style="color:var(--red)">● Hablando ' + fmtSec(s) + '</b><div class="mut small">' + (S.toggle ? 'Tocá para cortar' : 'Soltá para cortar') + '</div>';
+    if (s >= MAX_TX) pttUp();
+  }, 200);
+}
+function flushTx(me){
+  if (!me.bl) return;
+  const out = new Uint8Array(me.bl);
+  for (let i = 0; i < me.bl; i++) out[i] = lin2mu(Math.max(-32768, Math.min(32767, Math.round(me.buf[i] * 32767))));
+  me.bl = 0;
+  sendTx(2, out, me);
+}
+function sendTx(type, payload, me = tx){
+  if (!me || !G) return;
+  const p = packet(type, me.txid, me.seq++ & 0xFFFF, payload);
+  const g = G;
+  seal(g.key, p).then(pl => {
+    let c = me.conn; if (!c.ok) c = me.conn = bestConn() || c;   // si se cae el servidor, sigue por otro
+    if (c.pub(g.base + '/a', pl, false)) dbg.tx++;
+  });
+}
+function pttUp(){
+  const me = tx; if (!me) return;
+  tx = null;
+  if (me.ready) {
+    flushTx(me);
+    sendTx(3, te.encode(JSON.stringify({ d: Math.round((Date.now()-me.start)/100)/10 })), me);
+    clearInterval(me.timer);
+    me.nodes.forEach(n => { try { n.disconnect(); } catch(e){} });
+    sfx.roger();
+  }
+  releaseMicSoon(); setLevel(0); setPtt(); renderStatus();
+}
+function fmtSec(s){ s = Math.floor(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+
+/* ---------------- Recibir ---------------- */
+const rx = new Map();   // uid -> transmisión en curso
+const seen = new Set();
+function onAudio(p){
+  const type = p[0], txid = (p[1]<<8)|p[2], seq = (p[3]<<8)|p[4], uid = td.decode(p.subarray(5,13)), data = p.subarray(13);
+  if (uid === S.uid) return;
+  const k = uid + ':' + txid + ':' + seq;
+  if (seen.has(k)) return; seen.add(k); if (seen.size > 3000) seen.clear();
+  dbg.rx++;
+  let st = rx.get(uid);
+  if (type === 4) {                                // llamada (timbre)
+    let info = {}; try { info = JSON.parse(td.decode(data)); } catch(e){}
+    dbg.buzz++; showRing(info.n || who(uid).n); return;
+  }
+  if (type === 1 || !st || st.txid !== txid) {
+    if (st) endRx(uid, true);
+    let info = {}; if (type === 1) try { info = JSON.parse(td.decode(data)); } catch(e){}
+    const m = who(uid);
+    st = { uid, txid, n: String(info.n || m.n || '?').slice(0,20), c: info.c || m.c || '#888', t: Date.now(), chunks: [], samples: 0, next: 0, loc: validLoc(info.loc) };
+    rx.set(uid, st); dbg.rxStart++;
+    if (st.loc) { const mm = members.get(uid); if (mm) { mm.loc = st.loc; updateMap(); } }
+    sfx.open(); vib(40);
+    if (!audioReady()) showUnlock();
+    renderStatus(); renderMembers();
+  }
+  clearTimeout(st.to); st.to = setTimeout(() => endRx(uid), 1600);
+  if (type === 2) {
+    const f = new Float32Array(data.length);
+    for (let i = 0; i < data.length; i++) f[i] = MU[data[i]];
+    st.chunks.push(f); st.samples += f.length;
+    playChunk(st, f);
+  } else if (type === 3) endRx(uid);
+}
+function playChunk(st, f){
+  if (!audioReady()) return;
+  const b = makeBuffer(f), s = ctx.createBufferSource(); s.buffer = b; s.connect(rxIn);
+  const now = ctx.currentTime;
+  if (st.next < now + 0.03) st.next = now + 0.18;   // colchón contra cortes
+  s.start(st.next); st.next += b.duration;
+  let lvl = 0; for (let i = 0; i < f.length; i += 4) lvl = Math.max(lvl, Math.abs(f[i]));
+  setTimeout(() => { if (rx.get(st.uid) === st) setLevel(Math.min(1, lvl*1.6), st.c); }, Math.max(0, (st.next - b.duration - now) * 1000));
+}
+function makeBuffer(f){
+  try { const b = ctx.createBuffer(1, f.length, RATE); b.getChannelData(0).set(f); return b; }
+  catch(e){                                          // navegadores viejos: subo la frecuencia a mano
+    const r = ctx.sampleRate / RATE, n = Math.floor(f.length * r), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++){ const x = i / r, i0 = Math.floor(x), fr = x - i0; d[i] = f[i0] * (1-fr) + (f[Math.min(i0+1, f.length-1)] * fr); }
+    return b;
+  }
+}
+function endRx(uid, silent){
+  const st = rx.get(uid); if (!st) return;
+  clearTimeout(st.to); rx.delete(uid); dbg.rxEnd++;
+  const wait = audioReady() ? Math.max(0, (st.next - ctx.currentTime) * 1000) : 0;
+  setTimeout(() => { if (!silent && !rx.size) sfx.roger(); if (!rx.size) setLevel(0); renderStatus(); renderMembers(); }, wait);
+  if (st.samples > RATE * 0.3) {
+    const all = new Float32Array(st.samples); let o = 0; st.chunks.forEach(c => { all.set(c, o); o += c.length; });
+    txHist.unshift({ uid, n: st.n, c: st.c, t: st.t, dur: st.samples / RATE, pcm: all, loc: st.loc });
+    if (txHist.length > 15) txHist.pop();
+    renderHistory();
+  }
+}
+function stopAllRx(){ [...rx.keys()].forEach(u => endRx(u, true)); }
+function currentTalker(){ for (const st of rx.values()) return st; return null; }
+function who(uid){ return members.get(uid) || { n:'?', c:'#888' }; }
+let replaySrc = null;
+function replay(i){
+  const h = txHist[i]; if (!h) return;
+  initAudio(); if (replaySrc) try { replaySrc.stop(); } catch(e){}
+  const s = ctx.createBufferSource(); s.buffer = makeBuffer(h.pcm); s.connect(rxIn); s.start(); replaySrc = s;
+  toast('▶ ' + h.n + ' · ' + fmtSec(h.dur));
+}
+
+/* ---------------- Timbre ---------------- */
+let buzzLast = 0;
+async function sendBuzz(){
+  initAudio();
+  if (Date.now() - buzzLast < 5000) { toast('Esperá unos segundos para volver a llamar'); return; }
+  const c = bestConn(); if (!c || !G) { toast('Sin conexión'); return; }
+  buzzLast = Date.now();
+  const pl = await seal(G.key, packet(4, (Math.random()*65535)|0, 0, te.encode(JSON.stringify({ n:S.name }))));
+  c.pub(G.base + '/a', pl, false);
+  toast('🔔 Llamando a ' + G.name + '…'); vib(30);
+}
+function showRing(name){
+  $('#ringTxt').textContent = name + ' te está llamando';
+  $('#ring').classList.remove('hidden');
+  sfx.ring(); vib([300,150,300,150,300]);
+  clearTimeout(showRing.t); showRing.t = setTimeout(() => $('#ring').classList.add('hidden'), 9000);
+}
+
+/* ---------------- Ubicación ---------------- */
+let sharedLoc = null, myPos = null, watchId = null, lastPubLoc = null, battery = null;
+function locFrom(p){ return { la: +p.coords.latitude.toFixed(6), lo: +p.coords.longitude.toFixed(6), ac: Math.round(p.coords.accuracy), t: Date.now() }; }
+function grabLocation(share){
+  if (!navigator.geolocation) { toast('Este celu no da la ubicación'); return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    myPos = locFrom(p);
+    if (share) { sharedLoc = myPos; pubPresence(); if (share === 'btn') toast('📍 Ubicación compartida con ' + (G ? G.name : 'el grupo')); }
+    renderLocInfo(); renderMembers(); updateMap();
+  }, e => { toast(e.code === 1 ? 'Sin permiso de ubicación. Activalo en el navegador.' : 'No pude obtener la ubicación', 3500); },
+  { enableHighAccuracy: true, maximumAge: 20000, timeout: 15000 });
+}
+function applyLocMode(){
+  $$('#locSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === S.loc));
+  if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+  if (S.loc === 'live' && navigator.geolocation) {
+    watchId = navigator.geolocation.watchPosition(p => {
+      myPos = locFrom(p); sharedLoc = myPos;
+      const moved = !lastPubLoc || dist(lastPubLoc, myPos) > 20 || Date.now() - lastPubLoc.t > 60000;
+      if (moved) { lastPubLoc = myPos; pubPresence(); }
+      renderLocInfo(); updateMap();
+    }, e => { if (e.code === 1) toast('Sin permiso de ubicación. Activalo en el navegador.', 3500); },
+    { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+  }
+  if (S.loc === 'off') sharedLoc = null;
+  renderLocInfo(); pubPresence();
+}
+function renderLocInfo(){
+  const t = { live:'🟢 en vivo', talk:'cuando hablás', manual:'tocá 📍', off:'nadie te ve' }[S.loc];
+  $('#locInfo').textContent = t + (sharedLoc && S.loc !== 'off' ? ' · ' + ago(sharedLoc.t) : '');
+  $('#qLoc').classList.toggle('on', S.loc === 'live');
+}
+function pubPresence(){
+  if (!G) return;
+  const me = members.get(S.uid); if (me) Object.assign(me, { n:S.name, c:S.color, ts:Date.now(), loc:S.loc==='off'?null:sharedLoc, m:S.loc, b:battery });
+  publish('p/' + S.uid, { n:S.name, c:S.color, ts:Date.now(), on:document.visibilityState !== 'hidden', m:S.loc, loc: S.loc === 'off' ? null : sharedLoc, b:battery }, true, true);
+}
+if (navigator.getBattery) navigator.getBattery().then(b => { const u = () => { battery = Math.round(b.level*100); }; u(); b.addEventListener('levelchange', u); }).catch(()=>{});
+
+/* ---------------- Pantalla ---------------- */
+function setPtt(mode){
+  const b = $('#ptt'); b.className = mode || '';
+  const talker = currentTalker();
+  if (!mode && talker) b.className = 'rx busy';
+  if (!mode && !bestConn()) b.classList.add('off');
+  $('#pttLbl').textContent = mode === 'tx' ? (S.toggle ? 'TOCÁ PARA CORTAR' : 'HABLANDO') :
+    talker ? (talker.n.toUpperCase() + ' ESTÁ HABLANDO') : (S.toggle ? 'TOCÁ PARA HABLAR' : 'MANTENÉ PARA HABLAR');
+  b.querySelector('.ico').textContent = mode === 'tx' ? '📡' : talker ? '🔊' : '🎙️';
+}
+function setLevel(v, color){ const r = $('#pttRing'); r.style.setProperty('--lvl', v.toFixed(3)); r.style.setProperty('--ring', color || (tx ? 'var(--red)' : 'var(--acc)')); }
+function renderStatus(){
+  if (tx) return;
+  const t = currentTalker(), el = $('#status');
+  if (t) {
+    const m = members.get(t.uid), me = members.get(S.uid);
+    const where = (t.loc && myPos) ? 'a ' + fmtDist(dist(myPos, t.loc)) : (t.loc ? 'con ubicación' : '');
+    el.innerHTML = '<b style="color:' + esc(t.c) + '">🔊 ' + esc(t.n) + '</b><div class="mut small">' + (where ? '📍 ' + esc(where) : 'hablando…') + '</div>';
+  } else if (!G) el.innerHTML = '<b>Sin grupo</b><div class="mut small">Creá uno o unite en Ajustes</div>';
+  else if (!bestConn()) el.innerHTML = '<b>Conectando…</b><div class="mut small">Buscando señal</div>';
+  else el.innerHTML = '<b>Listo</b><div class="mut small">' + (S.toggle ? 'Tocá el botón para hablar' : 'Mantené apretado para hablar') + '</div>';
+  setPtt();
+}
+function avatar(m, talking){
+  return '<div class="av' + (talking ? ' talk' : '') + '" style="background:' + esc(m.c) + '">' + esc((m.n||'?')[0].toUpperCase()) + '<i class="' + (isOnline(m) ? 'on' : '') + '"></i></div>';
+}
+function renderMembers(){
+  const el = $('#members');
+  const list = [...members.values()].sort((a,b) => (a.uid===S.uid?-1:b.uid===S.uid?1:0) || (isOnline(b)-isOnline(a)) || b.ts-a.ts);
+  if (list.length <= 1) {
+    el.innerHTML = list.map(rowMember).join('') + '<div class="empty">Todavía no hay nadie más. Tocá <b>＋ Invitar</b> y mandales el link.</div>';
+  } else el.innerHTML = list.map(rowMember).join('');
+  el.querySelectorAll('[data-u]').forEach(r => r.onclick = () => { const m = members.get(r.dataset.u); if (m && m.loc) { tab('mapa'); setTimeout(() => focusMember(m.uid), 120); } });
+  renderNet();
+}
+function rowMember(m){
+  const me = m.uid === S.uid, talking = rx.has(m.uid) || (me && tx);
+  let line;
+  if (me) line = { live:'Compartiendo en vivo', talk:'Ubicación al hablar', manual:'Ubicación con botón', off:'Ubicación oculta' }[S.loc];
+  else if (m.loc) line = '📍 ' + (myPos ? fmtDist(dist(myPos, m.loc)) + ' · ' : '') + ago(m.loc.t);
+  else line = m.m === 'off' ? 'Ubicación oculta' : 'Sin ubicación todavía';
+  const st = me ? 'vos' : isOnline(m) ? 'en línea' : ago(m.ts);
+  const bat = (!me && m.b != null) ? ' · 🔋' + m.b + '%' : '';
+  return '<div class="member" data-u="' + esc(m.uid) + '">' + avatar(m, talking) +
+    '<div class="grow"><div class="row"><b class="ell">' + esc(m.n) + '</b><span class="mut small">' + esc(st) + esc(bat) + '</span></div>' +
+    '<div class="mut small ell">' + esc(line) + '</div></div>' + (m.loc && !me ? '<span class="mut">›</span>' : '') + '</div>';
+}
+function renderHistory(){
+  const el = $('#history');
+  if (!txHist.length) { el.innerHTML = '<div class="empty">Todavía nadie habló. Lo que se diga mientras tenés la app abierta queda acá para volver a escucharlo.</div>'; return; }
+  el.innerHTML = txHist.map((h, i) => {
+    const d = new Date(h.t), hh = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+    return '<div class="hist"><div class="chip" style="background:' + esc(h.c) + '"></div><div class="grow"><b>' + esc(h.n) + '</b> <span class="mut small">' + hh + ' · ' + fmtSec(h.dur) + (h.loc ? ' · 📍' : '') + '</span></div>' +
+      (h.loc ? '<button class="btn sm" data-loc="' + i + '">📍</button>' : '') + '<button class="btn sm" data-play="' + i + '">▶</button></div>';
+  }).join('');
+  el.querySelectorAll('[data-play]').forEach(b => b.onclick = () => replay(+b.dataset.play));
+  el.querySelectorAll('[data-loc]').forEach(b => b.onclick = () => { const h = txHist[+b.dataset.loc]; tab('mapa'); setTimeout(() => { if (map) map.setView([h.loc.la, h.loc.lo], 16); }, 120); });
+}
+function renderGroups(){
+  const sel = $('#grpSel');
+  sel.innerHTML = S.groups.map(g => '<option value="' + esc(g.code) + '"' + (G && g.code === G.code ? ' selected' : '') + '>📻 ' + esc(g.name) + '</option>').join('');
+  $('#grpList').innerHTML = S.groups.length ? S.groups.map(g =>
+    '<div class="list-g"><div class="grow"><div class="row"><b class="ell">' + esc(g.name) + '</b>' + (G && G.code === g.code ? '<span class="tag">ACTIVO</span>' : '') + '</div>' +
+    '<div class="mut small"><code>' + esc(fmtCode(g.code)) + '</code></div></div>' +
+    '<button class="btn sm" data-inv="' + esc(g.code) + '">Invitar</button><button class="btn sm red" data-del="' + esc(g.code) + '">Salir</button></div>').join('')
+    : '<div class="empty">No estás en ningún grupo.</div>';
+  $$('[data-inv]').forEach(b => b.onclick = () => invite(b.dataset.inv));
+  $$('[data-del]').forEach(b => b.onclick = () => leaveGroup(b.dataset.del));
+}
+
+/* ---------------- Mapa ---------------- */
+let map = null, markers = new Map(), mapFitted = false;
+function initMap(){
+  if (map) { map.invalidateSize(); return; }
+  if (!window.L) { const m = $('#mapmsg'); m.textContent = 'No se pudo cargar el mapa (¿sin internet?). Las distancias siguen en la pestaña Radio.'; m.classList.remove('hidden'); return; }
+  map = L.map('map', { zoomControl: false, attributionControl: true }).setView([-34.8155, -58.4686], 14);
+  L.tileLayer('https://{s}.basemap.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd',
+    attribution: '© OpenStreetMap · © CARTO' }).addTo(map);
+  updateMap(); fitAll();
+}
+function updateMap(){
+  if (!map) return;
+  const keep = new Set();
+  for (const m of members.values()) {
+    const loc = m.uid === S.uid ? (myPos || sharedLoc) : m.loc;
+    if (!loc) continue;
+    keep.add(m.uid);
+    const old = Date.now() - loc.t > 15*60000;
+    const html = '<div class="pin' + (old ? ' old' : '') + '"><div class="b" style="background:' + esc(m.c) + '">' + esc((m.n||'?')[0].toUpperCase()) + '</div><div class="n">' + esc(m.uid === S.uid ? 'Vos' : m.n) + '</div></div>';
+    const icon = L.divIcon({ html, className: '', iconSize: [80, 56], iconAnchor: [40, 22] });
+    const pop = '<b>' + esc(m.uid === S.uid ? 'Vos' : m.n) + '</b><br><span style="opacity:.7">' + esc(ago(loc.t)) + (loc.ac ? ' · ±' + loc.ac + ' m' : '') +
+      (m.uid !== S.uid && myPos ? '<br>a ' + esc(fmtDist(dist(myPos, loc))) : '') + '</span>' +
+      (m.uid !== S.uid ? '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + loc.la + ',' + loc.lo + '">Cómo llegar</a>' : '');
+    let mk = markers.get(m.uid);
+    if (!mk) { mk = L.marker([loc.la, loc.lo], { icon }).addTo(map).bindPopup(pop); markers.set(m.uid, mk); }
+    else { mk.setLatLng([loc.la, loc.lo]); mk.setIcon(icon); mk.setPopupContent(pop); }
+  }
+  for (const [u, mk] of markers) if (!keep.has(u)) { mk.remove(); markers.delete(u); }
+}
+function fitAll(){
+  if (!map) return;
+  const pts = [...markers.values()].map(m => m.getLatLng());
+  if (pts.length === 1) map.setView(pts[0], 15);
+  else if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.25), { maxZoom: 16 });
+}
+function focusMember(uid){ const mk = markers.get(uid); if (mk && map) { map.setView(mk.getLatLng(), 16); mk.openPopup(); } }
+
+/* ---------------- Grupos: crear, unirse, invitar, salir ---------------- */
+function addGroup(code, name){
+  code = normCode(code);
+  let g = S.groups.find(x => x.code === code);
+  if (!g) { g = { code, name: (name || 'Grupo').slice(0,24) }; S.groups.push(g); }
+  else if (name && g.name === 'Grupo') g.name = name.slice(0,24);
+  save(); return g;
+}
+function inviteLink(code){
+  const g = S.groups.find(x => x.code === code);
+  return location.origin + location.pathname + '#g=' + fmtCode(code) + '&n=' + encodeURIComponent(g ? g.name : '');
+}
+async function invite(code){
+  code = code || (G && G.code); if (!code) return;
+  const g = S.groups.find(x => x.code === code), url = inviteLink(code);
+  const text = 'Sumate a "' + (g ? g.name : 'mi grupo') + '" en Handyvs, el handy con ubicación 📻';
+  if (navigator.share) { try { await navigator.share({ title: 'Handyvs', text, url }); return; } catch(e){ if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('Link copiado. Pegalo en WhatsApp.'); }
+  catch(e){ prompt('Copiá este link y mandalo:', url); }
+}
+function leaveGroup(code){
+  const g = S.groups.find(x => x.code === code); if (!g) return;
+  if (!confirm('¿Salir de "' + g.name + '"? Se borra tu ubicación del grupo. Podés volver con el link.')) return;
+  groupCrypto(code).then(k => { conns.filter(c => c.ok).forEach(c => c.pub(k.base + '/p/' + S.uid, new Uint8Array(0), true)); });
+  S.groups = S.groups.filter(x => x.code !== code);
+  if (S.active === code) { S.active = S.groups[0] ? S.groups[0].code : null; save(); if (S.active) activate(S.active); else { G = null; members.clear(); renderGroups(); renderMembers(); renderStatus(); } }
+  else { save(); renderGroups(); }
+}
+function askNewGroup(){
+  const name = prompt('Nombre del grupo nuevo:', 'Amigos'); if (!name) return;
+  const g = addGroup(newCode(), name.trim()); activate(g.code).then(() => { tab('radio'); invite(g.code); });
+}
+function askJoin(){
+  const t = prompt('Pegá el link o el código del grupo:'); if (!t) return;
+  const inv = parseInvite(t); if (!inv) { toast('Ese código no parece válido'); return; }
+  const name = inv.name || prompt('¿Cómo se llama este grupo?', 'Familia') || 'Grupo';
+  const g = addGroup(inv.code, name); activate(g.code).then(() => { tab('radio'); toast('📻 Entraste a ' + g.name); });
+}
+function handleHash(){
+  const inv = parseInvite(location.hash); if (!inv) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!S.setupDone) { pendingInvite = inv; return true; }
+  const g = addGroup(inv.code, inv.name || 'Grupo'); activate(g.code); toast('📻 Entraste a ' + g.name); return true;
+}
+let pendingInvite = null;
+
+/* ---------------- Navegación y ajustes ---------------- */
+function tab(name){
+  $$('.tab').forEach(t => { t.classList.toggle('hidden', t.id !== name); t.classList.toggle('on', t.id === name); });
+  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  if (name === 'mapa') setTimeout(() => { initMap(); if (map) { map.invalidateSize(); if (!mapFitted) { fitAll(); mapFitted = true; } } }, 30);
+  if (name === 'ajustes') fillSettings();
+}
+function swatches(el, onPick){
+  el.innerHTML = COLORS.map(c => '<button class="sw' + (c === S.color ? ' on' : '') + '" data-c="' + c + '" style="background:' + c + '"></button>').join('');
+  el.querySelectorAll('.sw').forEach(b => b.onclick = () => { S.color = b.dataset.c; save(); el.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b)); onPick && onPick(); });
+}
+function fillSettings(){
+  $('#cfName').value = S.name;
+  swatches($('#cfColors'), () => { pubPresence(); renderMembers(); updateMap(); });
+  $('#oToggle').classList.toggle('on', S.toggle); $('#oFx').classList.toggle('on', S.fx); $('#oVib').classList.toggle('on', S.vib);
+  $('#oVol').value = S.vol; $('#cfBrokers').value = brokers().join('\n');
+  renderGroups();
+}
+let wakeLock = null, wakeWanted = false;
+async function setWake(on){
+  wakeWanted = on;
+  if (on) {
+    try { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; renderWake(); }); toast('💡 La pantalla queda prendida mientras la app esté abierta'); }
+    catch(e){ wakeWanted = false; toast('Este celu no deja mantener la pantalla prendida desde la web'); }
+  } else if (wakeLock) { try { await wakeLock.release(); } catch(e){} wakeLock = null; }
+  renderWake();
+}
+function renderWake(){ $('#qWake').classList.toggle('on', !!wakeLock); }
+let unlockShown = false;
+function showUnlock(){ if (audioReady()) return; $('#unlock').classList.remove('hidden'); unlockShown = true; }
+
+/* ---------------- Eventos ---------------- */
+function bind(){
+  const p = $('#ptt');
+  p.addEventListener('pointerdown', e => { e.preventDefault(); try { p.setPointerCapture(e.pointerId); } catch(_){}
+    if (S.toggle) { tx ? pttUp() : pttDown(); } else pttDown(); });
+  const up = e => { if (!S.toggle) pttUp(); };
+  p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up); p.addEventListener('lostpointercapture', up);
+  p.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); if (S.toggle) { tx ? pttUp() : pttDown(); } else pttDown(); } });
+  document.addEventListener('keyup', e => { if (e.code === 'Space' && !S.toggle && document.activeElement.tagName !== 'INPUT') pttUp(); });
+
+  $('#qBuzz').onclick = sendBuzz;
+  $('#qLoc').onclick = () => { if (S.loc === 'off') { toast('Elegiste no compartir. Cambiá la opción de abajo para mostrarte.'); return; } grabLocation('btn'); };
+  $('#qWake').onclick = () => setWake(!wakeLock);
+  $('#qInvite').onclick = () => invite();
+  $$('#locSeg button').forEach(b => b.onclick = () => {
+    S.loc = b.dataset.v; save(); applyLocMode();
+    if (S.loc === 'live' || S.loc === 'talk') grabLocation(S.loc === 'live');
+    renderMembers();
+  });
+  $('#grpSel').onchange = e => activate(e.target.value);
+  $$('nav button').forEach(b => b.onclick = () => tab(b.dataset.tab));
+  $('#mAll').onclick = fitAll;
+  $('#mMe').onclick = () => { if (myPos && map) map.setView([myPos.la, myPos.lo], 16); else grabLocation(false); };
+  $('#cfName').onchange = e => { const v = e.target.value.trim(); if (v) { S.name = v.slice(0,20); save(); pubPresence(); renderMembers(); updateMap(); } };
+  $('#oToggle').onclick = () => { S.toggle = !S.toggle; save(); fillSettings(); renderStatus(); };
+  $('#oFx').onclick = () => { S.fx = !S.fx; save(); buildFx(); fillSettings(); };
+  $('#oVib').onclick = () => { S.vib = !S.vib; save(); fillSettings(); };
+  $('#oVol').oninput = e => { S.vol = +e.target.value; save(); if (master) master.gain.value = S.vol; };
+  $('#cfBrokSave').onclick = () => { const l = $('#cfBrokers').value.split(/\s+/).filter(u => /^wss?:\/\//.test(u)); if (!l.length) { toast('Poné al menos un servidor wss://'); return; } S.brokers = l; save(); startNet(); toast('Servidores guardados'); };
+  $('#cfBrokReset').onclick = () => { S.brokers = null; save(); fillSettings(); startNet(); toast('Servidores de fábrica'); };
+  $('#gNew').onclick = askNewGroup; $('#gJoin').onclick = askJoin;
+  $('#unlockBtn').onclick = () => { initAudio(); $('#unlock').classList.add('hidden'); };
+  $('#ring').onclick = () => $('#ring').classList.add('hidden');
+  document.addEventListener('pointerdown', () => { if (ctx && ctx.state !== 'running') ctx.resume().catch(()=>{}); }, { capture: true });
+  window.addEventListener('hashchange', handleHash);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      conns.forEach(c => c.kick()); pubPresence();
+      if (wakeWanted && !wakeLock) setWake(true);
+      if (ctx && ctx.state !== 'running') showUnlock();
+      $('#hiddenWarn').classList.add('hidden');
+    } else { if (tx) pttUp(); pubPresence(); }
+  });
+  window.addEventListener('pagehide', () => { const me = S; publish('p/' + me.uid, { n:me.name, c:me.color, ts:Date.now(), on:false, m:me.loc, loc: me.loc === 'off' ? null : sharedLoc, b:battery }, true, true); });
+  setInterval(() => { pubPresence(); renderMembers(); renderLocInfo(); }, 30000);
+}
+
+/* ---------------- Primer uso ---------------- */
+function runSetup(){
+  $('#setup').classList.remove('hidden');
+  let mode = 'join';
+  $('#stName').value = S.name;
+  swatches($('#stColors'));
+  if (pendingInvite) { $('#stCode').value = fmtCode(pendingInvite.code); $('#stJoinName').value = pendingInvite.name || ''; }
+  $('#stNext').onclick = () => {
+    const n = $('#stName').value.trim(); if (!n) { toast('Poné tu nombre'); $('#stName').focus(); return; }
+    S.name = n.slice(0,20); save(); initAudio();
+    if (pendingInvite) { finishSetup(addGroup(pendingInvite.code, pendingInvite.name || 'Grupo')); return; }
+    $('#st1').classList.add('hidden'); $('#st2').classList.remove('hidden');
+  };
+  $$('#stMode button').forEach(b => b.onclick = () => { mode = b.dataset.v; $$('#stMode button').forEach(x => x.classList.toggle('on', x === b));
+    $('#stJoin').classList.toggle('hidden', mode !== 'join'); $('#stNew').classList.toggle('hidden', mode !== 'new'); });
+  $('#stBack').onclick = () => { $('#st2').classList.add('hidden'); $('#st1').classList.remove('hidden'); };
+  $('#stCode').oninput = e => { const inv = parseInvite(e.target.value); if (inv && inv.name && !$('#stJoinName').value) $('#stJoinName').value = inv.name; };
+  $('#stGo').onclick = () => {
+    initAudio();
+    if (mode === 'new') { const n = $('#stNewName').value.trim() || 'Familia'; finishSetup(addGroup(newCode(), n), true); }
+    else { const inv = parseInvite($('#stCode').value); if (!inv) { toast('Pegá un link o código válido'); return; }
+      finishSetup(addGroup(inv.code, $('#stJoinName').value.trim() || inv.name || 'Grupo')); }
+  };
+}
+async function finishSetup(g, created){
+  S.setupDone = true; save();
+  $('#setup').classList.add('hidden');
+  await openApp(g.code);
+  if (created) setTimeout(() => invite(g.code), 400);
+  else toast('📻 Entraste a ' + g.name);
+}
+async function openApp(code){
+  $('#app').classList.remove('hidden');
+  bind(); startNet();
+  await activate(code || S.active);
+  applyLocMode(); renderStatus();
+  if (S.loc === 'live' || S.loc === 'talk') grabLocation(S.loc === 'live');
+  if (!audioReady()) showUnlock();
+}
+
+/* ---------------- Arranque ---------------- */
+(function boot(){
+  handleHash.boot = true;
+  const inv = parseInvite(location.hash);
+  if (inv) { history.replaceState(null, '', location.pathname + location.search); if (S.setupDone) { addGroup(inv.code, inv.name || 'Grupo'); S.active = normCode(inv.code); save(); } else pendingInvite = inv; }
+  if (!window.isSecureContext || !crypto.subtle) { document.body.innerHTML = '<div style="padding:30px">Handyvs necesita abrirse con https:// (por ejemplo desde GitHub Pages).</div>'; return; }
+  if (!S.setupDone || !S.groups.length) { S.setupDone = false; runSetup(); }
+  else { openApp(S.active).then(() => { if (inv) toast('📻 Entraste a ' + (S.groups.find(g => g.code === normCode(inv.code)) || {}).name); }); }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

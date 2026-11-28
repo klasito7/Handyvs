@@ -201,7 +201,8 @@ textarea{text-transform:none;font-size:12px}
 .mm-pop a{color:var(--ink)}
 .mm-zoom{position:absolute;right:10px;top:10px;z-index:6;display:flex;flex-direction:column;gap:8px}
 .mm-zoom button{width:44px;height:44px;border-radius:10px;font-size:24px;font-weight:700;color:#d8dbe0;background:linear-gradient(180deg,#3b3f45,#2c2f34);box-shadow:0 3px 0 #121315}
-.mm-attr{position:absolute;right:6px;bottom:4px;z-index:4;font-size:10px;color:#9aa0a8;text-shadow:0 1px 2px #000;pointer-events:none}
+.mm-attr{position:absolute;right:6px;bottom:4px;z-index:4;font-size:10px;color:#333;background:rgba(255,255,255,.7);padding:1px 5px;border-radius:4px;pointer-events:none}
+.mm-style{font-size:20px!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tip{position:fixed;left:12px;right:12px;bottom:calc(14px + var(--sb));z-index:900;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;
   background:linear-gradient(180deg,var(--lcd1),var(--lcd2));color:var(--ink);box-shadow:0 0 0 4px #0e0f11,0 10px 30px #000;font-size:14px}
@@ -367,7 +368,7 @@ html{touch-action:manipulation}
 <!-- Hoja: preguntas -->
 <section class="sheet hidden" id="shFaq"><div class="sheet-in">
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title">PREGUNTAS</div></div></div>
-  <div class="sheet-body"><div class="panel"><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Puedo escuchar lo que mandé?</summary><div class="help tx">Sí: prendé el interruptor ECO al lado del logo HANDYVS. Al soltar el PTT se repite tu mensaje tal cual les llegó a los demás. También queda en CANAL como "VOS ▲" para escucharlo de nuevo.</div></details><details class="faq"><summary>Se escucha bajo o con mucho ruido</summary><div class="help tx">En MENÚ → SONIDO: probá el filtro SUAVE o LIMPIO (el HANDY imita una radio y suena más finito) y subí la perilla VOL. El SUPRESOR DE RUIDO (NORMAL o FUERTE) saca la calle o la tele de lo que mandás: lo tiene que tener prendido el que habla.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, todo: voz, mapa, ubicación, verificación y avisos. Abrila en Safari, tocá Compartir → Agregar a inicio y usala desde ese ícono (pantalla completa). Suena aunque tengas el iPhone en silencio (iOS 17 o más nuevo). Lo único que el iPhone no hace es vibrar desde una web.</div></details></div></div>
+  <div class="sheet-body"><div class="panel"><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Puedo escuchar lo que mandé?</summary><div class="help tx">Sí: prendé el interruptor ECO al lado del logo HANDYVS. Al soltar el PTT se repite tu mensaje tal cual les llegó a los demás. También queda en CANAL como "VOS ▲" para escucharlo de nuevo.</div></details><details class="faq"><summary>Se escucha bajo o con mucho ruido</summary><div class="help tx">En MENÚ → SONIDO: probá el filtro SUAVE o LIMPIO (el HANDY imita una radio y suena más finito) y subí la perilla VOL. El SUPRESOR DE RUIDO (NORMAL o FUERTE) saca la calle o la tele de lo que mandás: lo tiene que tener prendido el que habla.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>El mapa se ve negro o vacío</summary><div class="help tx">Tocá el botón ◐ del mapa para cambiar de estilo (CLARO, CALLES u OSCURO). Si un servidor de mapas no responde, la app prueba sola con otro. Las personas igual aparecen y en CANAL ves la distancia.</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, todo: voz, mapa, ubicación, verificación y avisos. Abrila en Safari, tocá Compartir → Agregar a inicio y usala desde ese ícono (pantalla completa). Suena aunque tengas el iPhone en silencio (iOS 17 o más nuevo). Lo único que el iPhone no hace es vibrar desde una web.</div></details></div></div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
 
@@ -409,7 +410,7 @@ html{touch-action:manipulation}
 <!-- Hoja: mapa -->
 <section class="sheet hidden" id="shMap"><div class="sheet-in">
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title" id="mapTitle">MAPA</div></div></div>
-  <div id="mapwrap"><div id="map"></div><div id="mapmsg" class="hidden"></div><div class="mm-attr">© OpenStreetMap · © CARTO</div></div>
+  <div id="mapwrap"><div id="map"></div><div id="mapmsg" class="hidden"></div><div class="mm-attr" id="mapAttr">© OpenStreetMap · © CARTO</div></div>
   <div class="sheet-foot">
     <button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button>
     <button class="key" id="mAll"><svg><use href="#i-users"/></svg><span class="silk">TODOS</span></button>
@@ -477,7 +478,7 @@ html{touch-action:manipulation}
       <div class="ph">08 · AYUDA</div>
       <div class="lseg"><button class="lbtn" id="oTut">TUTORIAL</button><button class="lbtn" id="oFaq">PREGUNTAS</button></div>
     </div>
-    <div class="help" style="text-align:center">HANDYVS V2.4 · hecho para los tuyos</div>
+    <div class="help" style="text-align:center">HANDYVS V2.5 · hecho para los tuyos</div>
   </div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
@@ -523,7 +524,7 @@ function load(){
   try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
   return Object.assign({
     uid: null, name: '', color: COLORS[0], groups: [], active: null,
-    loc: 'talk', toggle: false, fx: 'real', chirp: true, lcd: 'ambar', full: true, hist: 'session', echo: false, tutDone: false, nr: 'normal', verified: {}, known: {}, idk: null, vib: true, vol: 1.2, brokers: null, setupDone: false
+    loc: 'talk', toggle: false, fx: 'real', chirp: true, lcd: 'ambar', full: true, hist: 'session', echo: false, tutDone: false, nr: 'normal', mapStyle: 'claro', verified: {}, known: {}, idk: null, vib: true, vol: 1.2, brokers: null, setupDone: false
   }, s);
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
@@ -1073,10 +1074,13 @@ async function pubPresence(off){
 if (navigator.getBattery) navigator.getBattery().then(b => { const u = () => { battery = Math.round(b.level*100); }; u(); b.addEventListener('levelchange', u); }).catch(()=>{});
 
 /* ---------------- Mapa propio (sin librerías externas) ---------------- */
-const TILE_SRC = [
-  'https://{s}.basemap.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
-  'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
-];
+const TILE_SETS = {
+  claro:  { url: 'https://{s}.basemap.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png', name: 'CLARO', attr: '© OpenStreetMap · © CARTO' },
+  calles: { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', name: 'CALLES', attr: '© OpenStreetMap' },
+  oscuro: { url: 'https://{s}.basemap.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png', name: 'OSCURO', attr: '© OpenStreetMap · © CARTO' }
+};
+const MAP_STYLES = ['claro', 'calles', 'oscuro'];
+function tileOrder(){ const first = TILE_SETS[S.mapStyle] ? S.mapStyle : 'claro'; return [first, ...MAP_STYLES.filter(k => k !== first)]; }
 const lon2x = (lo, z) => (lo + 180) / 360 * 256 * 2 ** z;
 const lat2y = (la, z) => { const r = la * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 256 * 2 ** z; };
 const x2lon = (x, z) => x / (256 * 2 ** z) * 360 - 180;
@@ -1088,9 +1092,9 @@ class MiniMap {
     this.layer = document.createElement('div'); this.layer.className = 'mm-layer'; el.appendChild(this.layer);
     this.pop = document.createElement('div'); this.pop.className = 'mm-pop hidden'; el.appendChild(this.pop);
     const zb = document.createElement('div'); zb.className = 'mm-zoom';
-    zb.innerHTML = '<button aria-label="Acercar">+</button><button aria-label="Alejar">−</button>'; el.appendChild(zb);
-    zb.children[0].onclick = () => this.zoomBy(1); zb.children[1].onclick = () => this.zoomBy(-1);
-    this.tiles = new Map(); this.src = 0; this.ok = 0; this.fail = 0; this.ptrs = new Map(); this.lastTap = 0;
+    zb.innerHTML = '<button aria-label="Acercar">+</button><button aria-label="Alejar">−</button><button aria-label="Cambiar estilo del mapa" class="mm-style">◐</button>'; el.appendChild(zb);
+    zb.children[0].onclick = () => this.zoomBy(1); zb.children[1].onclick = () => this.zoomBy(-1); zb.children[2].onclick = () => this.nextStyle();
+    this.tiles = new Map(); this.ptrs = new Map(); this.lastTap = 0; this.order = tileOrder(); this.useSource(0);
     this.cv.addEventListener('pointerdown', e => this.down(e));
     this.cv.addEventListener('pointermove', e => this.move(e));
     ['pointerup','pointercancel','pointerleave'].forEach(t => this.cv.addEventListener(t, e => this.up(e)));
@@ -1124,17 +1128,32 @@ class MiniMap {
       const now = Date.now(); if (now - this.lastTap < 320) { this.zoomBy(1); this.lastTap = 0; } else { this.lastTap = now; this.hidePop(); }
     }
   }
-  tileUrl(z, x, y){ return TILE_SRC[this.src].replace('{s}', 'abcd'[(x + y) % 4]).replace('{z}', z).replace('{x}', x).replace('{y}', y); }
+  useSource(i){
+    this.src = i; this.ok = 0; this.fail = 0; this.tiles.clear(); this.t0 = Date.now();
+    const set = TILE_SETS[this.order[i]];
+    $('#mapAttr').textContent = set.attr + (i ? ' · MAPA DE RESPALDO' : '');
+    $('#mapmsg').classList.add('hidden');
+    clearTimeout(this.watch);
+    // si en 8 s no llegó ninguna imagen (ni error), pruebo el siguiente servidor
+    this.watch = setTimeout(() => { if (!this.ok) this.failover(); }, 8000);
+    this.draw();
+  }
+  failover(){
+    if (this.src < this.order.length - 1) { this.useSource(this.src + 1); lcdMsg('PROBANDO OTRO MAPA'); }
+    else showMapMsg('NO CARGAN LOS MAPAS. REVISÁ INTERNET O PROBÁ CON WIFI. LAS DISTANCIAS SIGUEN EN CANAL.');
+  }
+  nextStyle(){
+    const cur = this.order[this.src], next = MAP_STYLES[(MAP_STYLES.indexOf(cur) + 1) % MAP_STYLES.length];
+    S.mapStyle = next; save(); this.order = tileOrder(); this.useSource(0); toast('MAPA ' + TILE_SETS[next].name);
+  }
+  tileUrl(z, x, y){ return TILE_SETS[this.order[this.src]].url.replace('{s}', 'abcd'[(x + y) % 4]).replace('{z}', z).replace('{x}', x).replace('{y}', y); }
   tile(z, x, y){
     const k = this.src + '/' + z + '/' + x + '/' + y; let t = this.tiles.get(k);
     if (!t) {
-      t = new Image(); t.decoding = 'async'; t.referrerPolicy = 'no-referrer';
+      t = new Image(); t.decoding = 'async';   // con referer: OpenStreetMap lo exige
       t.onload = () => { this.ok++; this.draw(); };
       t.onerror = () => { this.fail++; t.bad = true;
-        if (!this.ok && this.fail >= 6) {
-          if (this.src < TILE_SRC.length - 1) { this.src++; this.fail = 0; this.tiles.clear(); this.draw(); }
-          else showMapMsg('NO CARGAN LOS MAPAS. REVISÁ INTERNET. LAS DISTANCIAS SIGUEN EN CANAL.');
-        } };
+        if (!this.ok && this.fail >= 6) this.failover(); };
       t.src = this.tileUrl(z, x, y); this.tiles.set(k, t);
       if (this.tiles.size > 400) { const first = this.tiles.keys().next().value; this.tiles.delete(first); }
     }
@@ -1143,7 +1162,7 @@ class MiniMap {
   draw(){ if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.render(); }); }
   render(){
     const c = this.cv.getContext('2d'), d = this.dpr; c.setTransform(d, 0, 0, d, 0, 0);
-    c.fillStyle = '#1a1d22'; c.fillRect(0, 0, this.w, this.h);
+    c.fillStyle = this.order[this.src] === 'oscuro' ? '#1a1d22' : '#d9d6cf'; c.fillRect(0, 0, this.w, this.h);
     const zi = Math.max(3, Math.min(19, Math.round(this.z))), sc = 2 ** (this.z - zi), ts = 256 * sc;
     const cx = lon2x(this.lo, zi), cy = lat2y(this.la, zi), n = 2 ** zi;
     const x0 = Math.floor((cx - this.w / 2 / sc) / 256), x1 = Math.floor((cx + this.w / 2 / sc) / 256);
@@ -1152,7 +1171,7 @@ class MiniMap {
       const px = (tx * 256 - cx) * sc + this.w / 2, py = (ty * 256 - cy) * sc + this.h / 2;
       const img = this.tile(zi, ((tx % n) + n) % n, ty);
       if (img) c.drawImage(img, px, py, ts + 0.5, ts + 0.5);
-      else { c.strokeStyle = '#23272e'; c.strokeRect(px, py, ts, ts); }
+      else { c.strokeStyle = this.order[this.src] === 'oscuro' ? '#23272e' : '#c8c4bb'; c.strokeRect(px, py, ts, ts); }
     }
     for (const mk of markers.values()) { const p = this.project(mk.la, mk.lo); mk.el.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; if (this.popFor === mk) this.placePop(mk); }
   }

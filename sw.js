@@ -1,7 +1,7 @@
 // Handyvs: guarda la app para abrirla rápido. La página siempre se pide primero a internet
 // (así las actualizaciones llegan enseguida) y solo usa la copia si no hay conexión.
-const CACHE = 'handyvs-v1.1';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'handyvs-v2';
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './handylcd.woff'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

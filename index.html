@@ -215,6 +215,23 @@ textarea{text-transform:none;font-size:12px}
 /* Primer uso */
 #setup{position:fixed;inset:0;overflow:auto;padding:calc(18px + var(--st)) 16px calc(18px + var(--sb))}
 #setup .sheet-in{gap:16px;max-width:440px}
+.safety{font-family:HandyLCD,monospace;font-size:34px;text-align:center;letter-spacing:.06em;padding:10px 0 12px}
+.tpanel{min-height:300px;display:flex;flex-direction:column}
+.tstep{display:flex;flex-direction:column;gap:12px;flex:1}
+.tbig{font-family:HandyLCD,monospace;font-size:64px;line-height:1;text-align:center;padding:14px 0 6px}
+.ttl{font-family:HandyLCD,monospace;font-size:21px;text-transform:uppercase;text-align:center}
+.help.tx{color:var(--ink);font-size:15px;padding:0}
+.help.tx b{color:var(--ink)}
+.tdots{display:flex;justify-content:center;gap:8px;padding:4px 0}
+.tdots i{width:9px;height:9px;border-radius:2px;background:#3a3e43}
+.tdots i.on{background:var(--orange);box-shadow:0 0 6px var(--orange)}
+.faq{border-bottom:2px dotted color-mix(in srgb,var(--ink) 30%,transparent);padding:4px 0}
+.faq:last-child{border:0}
+.faq summary{font-size:14px;padding:9px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"▶ ";}
+.faq[open] summary::before{content:"▼ ";}
+.faq .help{padding:0 0 10px 18px;font-size:14px}
 .hello{font-family:HandyLCD,monospace;text-transform:uppercase;font-size:22px;line-height:1.3}
 </style>
 </head>
@@ -319,6 +336,38 @@ textarea{text-transform:none;font-size:12px}
   </div>
 </div></section>
 
+<!-- Hoja: tutorial -->
+<section class="sheet hidden" id="shHelp"><div class="sheet-in">
+  <div class="sheet-head"><div class="lcd lit"><div class="sheet-title" id="tutTitle">TUTORIAL 1/6</div></div></div>
+  <div class="sheet-body"><div class="panel tpanel"><div class="tstep" data-step="0"><div class="tbig">PTT</div><div class="ttl">MANTENÉ PARA HABLAR</div><div class="help tx">Apretá el botón grande <b>PTT</b> y hablá. Soltalo para cortar: suena el "cambio" y los demás saben que terminaste. Si otro está hablando dice <b>OCUPADO</b>, como en un handy de verdad.</div></div><div class="tstep hidden" data-step="1"><div class="tbig">CH</div><div class="ttl">CANALES</div><div class="help tx">Cada canal es un grupo con código secreto (Familia, Amigos…). La perilla <b>CANAL</b> pasa de uno a otro y <b>VOL</b> sube el volumen. Para sumar gente: tecla <b>CANAL → INVITAR</b> y mandás el link por WhatsApp.</div></div><div class="tstep hidden" data-step="2"><div class="tbig">LCD</div><div class="ttl">LA PANTALLA</div><div class="help tx">Arriba: señal, TX (hablás) o RX (escuchás), hora y batería. Después el canal y cuántos hay conectados. En grande: <b>LISTO</b>, tu tiempo al aire o quién te habla, con su distancia. El LED se pone <b>rojo</b> al hablar y <b>verde</b> al escuchar.</div></div><div class="tstep hidden" data-step="3"><div class="tbig">KEYS</div><div class="ttl">LAS TECLAS</div><div class="help tx"><b>LLAMAR</b> le hace sonar un timbre a todos. <b>UBIC</b> elige cómo compartís tu ubicación. <b>MAPA</b> muestra dónde está cada uno. <b>CANAL</b>: quién está y lo último que se dijo. <b>LUZ</b> deja la pantalla prendida. <b>MENÚ</b>: todo lo demás.</div></div><div class="tstep hidden" data-step="4"><div class="tbig">✓</div><div class="ttl">VERIFICÁ A TU GENTE</div><div class="help tx">Cualquiera con el link puede entrar y ponerse cualquier nombre. Para estar seguro: tecla <b>CANAL</b>, tocá a la persona y comparen el número de 12 cifras (por teléfono o en persona). Si coincide, aparece <b>✓</b>. Si después alguien usa su nombre desde otro celu, aparece <b>!</b>.</div></div><div class="tstep hidden" data-step="5"><div class="tbig">ON</div><div class="ttl">PARA QUE TE LLEGUE</div><div class="help tx">La app tiene que estar <b>abierta</b> para escuchar: con el celu bloqueado no llega el audio. Si lo vas a dejar quieto, tocá <b>LUZ</b>. Agregala a la pantalla de inicio para usarla como app y en pantalla completa.</div></div></div><div class="tdots"><i data-d="0"></i><i data-d="1"></i><i data-d="2"></i><i data-d="3"></i><i data-d="4"></i><i data-d="5"></i></div></div>
+  <div class="sheet-foot">
+    <button class="key" id="tutPrev"><svg><use href="#i-back"/></svg><span class="silk" id="tutPrevL">SALTAR</span></button>
+    <button class="key orange" id="tutNext"><span id="tutNextL">SIGUIENTE ▶</span></button>
+  </div>
+</div></section>
+
+<!-- Hoja: preguntas -->
+<section class="sheet hidden" id="shFaq"><div class="sheet-in">
+  <div class="sheet-head"><div class="lcd lit"><div class="sheet-title">PREGUNTAS</div></div></div>
+  <div class="sheet-body"><div class="panel"><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, en Safari. Para pantalla completa: Compartir → Agregar a inicio, y abrila desde ese ícono.</div></details></div></div>
+  <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
+</div></section>
+
+<!-- Hoja: una persona -->
+<section class="sheet hidden" id="shPeer"><div class="sheet-in">
+  <div class="sheet-head"><div class="lcd lit"><div class="sheet-title" id="peerTitle">CONTACTO</div></div></div>
+  <div class="sheet-body">
+    <div class="panel">
+      <div class="t lcdf" style="font-size:20px" id="peerState"></div>
+      <div class="s lcdf" style="font-size:13px;opacity:.8;margin-top:4px" id="peerInfo"></div>
+      <button class="lbtn wide" id="peerMap" style="margin-top:10px"> VER EN EL MAPA</button>
+    </div>
+    <div class="panel"><div class="ph">VERIFICAR IDENTIDAD 1 A 1</div><div id="peerVerify"></div></div>
+    <div class="help">Cada celu tiene su propia clave secreta. El número de arriba sale de tu clave y la de esta persona: si los dos ven el mismo, están hablando de verdad entre ustedes. Una vez verificado, al lado del nombre aparece ✓; si alguien usa su nombre desde otro celu aparece ! en lugar de ✓.</div>
+  </div>
+  <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
+</div></section>
+
 <!-- Hoja: ubicación -->
 <section class="sheet hidden" id="shLoc"><div class="sheet-in">
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title">UBICACIÓN</div></div></div>
@@ -380,13 +429,21 @@ textarea{text-transform:none;font-size:12px}
       <div class="tg"><div><div class="t">VOLUMEN</div></div><input type="range" id="oVol" min="0.3" max="2.5" step="0.1" style="width:150px"></div>
     </div>
     <div class="panel">
-      <div class="ph">05 · BOTÓN Y AVISOS</div>
+      <div class="ph">05 · TRANSMISIONES</div>
+      <div class="t lcdf" style="font-size:15px;margin-bottom:7px">GUARDAR HISTORIAL</div>
+      <div class="lseg" id="oHist"><button class="lbtn" data-v="off">NO</button><button class="lbtn" data-v="session">SESIÓN</button><button class="lbtn" data-v="device">EN EL CELU</button></div>
+      <div class="tg" style="border-bottom:2px dotted color-mix(in srgb,var(--ink) 30%,transparent)"><div class="s" id="histHelp" style="font-family:var(--silkfont);font-size:12px;opacity:.8"></div></div>
+      <div class="tg"><div><div class="t">ESCUCHAR LO QUE MANDÉ</div><div class="s">Al soltar el PTT se repite tu mensaje, así sabés cómo salió</div></div><button class="lbtn" id="oEcho">OFF</button></div>
+      <button class="lbtn wide" id="oHistDel" style="margin-top:6px">BORRAR HISTORIAL</button>
+    </div>
+    <div class="panel">
+      <div class="ph">06 · BOTÓN Y AVISOS</div>
       <div class="tg"><div><div class="t">TOCAR PARA HABLAR</div><div class="s">Un toque empieza, otro corta (manos libres)</div></div><button class="lbtn" id="oToggle">OFF</button></div>
       <div class="tg"><div><div class="t">VIBRAR</div><div class="s">Cuando alguien habla o te llama</div></div><button class="lbtn" id="oVib">ON</button></div>
     </div>
     <div class="panel">
-      <div class="ph">06 · PRIVACIDAD</div>
-      <div class="help" style="color:var(--ink);padding:0">🔒 Voz y ubicaciones viajan <b style="color:var(--ink)">cifradas</b> con el código del canal: los servidores no pueden escuchar ni leer nada. 🗝️ El código es la llave: pasalo solo a quien quieras. 🙈 Sin cuentas, nada guardado en servidores.</div>
+      <div class="ph">07 · PRIVACIDAD</div>
+      <div class="help" style="color:var(--ink);padding:0">🔒 Voz y ubicaciones viajan <b style="color:var(--ink)">cifradas</b> con el código del canal: los servidores no pueden escuchar ni leer nada. 🗝️ El código es la llave: pasalo solo a quien quieras. 🙈 Sin cuentas, nada guardado en servidores. ✓ Verificá a cada persona desde CANAL: así nadie puede hacerse pasar por ella. Si entra alguien nuevo, la radio te avisa.</div>
       <details style="margin-top:8px"><summary>▶ AVANZADO: SERVIDORES</summary>
         <div style="display:flex;flex-direction:column;gap:7px;padding-top:6px">
           <div class="help" style="color:var(--ink);padding:0">Todos en el canal tienen que tener la misma lista. La voz sale por el primero que funcione.</div>
@@ -395,7 +452,11 @@ textarea{text-transform:none;font-size:12px}
         </div>
       </details>
     </div>
-    <div class="help" style="text-align:center">HANDYVS V2 · hecho para los tuyos</div>
+    <div class="panel">
+      <div class="ph">08 · AYUDA</div>
+      <div class="lseg"><button class="lbtn" id="oTut">TUTORIAL</button><button class="lbtn" id="oFaq">PREGUNTAS</button></div>
+    </div>
+    <div class="help" style="text-align:center">HANDYVS V2.1 · hecho para los tuyos</div>
   </div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
@@ -437,7 +498,7 @@ function load(){
   try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
   return Object.assign({
     uid: null, name: '', color: COLORS[0], groups: [], active: null,
-    loc: 'talk', toggle: false, fx: 'real', chirp: true, lcd: 'ambar', full: true, vib: true, vol: 1.2, brokers: null, setupDone: false
+    loc: 'talk', toggle: false, fx: 'real', chirp: true, lcd: 'ambar', full: true, hist: 'session', echo: false, tutDone: false, verified: {}, known: {}, idk: null, vib: true, vol: 1.2, brokers: null, setupDone: false
   }, s);
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
@@ -596,9 +657,10 @@ async function activate(code){
   const k = await groupCrypto(g.code);
   G = Object.assign({ code: g.code, name: g.name }, k);
   members.set(S.uid, { uid:S.uid, n:S.name, c:S.color, ts:Date.now(), on:true, loc:sharedLoc, m:S.loc });
+  actT = Date.now();
   conns.forEach(c => c.sub(G.base + '/#'));
   renderGroups(); renderMembers(); renderHistory(); updateMap();
-  pubPresence();
+  pubPresence(); histLoadDB();
 }
 
 /* ---------------- Mensajes entrantes ---------------- */
@@ -612,10 +674,15 @@ async function onMsg(topic, payload){
     let p; try { p = JSON.parse(td.decode(raw)); } catch(e){ return; }
     const old = members.get(uid);
     if (old && old.ts > p.ts) return;
+    let pk = null;
+    if (typeof p.k === 'string' && typeof p.sg === 'string' && await verifySig(p.k, p.sg, g.tid + '|' + uid + '|' + p.ts + '|' + String(p.n || ''))) pk = p.k;
+    if (G !== g) return;
     dbg.pres++;
-    members.set(uid, { uid, n:String(p.n||'?').slice(0,20), c:/^#[0-9a-f]{6}$/i.test(p.c)?p.c:'#888888', ts:+p.ts||0, on:!!p.on,
-      loc: validLoc(p.loc), m:p.m, b: (typeof p.b === 'number') ? p.b : null });
-    renderMembers(); updateMap(); renderNet();
+    const nm = String(p.n||'?').slice(0,20);
+    members.set(uid, { uid, n:nm, c:/^#[0-9a-f]{6}$/i.test(p.c)?p.c:'#888888', ts:+p.ts||0, on:!!p.on,
+      loc: validLoc(p.loc), m:p.m, b: (typeof p.b === 'number') ? p.b : null, pk });
+    noteMember(uid, nm);
+    renderMembers(); updateMap(); renderNet(); if (peerUid === uid) renderPeer();
   } else if (sub === 'a') {
     const raw = await unseal(g.key, payload); if (!raw || G !== g || raw.length < 13) return;
     onAudio(raw);
@@ -741,6 +808,8 @@ async function pttDown(){
   if (tx !== me) { releaseMicSoon(); return; }   // soltó antes de que abriera el micrófono
   if (S.loc === 'talk') grabLocation(true);
   const startInfo = { n:S.name, c:S.color }; if (S.loc !== 'off' && sharedLoc) startInfo.loc = sharedLoc;
+  if (ID) { startInfo.sg = await sign(G.tid + '|' + S.uid + '|' + me.txid); if (tx !== me) { releaseMicSoon(); return; } }
+  me.rec = [];
   sendTx(1, te.encode(JSON.stringify(startInfo)));
   sfx.press(); vib(25);
   me.start = Date.now(); me.ready = true;
@@ -771,6 +840,7 @@ function flushTx(me){
   const out = new Uint8Array(me.bl);
   for (let i = 0; i < me.bl; i++) out[i] = lin2mu(Math.max(-32768, Math.min(32767, Math.round(me.buf[i] * 32767))));
   me.bl = 0;
+  if (me.rec) me.rec.push(out);
   sendTx(2, out, me);
 }
 function sendTx(type, payload, me = tx){
@@ -791,6 +861,12 @@ function pttUp(){
     clearInterval(me.timer);
     me.nodes.forEach(n => { try { n.disconnect(); } catch(e){} });
     sfx.release();
+    const mu = joinMu(me.rec || []);
+    if (mu.length > RATE * 0.3) {
+      const h = { uid:S.uid, n:S.name, c:S.color, t:me.start, dur: mu.length / RATE, mu, loc: S.loc !== 'off' ? sharedLoc : null, mine:true };
+      addHist(h);
+      if (S.echo) setTimeout(() => { if (!tx && !rx.size) replayEntry(h, true); }, 450);
+    }
   }
   releaseMicSoon(); setLevel(0); setPtt(); renderStatus();
 }
@@ -814,8 +890,12 @@ function onAudio(p){
     if (st) endRx(uid, true);
     let info = {}; if (type === 1) try { info = JSON.parse(td.decode(data)); } catch(e){}
     const m = who(uid);
-    st = { uid, txid, n: String(info.n || m.n || '?').slice(0,20), c: info.c || m.c || '#888', t: Date.now(), chunks: [], samples: 0, next: 0, loc: validLoc(info.loc) };
+    st = { uid, txid, n: String(info.n || m.n || '?').slice(0,20), c: info.c || m.c || '#888', t: Date.now(), chunks: [], samples: 0, next: 0, loc: validLoc(info.loc), mark: '' };
     rx.set(uid, st); dbg.rxStart++;
+    { const mm = members.get(uid), tr = trust(mm);
+      if (tr === 'changed') st.mark = '!';
+      else if (tr === 'ok' && typeof info.sg === 'string') { const s0 = st; verifySig(mm.pk, info.sg, G.tid + '|' + uid + '|' + txid).then(v => { s0.mark = v ? '✓' : '!'; renderLcd(); }); }
+      else if (tr === 'ok') st.mark = '!'; }
     if (st.loc) { const mm = members.get(uid); if (mm) { mm.loc = st.loc; updateMap(); } }
     sfx.open(); startHiss(); vib(40);
     if (!audioReady()) showUnlock();
@@ -823,9 +903,8 @@ function onAudio(p){
   }
   clearTimeout(st.to); st.to = setTimeout(() => endRx(uid), 1600);
   if (type === 2) {
-    const f = new Float32Array(data.length);
-    for (let i = 0; i < data.length; i++) f[i] = MU[data[i]];
-    st.chunks.push(f); st.samples += f.length;
+    const f = muToF32(data);
+    st.chunks.push(data.slice()); st.samples += f.length;
     playChunk(st, f);
   } else if (type === 3) endRx(uid);
 }
@@ -853,10 +932,7 @@ function endRx(uid, silent){
   stopHiss(wait/1000);
   setTimeout(() => { if (!silent && !rx.size) sfx.roger(); if (!rx.size) setLevel(0); renderStatus(); renderMembers(); }, wait);
   if (st.samples > RATE * 0.3) {
-    const all = new Float32Array(st.samples); let o = 0; st.chunks.forEach(c => { all.set(c, o); o += c.length; });
-    txHist.unshift({ uid, n: st.n, c: st.c, t: st.t, dur: st.samples / RATE, pcm: all, loc: st.loc });
-    if (txHist.length > 15) txHist.pop();
-    renderHistory();
+    addHist({ uid, n: st.n, c: st.c, t: st.t, dur: st.samples / RATE, mu: joinMu(st.chunks), loc: st.loc });
   }
 }
 function stopAllRx(){ [...rx.keys()].forEach(u => endRx(u, true)); }
@@ -873,11 +949,11 @@ function demoFx(){
   sfx.open(); startHiss(); s.start(ctx.currentTime + 0.1); s.onended = () => { stopHiss(); sfx.roger(); };
 }
 let replaySrc = null;
-function replay(i){
-  const h = txHist[i]; if (!h) return;
+function replay(i){ const h = txHist[i]; if (h) replayEntry(h); }
+function replayEntry(h, echo){
   initAudio(); if (replaySrc) try { replaySrc.stop(); } catch(e){}
-  const s = ctx.createBufferSource(); s.buffer = makeBuffer(h.pcm); s.connect(rxIn); s.start(); replaySrc = s;
-  toast('▶ ' + h.n + ' · ' + fmtSec(h.dur));
+  const s = ctx.createBufferSource(); s.buffer = makeBuffer(muToF32(h.mu)); s.connect(rxIn); s.start(); replaySrc = s;
+  lcdMsg((echo ? 'ASI SALIO: ' : '▶ ') + (h.mine ? 'VOS' : h.n) + ' ' + fmtSec(h.dur), Math.max(2000, h.dur * 1000));
 }
 
 /* ---------------- Timbre ---------------- */
@@ -925,10 +1001,14 @@ function applyLocMode(){
   if (S.loc === 'off') sharedLoc = null;
   renderLocInfo(); pubPresence();
 }
-function pubPresence(){
+async function pubPresence(off){
   if (!G) return;
-  const me = members.get(S.uid); if (me) Object.assign(me, { n:S.name, c:S.color, ts:Date.now(), loc:S.loc==='off'?null:sharedLoc, m:S.loc, b:battery });
-  publish('p/' + S.uid, { n:S.name, c:S.color, ts:Date.now(), on:document.visibilityState !== 'hidden', m:S.loc, loc: S.loc === 'off' ? null : sharedLoc, b:battery }, true, true);
+  const g = G, ts = Date.now();
+  const me = members.get(S.uid); if (me) Object.assign(me, { n:S.name, c:S.color, ts, loc:S.loc==='off'?null:sharedLoc, m:S.loc, b:battery });
+  const p = { n:S.name, c:S.color, ts, on: !off && document.visibilityState !== 'hidden', m:S.loc, loc: S.loc === 'off' ? null : sharedLoc, b:battery };
+  if (ID) { p.k = ID.pub; p.sg = await sign(g.tid + '|' + S.uid + '|' + ts + '|' + S.name); }
+  if (G !== g) return;
+  publish('p/' + S.uid, p, true, true);
 }
 if (navigator.getBattery) navigator.getBattery().then(b => { const u = () => { battery = Math.round(b.level*100); }; u(); b.addEventListener('levelchange', u); }).catch(()=>{});
 
@@ -999,13 +1079,13 @@ function leaveGroup(code){
 }
 function askNewGroup(){
   const name = prompt('Nombre del grupo nuevo:', 'Amigos'); if (!name) return;
-  const g = addGroup(newCode(), name.trim()); activate(g.code).then(() => { closeSheet(); invite(g.code); });
+  const g = addGroup(newCode(), name.trim()); activate(g.code).then(() => { closeAllSheets(); invite(g.code); });
 }
 function askJoin(){
   const t = prompt('Pegá el link o el código del grupo:'); if (!t) return;
   const inv = parseInvite(t); if (!inv) { toast('Ese código no parece válido'); return; }
   const name = inv.name || prompt('¿Cómo se llama este grupo?', 'Familia') || 'Grupo';
-  const g = addGroup(inv.code, name); activate(g.code).then(() => { closeSheet(); toast('📻 Entraste a ' + g.name); });
+  const g = addGroup(inv.code, name); activate(g.code).then(() => { closeAllSheets(); toast('📻 Entraste a ' + g.name); });
 }
 function handleHash(){
   const inv = parseInvite(location.hash); if (!inv) return false;
@@ -1014,6 +1094,146 @@ function handleHash(){
   const g = addGroup(inv.code, inv.name || 'Grupo'); activate(g.code); toast('📻 Entraste a ' + g.name); return true;
 }
 let pendingInvite = null;
+
+/* ---------------- Identidad (verificación 1 a 1) ---------------- */
+let ID = null, actT = 0;
+const b64 = u => btoa(String.fromCharCode(...u));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function initIdentity(){
+  try {
+    if (S.idk && S.idk.priv && S.idk.pub) {
+      const priv = await crypto.subtle.importKey('jwk', S.idk.priv, { name:'ECDSA', namedCurve:'P-256' }, false, ['sign']);
+      ID = { priv, pub: S.idk.pub }; return;
+    }
+    const kp = await crypto.subtle.generateKey({ name:'ECDSA', namedCurve:'P-256' }, true, ['sign','verify']);
+    const jwk = await crypto.subtle.exportKey('jwk', kp.privateKey);
+    const raw = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
+    S.idk = { priv: jwk, pub: b64(raw) }; save();
+    ID = { priv: kp.privateKey, pub: S.idk.pub };
+  } catch(e){ ID = null; dbg.errors.push('id:' + e.message); }
+}
+async function sign(str){
+  if (!ID) return null;
+  return b64(new Uint8Array(await crypto.subtle.sign({ name:'ECDSA', hash:'SHA-256' }, ID.priv, te.encode(str))));
+}
+const pkCache = new Map();
+async function verifySig(pub, sig, str){
+  try {
+    let k = pkCache.get(pub);
+    if (!k) { k = await crypto.subtle.importKey('raw', unb64(pub), { name:'ECDSA', namedCurve:'P-256' }, false, ['verify']); pkCache.set(pub, k); }
+    return await crypto.subtle.verify({ name:'ECDSA', hash:'SHA-256' }, k, unb64(sig), te.encode(str));
+  } catch(e){ return false; }
+}
+function trust(m){
+  if (!m || m.uid === S.uid) return 'me';
+  const pin = S.verified[m.uid];
+  if (!pin) return 'none';
+  return m.pk === pin ? 'ok' : 'changed';
+}
+function trustMark(m){ const t = trust(m); return t === 'ok' ? '✓' : t === 'changed' ? '!' : ''; }
+async function safetyCode(a, b){
+  const [x, y] = [a, b].sort();
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', te.encode('handyvs-verif|' + x + '|' + y)));
+  const out = []; for (let i = 0; i < 6; i += 2) out.push(String(((h[i] << 8) | h[i+1]) % 10000).padStart(4, '0'));
+  return out.join(' ');
+}
+function noteMember(uid, n){
+  if (!G) return;
+  const k = S.known[G.tid] || (S.known[G.tid] = []);
+  if (k.includes(uid)) return;
+  k.push(uid); if (k.length > 300) k.shift(); save();
+  if (Date.now() - actT > 6000) { lcdMsg('NUEVO EN EL CANAL: ' + n, 6000); vib([40,60,40]); if (audioReady() && S.chirp) { tone(1600, ctx.currentTime, 0.06, 0.06); tone(2100, ctx.currentTime + 0.08, 0.08, 0.06); } }
+}
+
+/* ---------------- Historial (memoria o celu, cifrado) ---------------- */
+let idb = null;
+function openDB(){
+  if (idb) return Promise.resolve(idb);
+  return new Promise(res => {
+    try {
+      const r = indexedDB.open('handyvs', 1);
+      r.onupgradeneeded = () => { const s = r.result.createObjectStore('hist', { keyPath: 'id' }); s.createIndex('g', 'g'); };
+      r.onsuccess = () => { idb = r.result; res(idb); };
+      r.onerror = () => res(null);
+    } catch(e){ res(null); }
+  });
+}
+async function dbTx(mode, fn){
+  const d = await openDB(); if (!d) return null;
+  return new Promise(res => { const t = d.transaction('hist', mode), s = t.objectStore('hist'); let out = null;
+    const r = fn(s); if (r) r.onsuccess = () => { out = r.result; }; t.oncomplete = () => res(out); t.onerror = () => res(null); });
+}
+async function histSaveDB(h){
+  if (!G || S.hist !== 'device') return;
+  const meta = te.encode(JSON.stringify({ uid:h.uid, n:h.n, c:h.c, t:h.t, dur:h.dur, loc:h.loc, mine:!!h.mine }));
+  const rec = { id: h.id, g: G.tid, t: h.t, m: await seal(G.key, meta), a: await seal(G.key, h.mu) };
+  await dbTx('readwrite', s => s.put(rec));
+}
+async function histLoadDB(){
+  if (!G || S.hist !== 'device') return;
+  const g = G, all = await dbTx('readonly', s => s.index('g').getAll(g.tid)) || [];
+  const cut = Date.now() - 7 * 86400000, keep = [];
+  for (const r of all.sort((a, b) => b.t - a.t)) {
+    if (r.t < cut || keep.length >= 30) { dbTx('readwrite', s => s.delete(r.id)); continue; }
+    const m = await unseal(g.key, r.m), a = await unseal(g.key, r.a);
+    if (!m || !a) continue;
+    try { keep.push(Object.assign(JSON.parse(td.decode(m)), { id: r.id, mu: a })); } catch(e){}
+  }
+  if (G !== g) return;
+  txHist.length = 0; keep.forEach(h => txHist.push(h)); renderHistory();
+}
+async function histClearDB(all){
+  if (all) return dbTx('readwrite', s => s.clear());
+  if (G) { const g = G.tid, recs = await dbTx('readonly', s => s.index('g').getAllKeys(g)) || []; for (const id of recs) await dbTx('readwrite', s => s.delete(id)); }
+}
+function addHist(h){
+  if (S.hist === 'off') return;
+  h.id = h.id || (Date.now() + '-' + rid(5));
+  txHist.unshift(h); if (txHist.length > 30) txHist.pop();
+  renderHistory(); histSaveDB(h);
+}
+function setHistMode(v){
+  const was = S.hist; S.hist = v; save();
+  if (v === 'off') { txHist.length = 0; histClearDB(true); lcdMsg('HISTORIAL APAGADO'); }
+  else if (v === 'session' && was === 'device') { histClearDB(true); lcdMsg('SOLO MIENTRAS ESTA ABIERTA'); }
+  else if (v === 'device') { txHist.forEach(h => histSaveDB(h)); lcdMsg('SE GUARDA EN EL CELU 7 DIAS'); }
+  renderHistory(); fillSettings();
+}
+function muToF32(mu){ const f = new Float32Array(mu.length); for (let i = 0; i < mu.length; i++) f[i] = MU[mu[i]]; return f; }
+function joinMu(chunks){ const n = chunks.reduce((a, c) => a + c.length, 0), out = new Uint8Array(n); let o = 0; chunks.forEach(c => { out.set(c, o); o += c.length; }); return out; }
+
+/* ---------------- Ficha de una persona (verificar) ---------------- */
+let peerUid = null;
+async function openPeer(uid){
+  const m = members.get(uid); if (!m || uid === S.uid) return;
+  peerUid = uid; openSheet('shPeer'); await renderPeer();
+}
+async function renderPeer(){
+  const m = members.get(peerUid); if (!m || openId !== 'shPeer') return;
+  $('#peerTitle').textContent = m.n;
+  const t = trust(m);
+  $('#peerState').textContent = t === 'ok' ? '✓ VERIFICADO' : t === 'changed' ? '! LA CLAVE CAMBIÓ' : 'SIN VERIFICAR';
+  $('#peerState').style.color = t === 'changed' ? '#8b0000' : '';
+  $('#peerInfo').textContent = (isOnline(m) ? '● EN LÍNEA' : '○ ' + ago(m.ts)) + (m.loc ? ' ·  ' + (myPos ? fmtDist(dist(myPos, m.loc)) + ' · ' : '') + ago(m.loc.t) : '') + (m.b != null ? ' · ' + batGlyph(m.b) + m.b + '%' : '');
+  $('#peerMap').classList.toggle('hidden', !m.loc);
+  const box = $('#peerVerify');
+  if (!ID || !m.pk) {
+    box.innerHTML = '<div class="empty">' + (!m.pk ? esc(m.n) + ' TIENE UNA VERSIÓN VIEJA O NO MANDÓ SU CLAVE. PEDILE QUE ACTUALICE LA APP.' : 'TU CELU NO PUDO CREAR LA CLAVE.') + '</div>';
+    return;
+  }
+  const code = await safetyCode(ID.pub, m.pk);
+  box.innerHTML =
+    (t === 'changed' ? '<div class="empty" style="opacity:1;color:#8b0000">! LA CLAVE DE ' + esc(m.n) + ' NO ES LA QUE VERIFICASTE. PUEDE SER QUE CAMBIÓ DE CELU O QUE ALGUIEN SE HACE PASAR. VOLVÉ A VERIFICAR.</div>' : '') +
+    '<div class="safety">' + esc(code) + '</div>' +
+    '<div class="help" style="color:var(--ink);padding:0 0 10px">Llamalo o juntate con ' + esc(m.n) + ' y comparen este número. Tiene que ser <b style="color:var(--ink)">el mismo en los dos celus</b>. Si coincide, nadie se está haciendo pasar por él/ella.</div>' +
+    (t === 'ok'
+      ? '<button class="lbtn wide" id="pvUnpin">QUITAR VERIFICACIÓN</button>'
+      : '<div class="lseg"><button class="lbtn" id="pvOk">✓ COINCIDE</button><button class="lbtn" id="pvNo">NO COINCIDE</button></div>');
+  const ok = $('#pvOk'), no = $('#pvNo'), un = $('#pvUnpin');
+  if (ok) ok.onclick = () => { S.verified[m.uid] = m.pk; save(); lcdMsg('✓ ' + m.n + ' VERIFICADO'); renderPeer(); renderMembers(); };
+  if (no) no.onclick = () => { delete S.verified[m.uid]; save(); toast('No coincide: no le creas a ese contacto. Si pasa de nuevo, creá un canal nuevo.', 5000); renderPeer(); renderMembers(); };
+  if (un) un.onclick = () => { delete S.verified[m.uid]; save(); renderPeer(); renderMembers(); };
+}
 
 /* ---------------- Pantalla LCD ---------------- */
 const COLS = 18, BCOLS = 9;
@@ -1064,7 +1284,7 @@ function renderLcd(){
     l3 = '' + bars(lvl, COLS - 1);
     l4 = S.toggle ? 'TOCA PARA CORTAR' : 'SOLTA PARA CORTAR';
   } else if (t) {
-    l2 = '' + t.n;
+    l2 = (t.mark || '') + t.n;
     l3 = t.loc ? ' ' + (myPos ? 'A ' + fmtDist(dist(myPos, t.loc)) : 'CON UBICACION') : 'HABLANDO...';
     l4 = '' + bars(lvl, COLS - 1);
   } else if (!G) { l2 = 'SIN CANAL'; l3 = 'MENU > CANALES'; l4 = ''; }
@@ -1072,7 +1292,7 @@ function renderLcd(){
   else {
     l2 = 'LISTO';
     const h = txHist[0];
-    l3 = h ? 'ULT ' + h.n + ' ' + hhmm(h.t) : (S.toggle ? 'TOCA EL PTT' : 'MANTENE EL PTT');
+    l3 = h ? (h.mine ? 'ENVIADO ' : 'ULT ' + h.n + ' ') + hhmm(h.t) : (S.toggle ? 'TOCA EL PTT' : 'MANTENE EL PTT');
     l4 = 'UBIC: ' + ({ live:'EN VIVO', talk:'AL HABLAR', manual:'CON BOTON', off:'OCULTA' }[S.loc]);
   }
   if (lcdMsgQ) { if (now > lcdMsgQ.until) lcdMsgQ = null; else if (!tx && !t) l4 = marquee(lcdMsgQ.text, COLS); }
@@ -1114,7 +1334,7 @@ function renderMembers(){
   const el = $('#members'); if (!el) return;
   const list = [...members.values()].sort((a,b) => (a.uid===S.uid?-1:b.uid===S.uid?1:0) || (isOnline(b)-isOnline(a)) || b.ts-a.ts);
   el.innerHTML = list.map(rowMember).join('') + (list.length <= 1 ? '<div class="empty">NO HAY NADIE MÁS. TOCÁ INVITAR.</div>' : '');
-  el.querySelectorAll('[data-u]').forEach(r => r.onclick = () => { const m = members.get(r.dataset.u); if (m && m.loc && m.uid !== S.uid) { openSheet('shMap'); setTimeout(() => focusMember(m.uid), 200); } });
+  el.querySelectorAll('[data-u]').forEach(r => r.onclick = () => openPeer(r.dataset.u));
 }
 function rowMember(m){
   const me = m.uid === S.uid, talking = rx.has(m.uid) || (me && tx);
@@ -1125,16 +1345,17 @@ function rowMember(m){
   const st = me ? 'VOS' : isOnline(m) ? '● EN LÍNEA' : '○ ' + ago(m.ts);
   const bat = (!me && m.b != null) ? ' ' + batGlyph(m.b) + m.b + '%' : '';
   return '<div class="lrow" data-u="' + esc(m.uid) + '"><div class="sq' + (talking ? ' talk' : '') + '" style="background:' + esc(m.c) + '"></div>' +
-    '<div class="grow"><div class="row"><div class="t grow">' + esc(m.n) + '</div><div class="s">' + esc(st) + '</div></div>' +
-    '<div class="s">' + esc(line) + esc(bat) + '</div></div>' + (m.loc && !me ? '<div class="t">▶</div>' : '') + '</div>';
+    '<div class="grow"><div class="row"><div class="t grow">' + (trustMark(m) ? '<b' + (trust(m) === 'changed' ? ' style="color:#8b0000"' : '') + '>' + trustMark(m) + '</b> ' : '') + esc(m.n) + '</div><div class="s">' + esc(st) + '</div></div>' +
+    '<div class="s">' + esc(line) + esc(bat) + '</div></div>' + (!me ? '<div class="t">▶</div>' : '') + '</div>';
 }
 function renderHistory(){
   renderLcd();
   const el = $('#history'); if (!el) return;
+  if (S.hist === 'off') { el.innerHTML = '<div class="empty">HISTORIAL APAGADO. SE PRENDE EN MENÚ.</div>'; return; }
   if (!txHist.length) { el.innerHTML = '<div class="empty">TODAVÍA NADIE HABLÓ.</div>'; return; }
   el.innerHTML = txHist.map((h, i) =>
-    '<div class="lrow"><div class="sq" style="background:' + esc(h.c) + '"></div><div class="grow"><div class="t">' + esc(h.n) + '</div>' +
-    '<div class="s">' + hhmm(h.t) + ' · ' + fmtSec(h.dur) + (h.loc ? ' · ' : '') + '</div></div>' +
+    '<div class="lrow"><div class="sq" style="background:' + esc(h.c) + '"></div><div class="grow"><div class="t">' + (h.mine ? 'VOS ▲' : (trustMark(members.get(h.uid)) ? trustMark(members.get(h.uid)) + ' ' : '') + esc(h.n)) + '</div>' +
+    '<div class="s">' + (new Date(h.t).toDateString() !== new Date().toDateString() ? new Date(h.t).getDate() + '/' + (new Date(h.t).getMonth()+1) + ' ' : '') + hhmm(h.t) + ' · ' + fmtSec(h.dur) + (h.loc ? ' · ' : '') + '</div></div>' +
     (h.loc ? '<button class="lbtn" data-loc="' + i + '"></button>' : '') + '<button class="lbtn" data-play="' + i + '">▶ OÍR</button></div>').join('');
   el.querySelectorAll('[data-play]').forEach(b => b.onclick = () => replay(+b.dataset.play));
   el.querySelectorAll('[data-loc]').forEach(b => b.onclick = () => { const h = txHist[+b.dataset.loc]; openSheet('shMap'); setTimeout(() => { if (map) map.setView([h.loc.la, h.loc.lo], 16); }, 200); });
@@ -1155,23 +1376,32 @@ function renderGroups(){
 }
 
 /* ---------------- Hojas ---------------- */
-let openId = null;
-function openSheet(id){
-  if (openId === id) return;
-  if (openId) $('#' + openId).classList.add('hidden'); else history.pushState({ sheet: 1 }, '');
-  openId = id; $('#' + id).classList.remove('hidden');
+let openId = null, skipPop = 0; const sheetStack = [];
+function showSheet(id){
+  $('#' + id).classList.remove('hidden');
   if (id === 'shMap') setTimeout(() => { initMap(); if (map) { map.invalidateSize(); if (!mapFitted) { fitAll(); mapFitted = true; } } }, 40);
   if (id === 'shMenu') fillSettings();
   if (id === 'shList') { renderMembers(); renderHistory(); renderGroups(); }
   if (id === 'shLoc') renderLocInfo();
 }
+function openSheet(id){
+  if (openId === id) return;
+  if (openId) $('#' + openId).classList.add('hidden');
+  const i = sheetStack.indexOf(id); if (i >= 0) sheetStack.splice(i, 1);
+  sheetStack.push(id); history.pushState({ sheet: sheetStack.length }, '');
+  openId = id; showSheet(id);
+}
 function closeSheet(fromPop){
   if (!openId) return;
-  $('#' + openId).classList.add('hidden'); openId = null;
-  if (!fromPop) history.back();
+  $('#' + sheetStack.pop()).classList.add('hidden');
+  openId = sheetStack[sheetStack.length - 1] || null;
+  if (openId) showSheet(openId); else peerUid = null;
+  if (openId !== 'shPeer') peerUid = null;
+  if (!fromPop) { skipPop++; history.back(); }
   setTimeout(sizeLcd, 30);
 }
-function tab(name){ if (name === 'mapa') openSheet('shMap'); else if (name === 'ajustes') openSheet('shMenu'); else closeSheet(); }
+function closeAllSheets(){ while (openId) closeSheet(); }
+function tab(name){ if (name === 'mapa') openSheet('shMap'); else if (name === 'ajustes') openSheet('shMenu'); else closeAllSheets(); }
 
 /* ---------------- Ajustes ---------------- */
 function swatches(el, onPick){
@@ -1185,6 +1415,8 @@ function fillSettings(){
   onoff('#oToggle', S.toggle); onoff('#oChirp', S.chirp); onoff('#oVib', S.vib); onoff('#oFull', S.full);
   $$('#oFxSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === S.fx));
   $$('#oLcd button').forEach(b => b.classList.toggle('on', b.dataset.v === S.lcd));
+  $$('#oHist button').forEach(b => b.classList.toggle('on', b.dataset.v === S.hist)); onoff('#oEcho', S.echo);
+  $('#histHelp').textContent = { off:'No queda nada: lo que se dice se escucha una vez y desaparece.', session:'Se puede volver a escuchar mientras la app está abierta. Al cerrarla se borra.', device:'Se guarda cifrado en este celu (últimos 30, hasta 7 días). Nunca en servidores.' }[S.hist];
   $('#oVol').value = S.vol; $('#cfBrokers').value = brokers().join('\n');
   renderGroups();
 }
@@ -1233,6 +1465,7 @@ function applyKnobs(){
 let bound = false;
 function bind(){
   if (bound) return; bound = true;
+  bindHelp();
   const p = $('#ptt');
   p.addEventListener('pointerdown', e => { e.preventDefault(); try { p.setPointerCapture(e.pointerId); } catch(_){}
     lightUp(); if (S.toggle) { tx ? pttUp() : pttDown(); } else pttDown(); });
@@ -1253,7 +1486,7 @@ function bind(){
   $('#kCh').onclick = nextChannel;
   $('#kVol').onclick = nextVolume;
   $$('[data-close]').forEach(b => b.onclick = () => closeSheet());
-  window.addEventListener('popstate', () => { if (openId) closeSheet(true); });
+  window.addEventListener('popstate', () => { if (skipPop) { skipPop--; return; } if (openId) closeSheet(true); });
   $('#qInvite').onclick = () => invite();
   $('#qLoc').onclick = () => { if (S.loc === 'off') { toast('Elegiste no compartir. Cambialo arriba.'); return; } grabLocation('btn'); };
   $$('#locSeg button').forEach(b => b.onclick = () => {
@@ -1270,6 +1503,10 @@ function bind(){
   $('#oFull').onclick = () => { S.full = !S.full; save(); fillSettings(); if (S.full) goFull(); else if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); };
   $$('#oFxSeg button').forEach(b => b.onclick = () => { S.fx = b.dataset.v; save(); initAudio(); buildFx(); fillSettings(); demoFx(); });
   $$('#oLcd button').forEach(b => b.onclick = () => { S.lcd = b.dataset.v; save(); applyLcdColor(); fillSettings(); });
+  $$('#oHist button').forEach(b => b.onclick = () => setHistMode(b.dataset.v));
+  $('#oEcho').onclick = () => { S.echo = !S.echo; save(); fillSettings(); };
+  $('#oHistDel').onclick = () => { if (!confirm('¿Borrar todas las transmisiones guardadas?')) return; txHist.length = 0; histClearDB(true); renderHistory(); toast('Historial borrado'); };
+  $('#peerMap').onclick = () => { const u = peerUid; openSheet('shMap'); setTimeout(() => focusMember(u), 200); };
   $('#oVol').oninput = e => { S.vol = +e.target.value; save(); if (master) master.gain.value = S.vol; applyKnobs(); };
   $('#cfBrokSave').onclick = () => { const l = $('#cfBrokers').value.split(/\s+/).filter(u => /^wss?:\/\//.test(u)); if (!l.length) { toast('Poné al menos un servidor wss://'); return; } S.brokers = l; save(); startNet(); toast('Servidores guardados'); };
   $('#cfBrokReset').onclick = () => { S.brokers = null; save(); fillSettings(); startNet(); toast('Servidores de fábrica'); };
@@ -1286,8 +1523,33 @@ function bind(){
       if (ctx && ctx.state !== 'running') showUnlock();
     } else { if (tx) pttUp(); pubPresence(); }
   });
-  window.addEventListener('pagehide', () => { publish('p/' + S.uid, { n:S.name, c:S.color, ts:Date.now(), on:false, m:S.loc, loc: S.loc === 'off' ? null : sharedLoc, b:battery }, true, true); });
+  window.addEventListener('pagehide', () => pubPresence(true));
   setInterval(() => { pubPresence(); if (openId === 'shList') renderMembers(); }, 30000);
+}
+
+/* ---------------- Tutorial ---------------- */
+let tutI = 0;
+const TUT_N = 6;
+function showTut(i){
+  tutI = Math.max(0, Math.min(TUT_N - 1, i));
+  $$('.tstep').forEach(el => el.classList.toggle('hidden', +el.dataset.step !== tutI));
+  $$('.tdots i').forEach(d => d.classList.toggle('on', +d.dataset.d === tutI));
+  $('#tutTitle').textContent = 'TUTORIAL ' + (tutI + 1) + '/' + TUT_N;
+  $('#tutPrevL').textContent = tutI ? 'ATRÁS' : 'SALTAR';
+  $('#tutNextL').textContent = tutI === TUT_N - 1 ? '¡A HABLAR! ✓' : 'SIGUIENTE ▶';
+}
+function openTutorial(){ showTut(0); openSheet('shHelp'); }
+function endTutorial(){ S.tutDone = true; save(); closeAllSheets(); lcdMsg('LISTO: MANTENE EL PTT PARA HABLAR', 4000); }
+function bindHelp(){
+  $('#tutNext').onclick = () => { if (tutI === TUT_N - 1) endTutorial(); else showTut(tutI + 1); };
+  $('#tutPrev').onclick = () => { if (!tutI) endTutorial(); else showTut(tutI - 1); };
+  $$('.tdots i').forEach(d => d.onclick = () => showTut(+d.dataset.d));
+  $('#oTut').onclick = openTutorial;
+  $('#oFaq').onclick = () => openSheet('shFaq');
+  let x0 = null; const tp = $('.tpanel');
+  tp.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  tp.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) showTut(tutI + (dx < 0 ? 1 : -1)); });
 }
 
 /* ---------------- Primer uso ---------------- */
@@ -1318,18 +1580,20 @@ async function finishSetup(g, created){
   S.setupDone = true; save();
   $('#setup').classList.add('hidden');
   await openApp(g.code, true);
-  if (created) setTimeout(() => invite(g.code), 1800);
+  if (created) setTimeout(() => { closeAllSheets(); invite(g.code); }, S.tutDone ? 1800 : 600);
   else setTimeout(() => lcdMsg('ENTRASTE A ' + g.name), 1700);
 }
 async function openApp(code, booted){
   $('#device').classList.remove('hidden');
   applyLcdColor(); applyKnobs(); sizeLcd();
   if (document.fonts) document.fonts.ready.then(sizeLcd);
+  await initIdentity();
   bind(); startNet();
   await activate(code || S.active);
   applyLocMode(); renderStatus();
   if (S.loc === 'live' || S.loc === 'talk') grabLocation(S.loc === 'live');
   if (!audioReady()) showUnlock(); else if (booted) bootLcd();
+  if (!S.tutDone) setTimeout(() => { if (!S.tutDone && !openId) openTutorial(); }, booted ? 2600 : 900);
 }
 
 /* ---------------- Arranque ---------------- */

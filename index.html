@@ -12,7 +12,6 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="handylcd.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 @font-face{font-family:HandyLCD;src:url(handylcd.woff) format("woff");font-display:block}
 :root{
@@ -194,6 +193,20 @@ textarea{text-transform:none;font-size:12px}
 .pin .n{margin-top:3px;background:linear-gradient(180deg,var(--lcd1),var(--lcd2));color:var(--ink);font-family:HandyLCD,monospace;
   text-transform:uppercase;font-size:12px;padding:2px 6px;border-radius:4px;white-space:nowrap;box-shadow:0 0 0 2px #111}
 .pin.old{opacity:.5}
+.mm-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.mm-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mm-mk{position:absolute;left:0;top:0;width:90px;margin:-18px 0 0 -45px;display:flex;justify-content:center;pointer-events:auto}
+.mm-pop{position:absolute;left:0;top:0;z-index:5;padding:8px 11px;border-radius:6px;white-space:nowrap;font-size:13px;line-height:1.5;
+  background:linear-gradient(180deg,var(--lcd1),var(--lcd2));color:var(--ink);font-family:HandyLCD,monospace;text-transform:uppercase;box-shadow:0 0 0 3px #111,0 8px 20px #000a}
+.mm-pop a{color:var(--ink)}
+.mm-zoom{position:absolute;right:10px;top:10px;z-index:6;display:flex;flex-direction:column;gap:8px}
+.mm-zoom button{width:44px;height:44px;border-radius:10px;font-size:24px;font-weight:700;color:#d8dbe0;background:linear-gradient(180deg,#3b3f45,#2c2f34);box-shadow:0 3px 0 #121315}
+.mm-attr{position:absolute;right:6px;bottom:4px;z-index:4;font-size:10px;color:#9aa0a8;text-shadow:0 1px 2px #000;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tip{position:fixed;left:12px;right:12px;bottom:calc(14px + var(--sb));z-index:900;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;
+  background:linear-gradient(180deg,var(--lcd1),var(--lcd2));color:var(--ink);box-shadow:0 0 0 4px #0e0f11,0 10px 30px #000;font-size:14px}
+.tip b{font-weight:800}
+html{touch-action:manipulation}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--lcd1);color:var(--ink);font-family:HandyLCD,monospace;text-transform:uppercase}
 .leaflet-popup-content a{color:var(--ink);text-decoration:underline}
 .leaflet-container{font:12px var(--silkfont)}
@@ -304,7 +317,7 @@ textarea{text-transform:none;font-size:12px}
       <button class="knob" id="kVol" aria-label="Volumen"><span class="cap" id="volCap"></span><b class="silk">VOL</b></button>
     </div>
     <div class="bezel">
-      <div class="lcd" id="lcd">
+      <div class="lcd" id="lcd" aria-hidden="true">
         <div class="ln st" id="lSt"></div>
         <div class="ln" id="l1"></div>
         <div class="ln big" id="l2"></div>
@@ -314,7 +327,7 @@ textarea{text-transform:none;font-size:12px}
     </div>
     <div class="brand"><b>HANDY<i>VS</i></b><button class="eco" id="kEcho" aria-label="Escuchar lo que mandé"><span class="sl"><i></i></span><span class="silk">ECO</span></button></div>
     <div class="grille" id="grille">
-      <button id="ptt" aria-label="Hablar"><span class="ptt-ring" id="pttRing"></span><span id="pttLbl">PTT</span><small class="silk" id="pttSub">MANTENÉ</small></button>
+      <button id="ptt" aria-label="Hablar: mantené apretado"><span class="ptt-ring" id="pttRing"></span><span id="pttLbl">PTT</span><small class="silk" id="pttSub">MANTENÉ</small></button>
     </div>
     <div class="keys">
       <button class="key" id="kCall"><svg><use href="#i-bell"/></svg><span class="silk">LLAMAR</span></button>
@@ -354,7 +367,7 @@ textarea{text-transform:none;font-size:12px}
 <!-- Hoja: preguntas -->
 <section class="sheet hidden" id="shFaq"><div class="sheet-in">
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title">PREGUNTAS</div></div></div>
-  <div class="sheet-body"><div class="panel"><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Puedo escuchar lo que mandé?</summary><div class="help tx">Sí: prendé el interruptor ECO al lado del logo HANDYVS. Al soltar el PTT se repite tu mensaje tal cual les llegó a los demás. También queda en CANAL como "VOS ▲" para escucharlo de nuevo.</div></details><details class="faq"><summary>Se escucha bajo o con mucho ruido</summary><div class="help tx">En MENÚ → SONIDO: probá el filtro SUAVE o LIMPIO (el HANDY imita una radio y suena más finito) y subí la perilla VOL. El SUPRESOR DE RUIDO (NORMAL o FUERTE) saca la calle o la tele de lo que mandás: lo tiene que tener prendido el que habla.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, en Safari. Para pantalla completa: Compartir → Agregar a inicio, y abrila desde ese ícono.</div></details></div></div>
+  <div class="sheet-body"><div class="panel"><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Puedo escuchar lo que mandé?</summary><div class="help tx">Sí: prendé el interruptor ECO al lado del logo HANDYVS. Al soltar el PTT se repite tu mensaje tal cual les llegó a los demás. También queda en CANAL como "VOS ▲" para escucharlo de nuevo.</div></details><details class="faq"><summary>Se escucha bajo o con mucho ruido</summary><div class="help tx">En MENÚ → SONIDO: probá el filtro SUAVE o LIMPIO (el HANDY imita una radio y suena más finito) y subí la perilla VOL. El SUPRESOR DE RUIDO (NORMAL o FUERTE) saca la calle o la tele de lo que mandás: lo tiene que tener prendido el que habla.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, todo: voz, mapa, ubicación, verificación y avisos. Abrila en Safari, tocá Compartir → Agregar a inicio y usala desde ese ícono (pantalla completa). Suena aunque tengas el iPhone en silencio (iOS 17 o más nuevo). Lo único que el iPhone no hace es vibrar desde una web.</div></details></div></div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
 
@@ -396,7 +409,7 @@ textarea{text-transform:none;font-size:12px}
 <!-- Hoja: mapa -->
 <section class="sheet hidden" id="shMap"><div class="sheet-in">
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title" id="mapTitle">MAPA</div></div></div>
-  <div id="mapwrap"><div id="map"></div><div id="mapmsg" class="hidden"></div></div>
+  <div id="mapwrap"><div id="map"></div><div id="mapmsg" class="hidden"></div><div class="mm-attr">© OpenStreetMap · © CARTO</div></div>
   <div class="sheet-foot">
     <button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button>
     <button class="key" id="mAll"><svg><use href="#i-users"/></svg><span class="silk">TODOS</span></button>
@@ -464,7 +477,7 @@ textarea{text-transform:none;font-size:12px}
       <div class="ph">08 · AYUDA</div>
       <div class="lseg"><button class="lbtn" id="oTut">TUTORIAL</button><button class="lbtn" id="oFaq">PREGUNTAS</button></div>
     </div>
-    <div class="help" style="text-align:center">HANDYVS V2.3 · hecho para los tuyos</div>
+    <div class="help" style="text-align:center">HANDYVS V2.4 · hecho para los tuyos</div>
   </div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
@@ -472,9 +485,10 @@ textarea{text-transform:none;font-size:12px}
 <div id="unlock" class="hidden"><button id="unlockBtn" aria-label="Prender"><svg viewBox="0 0 24 24"><use href="#i-power"/></svg></button>
   <div><div class="silk" style="font-size:18px">PRENDER LA RADIO</div><div class="help" style="margin-top:6px">Tocá para escuchar a los demás</div></div></div>
 <div id="ring" class="hidden"><div class="big">&#xe004;</div><div id="ringTxt"></div><div style="font-size:14px">TOCÁ PARA CERRAR</div></div>
-<div id="toast"></div>
+<div id="toast" role="status"></div>
+<div id="sr" class="sr" aria-live="assertive"></div>
+<div id="iosTip" class="tip hidden" role="dialog" aria-label="Instalar en iPhone"><div class="grow">📲 <b>En iPhone:</b> tocá <b>Compartir</b> (el cuadrado con flecha) → <b>Agregar a inicio</b>. Así se abre en pantalla completa y funciona mejor.</div><button class="lbtn" id="iosTipOk">OK</button></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -496,6 +510,9 @@ const RATE = 12000;            // muestras por segundo de la voz (calidad handy)
 const CHUNK = RATE / 10;       // 100 ms por paquete (menos demora)
 const MAX_TX = 90;             // segundos máximos por transmisión
 const ONLINE_MS = 80000;
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_STANDALONE = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+function setAudioSession(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
 const dbg = window.__hvs = { tx:0, rx:0, rxStart:0, rxEnd:0, buzz:0, pres:0, errors:[] };
 
 /* ---------------- Estado guardado ---------------- */
@@ -709,6 +726,7 @@ function initAudio(){
     master = ctx.createGain(); master.gain.value = S.vol; master.connect(ctx.destination);
     rxIn = ctx.createGain(); buildFx();
   }
+  if (!tx) setAudioSession('playback');   // en iPhone: que suene aunque el celu esté en silencio
   if (ctx.state !== 'running') ctx.resume().catch(()=>{});
   return ctx;
 }
@@ -798,10 +816,11 @@ let mic = null, micStop = null, tx = null;
 async function getMic(){
   clearTimeout(micStop);
   if (mic && mic.getAudioTracks().some(t => t.readyState === 'live')) return mic;
-  mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true, channelCount:1 } });
+  setAudioSession('play-and-record');
+  mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: IS_IOS, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
   return mic;
 }
-function stopMic(){ clearTimeout(micStop); if (mic) mic.getTracks().forEach(t => t.stop()); mic = null; }
+function stopMic(){ clearTimeout(micStop); if (mic) mic.getTracks().forEach(t => t.stop()); mic = null; setAudioSession('playback'); }
 function releaseMicSoon(){ clearTimeout(micStop); micStop = setTimeout(() => { if (tx) return; mic && mic.getTracks().forEach(t=>t.stop()); mic = null; }, 45000); }
 function packet(type, txid, seq, payload){
   const p = payload || new Uint8Array(0), out = new Uint8Array(13 + p.length);
@@ -826,7 +845,7 @@ async function pttDown(){
   if (ID) { startInfo.sg = await sign(G.tid + '|' + S.uid + '|' + me.txid); if (tx !== me) { releaseMicSoon(); return; } }
   me.rec = [];
   sendTx(1, te.encode(JSON.stringify(startInfo)));
-  sfx.press(); vib(25);
+  sfx.press(); vib(25); announce('Al aire');
   me.start = Date.now(); me.ready = true;
   const src = ctx.createMediaStreamSource(stream);
   const hpTx = ctx.createBiquadFilter(); hpTx.type = 'highpass'; hpTx.frequency.value = 150; hpTx.Q.value = 0.7;   // viento, motores, golpes
@@ -837,7 +856,7 @@ async function pttDown(){
     ev.outputBuffer.getChannelData(0).fill(0);
     if (tx !== me) return;
     const d = ev.inputBuffer.getChannelData(0); let peak = 0;
-    gateBlock(d, me.gate, ctx.sampleRate);
+    gateBlock(d, me.gate, ctx.sampleRate); limitBlock(d, me);
     for (let i = 0; i < d.length; i++) {
       const v = d[i]; if (v > peak) peak = v; else if (-v > peak) peak = -v;
       me.acc += v; me.cnt++; me.ph += 1;
@@ -870,6 +889,11 @@ function gateBlock(d, st, sr){
   let g = st.g;
   for (let i = 0; i < d.length; i++) { g += (target - g) * (target > g ? up : down); d[i] *= g; }
   st.g = g;
+}
+function limitBlock(d, st){
+  let pk = 0; for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > pk) pk = a; }
+  const target = pk > 0.55 ? 0.55 / pk : 1; if (st.lim == null) st.lim = 1;
+  for (let i = 0; i < d.length; i++) { st.lim += (target - st.lim) * (target < st.lim ? 0.05 : 0.0004); d[i] *= st.lim; }
 }
 function flushTx(me){
   if (!me.bl) return;
@@ -933,7 +957,7 @@ function onAudio(p){
       else if (tr === 'ok' && typeof info.sg === 'string') { const s0 = st; verifySig(mm.pk, info.sg, G.tid + '|' + uid + '|' + txid).then(v => { s0.mark = v ? '✓' : '!'; renderLcd(); }); }
       else if (tr === 'ok') st.mark = '!'; }
     if (st.loc) { const mm = members.get(uid); if (mm) { mm.loc = st.loc; updateMap(); } }
-    sfx.open(); startHiss(); vib(40);
+    sfx.open(); startHiss(); vib(40); announce(st.n + ' está hablando');
     if (!audioReady()) showUnlock();
     renderStatus(); renderMembers();
   }
@@ -1048,15 +1072,100 @@ async function pubPresence(off){
 }
 if (navigator.getBattery) navigator.getBattery().then(b => { const u = () => { battery = Math.round(b.level*100); }; u(); b.addEventListener('levelchange', u); }).catch(()=>{});
 
-/* ---------------- Mapa ---------------- */
+/* ---------------- Mapa propio (sin librerías externas) ---------------- */
+const TILE_SRC = [
+  'https://{s}.basemap.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
+  'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+];
+const lon2x = (lo, z) => (lo + 180) / 360 * 256 * 2 ** z;
+const lat2y = (la, z) => { const r = la * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 256 * 2 ** z; };
+const x2lon = (x, z) => x / (256 * 2 ** z) * 360 - 180;
+const y2lat = (y, z) => { const n = Math.PI - 2 * Math.PI * y / (256 * 2 ** z); return 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))); };
+class MiniMap {
+  constructor(el){
+    this.el = el; this.la = -34.8155; this.lo = -58.4686; this.z = 14;
+    this.cv = document.createElement('canvas'); this.cv.className = 'mm-cv'; el.appendChild(this.cv);
+    this.layer = document.createElement('div'); this.layer.className = 'mm-layer'; el.appendChild(this.layer);
+    this.pop = document.createElement('div'); this.pop.className = 'mm-pop hidden'; el.appendChild(this.pop);
+    const zb = document.createElement('div'); zb.className = 'mm-zoom';
+    zb.innerHTML = '<button aria-label="Acercar">+</button><button aria-label="Alejar">−</button>'; el.appendChild(zb);
+    zb.children[0].onclick = () => this.zoomBy(1); zb.children[1].onclick = () => this.zoomBy(-1);
+    this.tiles = new Map(); this.src = 0; this.ok = 0; this.fail = 0; this.ptrs = new Map(); this.lastTap = 0;
+    this.cv.addEventListener('pointerdown', e => this.down(e));
+    this.cv.addEventListener('pointermove', e => this.move(e));
+    ['pointerup','pointercancel','pointerleave'].forEach(t => this.cv.addEventListener(t, e => this.up(e)));
+    this.cv.addEventListener('wheel', e => { e.preventDefault(); this.zoomBy(e.deltaY < 0 ? 0.5 : -0.5); }, { passive: false });
+    this.invalidateSize();
+  }
+  invalidateSize(){
+    const d = window.devicePixelRatio || 1; this.w = this.el.clientWidth; this.h = this.el.clientHeight; this.dpr = d;
+    this.cv.width = Math.max(1, this.w * d); this.cv.height = Math.max(1, this.h * d); this.draw();
+  }
+  setView(p, z){ this.la = Math.max(-85, Math.min(85, p[0])); this.lo = p[1]; if (z != null) this.z = Math.max(3, Math.min(19, z)); this.draw(); }
+  zoomBy(dz){ this.z = Math.max(3, Math.min(19, this.z + dz)); this.hidePop(); this.draw(); }
+  project(la, lo){ return { x: lon2x(lo, this.z) - lon2x(this.lo, this.z) + this.w / 2, y: lat2y(la, this.z) - lat2y(this.la, this.z) + this.h / 2 }; }
+  panBy(dx, dy){ this.lo = x2lon(lon2x(this.lo, this.z) - dx, this.z); this.la = Math.max(-85, Math.min(85, y2lat(lat2y(this.la, this.z) - dy, this.z))); this.draw(); }
+  down(e){
+    this.cv.setPointerCapture(e.pointerId); this.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); this.moved = false;
+    if (this.ptrs.size === 2) { const [a, b] = [...this.ptrs.values()]; this.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: this.z }; }
+  }
+  move(e){
+    const p = this.ptrs.get(e.pointerId); if (!p) return;
+    const nx = e.clientX, ny = e.clientY;
+    if (this.ptrs.size === 1) { const dx = nx - p.x, dy = ny - p.y; if (Math.abs(dx) + Math.abs(dy) > 2) this.moved = true; this.panBy(dx, dy); }
+    p.x = nx; p.y = ny;
+    if (this.ptrs.size === 2 && this.pinch) { const [a, b] = [...this.ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+      this.z = Math.max(3, Math.min(19, this.pinch.z + Math.log2(d / this.pinch.d))); this.moved = true; this.draw(); }
+  }
+  up(e){
+    if (!this.ptrs.has(e.pointerId)) return;
+    this.ptrs.delete(e.pointerId); if (this.ptrs.size < 2) this.pinch = null;
+    if (e.type === 'pointerup' && !this.moved && !this.ptrs.size) {
+      const now = Date.now(); if (now - this.lastTap < 320) { this.zoomBy(1); this.lastTap = 0; } else { this.lastTap = now; this.hidePop(); }
+    }
+  }
+  tileUrl(z, x, y){ return TILE_SRC[this.src].replace('{s}', 'abcd'[(x + y) % 4]).replace('{z}', z).replace('{x}', x).replace('{y}', y); }
+  tile(z, x, y){
+    const k = this.src + '/' + z + '/' + x + '/' + y; let t = this.tiles.get(k);
+    if (!t) {
+      t = new Image(); t.decoding = 'async'; t.referrerPolicy = 'no-referrer';
+      t.onload = () => { this.ok++; this.draw(); };
+      t.onerror = () => { this.fail++; t.bad = true;
+        if (!this.ok && this.fail >= 6) {
+          if (this.src < TILE_SRC.length - 1) { this.src++; this.fail = 0; this.tiles.clear(); this.draw(); }
+          else showMapMsg('NO CARGAN LOS MAPAS. REVISÁ INTERNET. LAS DISTANCIAS SIGUEN EN CANAL.');
+        } };
+      t.src = this.tileUrl(z, x, y); this.tiles.set(k, t);
+      if (this.tiles.size > 400) { const first = this.tiles.keys().next().value; this.tiles.delete(first); }
+    }
+    return t.complete && !t.bad && t.naturalWidth ? t : null;
+  }
+  draw(){ if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.render(); }); }
+  render(){
+    const c = this.cv.getContext('2d'), d = this.dpr; c.setTransform(d, 0, 0, d, 0, 0);
+    c.fillStyle = '#1a1d22'; c.fillRect(0, 0, this.w, this.h);
+    const zi = Math.max(3, Math.min(19, Math.round(this.z))), sc = 2 ** (this.z - zi), ts = 256 * sc;
+    const cx = lon2x(this.lo, zi), cy = lat2y(this.la, zi), n = 2 ** zi;
+    const x0 = Math.floor((cx - this.w / 2 / sc) / 256), x1 = Math.floor((cx + this.w / 2 / sc) / 256);
+    const y0 = Math.max(0, Math.floor((cy - this.h / 2 / sc) / 256)), y1 = Math.min(n - 1, Math.floor((cy + this.h / 2 / sc) / 256));
+    for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+      const px = (tx * 256 - cx) * sc + this.w / 2, py = (ty * 256 - cy) * sc + this.h / 2;
+      const img = this.tile(zi, ((tx % n) + n) % n, ty);
+      if (img) c.drawImage(img, px, py, ts + 0.5, ts + 0.5);
+      else { c.strokeStyle = '#23272e'; c.strokeRect(px, py, ts, ts); }
+    }
+    for (const mk of markers.values()) { const p = this.project(mk.la, mk.lo); mk.el.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; if (this.popFor === mk) this.placePop(mk); }
+  }
+  showPop(mk){ this.popFor = mk; this.pop.innerHTML = mk.pop; this.pop.classList.remove('hidden'); this.placePop(mk); }
+  placePop(mk){ const p = this.project(mk.la, mk.lo), hw = (this.pop.offsetWidth || 160) / 2, x = Math.max(hw + 6, Math.min(this.w - hw - 6, p.x)), up = p.y - 30 > (this.pop.offsetHeight || 90) + 6;
+    this.pop.style.transform = 'translate(' + x + 'px,' + (up ? p.y - 30 : p.y + 30) + 'px) translate(-50%,' + (up ? '-100%' : '0') + ')'; }
+  hidePop(){ this.popFor = null; this.pop.classList.add('hidden'); }
+}
 let map = null, markers = new Map(), mapFitted = false;
+function showMapMsg(t){ const m = $('#mapmsg'); m.textContent = t; m.classList.remove('hidden'); }
 function initMap(){
-  if (map) { map.invalidateSize(); return; }
-  if (!window.L) { const m = $('#mapmsg'); m.textContent = 'NO SE PUDO CARGAR EL MAPA. ¿SIN INTERNET? LAS DISTANCIAS ESTÁN EN CANAL.'; m.classList.remove('hidden'); return; }
-  map = L.map('map', { zoomControl: false, attributionControl: true }).setView([-34.8155, -58.4686], 14);
-  L.tileLayer('https://{s}.basemap.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd',
-    attribution: '© OpenStreetMap · © CARTO' }).addTo(map);
-  updateMap(); fitAll();
+  if (!map) map = new MiniMap($('#map'));
+  map.invalidateSize(); updateMap();
 }
 function updateMap(){
   if (!map) return;
@@ -1065,25 +1174,30 @@ function updateMap(){
     const loc = m.uid === S.uid ? (myPos || sharedLoc) : m.loc;
     if (!loc) continue;
     keep.add(m.uid);
-    const old = Date.now() - loc.t > 15*60000;
-    const html = '<div class="pin' + (old ? ' old' : '') + '"><div class="b" style="background:' + esc(m.c) + '">' + esc((m.n||'?')[0].toUpperCase()) + '</div><div class="n">' + esc(m.uid === S.uid ? 'VOS' : m.n) + '</div></div>';
-    const icon = L.divIcon({ html, className: '', iconSize: [80, 56], iconAnchor: [40, 22] });
-    const pop = '<b>' + esc(m.uid === S.uid ? 'Vos' : m.n) + '</b><br><span style="opacity:.7">' + esc(ago(loc.t)) + (loc.ac ? ' · ±' + loc.ac + ' m' : '') +
-      (m.uid !== S.uid && myPos ? '<br>a ' + esc(fmtDist(dist(myPos, loc))) : '') + '</span>' +
-      (m.uid !== S.uid ? '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + loc.la + ',' + loc.lo + '">Cómo llegar</a>' : '');
+    const old = Date.now() - loc.t > 15 * 60000, me = m.uid === S.uid;
     let mk = markers.get(m.uid);
-    if (!mk) { mk = L.marker([loc.la, loc.lo], { icon }).addTo(map).bindPopup(pop); markers.set(m.uid, mk); }
-    else { mk.setLatLng([loc.la, loc.lo]); mk.setIcon(icon); mk.setPopupContent(pop); }
+    if (!mk) { mk = { el: document.createElement('button') }; mk.el.className = 'mm-mk'; map.layer.appendChild(mk.el); mk.el.onclick = ev => { ev.stopPropagation(); map.showPop(mk); }; markers.set(m.uid, mk); }
+    mk.la = loc.la; mk.lo = loc.lo;
+    mk.el.setAttribute('aria-label', (me ? 'Vos' : m.n) + ', ' + ago(loc.t));
+    mk.el.innerHTML = '<div class="pin' + (old ? ' old' : '') + '"><div class="b" style="background:' + esc(m.c) + '">' + esc((m.n || '?')[0].toUpperCase()) + '</div><div class="n">' + esc((me ? 'VOS' : (trustMark(m) ? trustMark(m) + ' ' : '') + m.n)) + '</div></div>';
+    mk.pop = '<b>' + esc(me ? 'VOS' : m.n) + '</b><br><span style="opacity:.75">' + esc(ago(loc.t)) + (loc.ac ? ' · ±' + loc.ac + ' M' : '') +
+      (!me && myPos ? '<br>A ' + esc(fmtDist(dist(myPos, loc))) : '') + '</span>' +
+      (!me ? '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + loc.la + ',' + loc.lo + '">CÓMO LLEGAR ▶</a>' : '');
+    if (map.popFor === mk) map.pop.innerHTML = mk.pop;
   }
-  for (const [u, mk] of markers) if (!keep.has(u)) { mk.remove(); markers.delete(u); }
+  for (const [u, mk] of markers) if (!keep.has(u)) { mk.el.remove(); if (map.popFor === mk) map.hidePop(); markers.delete(u); }
+  map.draw();
 }
 function fitAll(){
   if (!map) return;
-  const pts = [...markers.values()].map(m => m.getLatLng());
-  if (pts.length === 1) map.setView(pts[0], 15);
-  else if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.25), { maxZoom: 16 });
+  const pts = [...markers.values()];
+  if (!pts.length) { if (myPos) map.setView([myPos.la, myPos.lo], 15); return; }
+  if (pts.length === 1) { map.setView([pts[0].la, pts[0].lo], 15); return; }
+  const la0 = Math.min(...pts.map(p => p.la)), la1 = Math.max(...pts.map(p => p.la)), lo0 = Math.min(...pts.map(p => p.lo)), lo1 = Math.max(...pts.map(p => p.lo));
+  let z = 17; while (z > 3 && (lon2x(lo1, z) - lon2x(lo0, z) > map.w * 0.7 || lat2y(la0, z) - lat2y(la1, z) > map.h * 0.7)) z--;
+  map.setView([(la0 + la1) / 2, (lo0 + lo1) / 2], z);
 }
-function focusMember(uid){ const mk = markers.get(uid); if (mk && map) { map.setView(mk.getLatLng(), 16); mk.openPopup(); } }
+function focusMember(uid){ const mk = markers.get(uid); if (mk && map) { map.setView([mk.la, mk.lo], 16); map.showPop(mk); } }
 
 /* ---------------- Grupos: crear, unirse, invitar, salir ---------------- */
 function addGroup(code, name){
@@ -1290,7 +1404,8 @@ function sizeLcd(){
   lcd.style.setProperty('--fs', (w / (COLS * 0.72)).toFixed(2) + 'px');
   const gr = $('#grille'); if (gr) document.documentElement.style.setProperty('--pttmax', Math.max(120, Math.min(240, gr.clientHeight - 34)) + 'px');
 }
-function lcdMsg(text, ms = 3200){ lcdMsgQ = { text: lcdClean(text), t0: Date.now(), until: Date.now() + Math.max(ms, 1200 + lcdClean(text).length * 160) }; lightUp(); renderLcd(); }
+function announce(t){ const el = $('#sr'); if (!el) return; el.textContent = ''; setTimeout(() => { el.textContent = String(t); }, 30); }
+function lcdMsg(text, ms = 3200){ announce(text); lcdMsgQ = { text: lcdClean(text), t0: Date.now(), until: Date.now() + Math.max(ms, 1200 + lcdClean(text).length * 160) }; lightUp(); renderLcd(); }
 function marquee(s, n){
   if (s.length <= n) return s;
   const pad = s + '   ', off = Math.floor((Date.now() - (lcdMsgQ ? lcdMsgQ.t0 : 0)) / 220) % pad.length;
@@ -1504,6 +1619,7 @@ let bound = false;
 function bind(){
   if (bound) return; bound = true;
   bindHelp();
+  $('#iosTipOk').onclick = () => { $('#iosTip').classList.add('hidden'); try { sessionStorage.setItem('hvsTip', '1'); } catch(e){} };
   const p = $('#ptt');
   p.addEventListener('pointerdown', e => { e.preventDefault(); try { p.setPointerCapture(e.pointerId); } catch(_){}
     lightUp(); if (S.toggle) { tx ? pttUp() : pttDown(); } else pttDown(); });
@@ -1538,7 +1654,7 @@ function bind(){
   $('#oToggle').onclick = () => { S.toggle = !S.toggle; save(); fillSettings(); renderStatus(); };
   $('#oChirp').onclick = () => { S.chirp = !S.chirp; save(); fillSettings(); initAudio(); sfx.press(); };
   $('#oVib').onclick = () => { S.vib = !S.vib; save(); fillSettings(); };
-  $('#oFull').onclick = () => { S.full = !S.full; save(); fillSettings(); if (S.full) goFull(); else if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); };
+  $('#oFull').onclick = () => { if (IS_IOS && !IS_STANDALONE()) { $('#iosTip').classList.remove('hidden'); return; } S.full = !S.full; save(); fillSettings(); if (S.full) goFull(); else if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); };
   $$('#oFxSeg button').forEach(b => b.onclick = () => { S.fx = b.dataset.v; save(); initAudio(); buildFx(); fillSettings(); demoFx(); });
   $$('#oLcd button').forEach(b => b.onclick = () => { S.lcd = b.dataset.v; save(); applyLcdColor(); fillSettings(); });
   $$('#oHist button').forEach(b => b.onclick = () => setHistMode(b.dataset.v));
@@ -1633,6 +1749,7 @@ async function openApp(code, booted){
   applyLocMode(); renderStatus();
   if (S.loc === 'live' || S.loc === 'talk') grabLocation(S.loc === 'live');
   if (!audioReady()) showUnlock(); else if (booted) bootLcd();
+  if (IS_IOS && !IS_STANDALONE() && !sessionStorage.getItem('hvsTip')) setTimeout(() => $('#iosTip').classList.remove('hidden'), 4500);
   if (!S.tutDone) setTimeout(() => { if (!S.tutDone && !openId) openTutorial(); }, booted ? 2600 : 900);
 }
 

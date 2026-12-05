@@ -130,7 +130,8 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
   -webkit-mask:radial-gradient(circle,transparent 63%,#000 64%);mask:radial-gradient(circle,transparent 63%,#000 64%);opacity:.9}
 #pttLbl{position:relative;font-family:var(--silkfont);font-weight:900;font-size:clamp(30px,10vw,44px);letter-spacing:.12em;
   color:#151618;text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 0 rgba(0,0,0,.6)}
-#pttSub{position:relative;font-size:10px}
+#pttSub{position:relative;font-size:10px;text-align:center}
+#ptt.tx #pttSub{font-size:12px;letter-spacing:.1em}
 #ptt.tx{transform:translateY(8px);box-shadow:0 2px 0 #111214,0 4px 10px rgba(0,0,0,.7),inset 0 3px 8px rgba(0,0,0,.5),0 0 0 4px #121315;
   background:radial-gradient(circle at 50% 30%,#d33,#a81616 60%,#7d0e0e)}
 #ptt.tx #pttLbl{color:#2a0505}
@@ -493,7 +494,7 @@ html{touch-action:manipulation}
       <div class="ph">08 · AYUDA</div>
       <div class="lseg"><button class="lbtn" id="oTut">TUTORIAL</button><button class="lbtn" id="oFaq">PREGUNTAS</button></div>
     </div>
-    <div class="help" style="text-align:center">HANDYVS V2.6 · hecho para los tuyos</div>
+    <div class="help" style="text-align:center">HANDYVS V2.7 · hecho para los tuyos</div>
   </div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
@@ -1468,7 +1469,7 @@ function renderLcd(){
     const s = tx.start ? (now - tx.start) / 1000 : 0;
     l2 = tx.ready ? 'TX ' + fmtSec(s) : 'ABRIENDO';
     l3 = '' + bars(lvl, COLS - 1);
-    l4 = S.toggle ? 'TOCA PARA CORTAR' : 'SOLTA PARA CORTAR';
+    l4 = 'HABLÁ KINKIMAN';
   } else if (t) {
     l2 = (t.mark || '') + t.n;
     l3 = t.loc ? ' ' + (myPos ? 'A ' + fmtDist(dist(myPos, t.loc)) : 'CON UBICACION') : 'HABLANDO...';
@@ -1498,7 +1499,7 @@ function setPtt(mode){
   const talker = currentTalker();
   b.className = mode || (talker ? 'busy' : '');
   if (!mode && !bestConn()) b.classList.add('off');
-  $('#pttSub').textContent = mode === 'tx' ? 'AL AIRE' : talker ? 'OCUPADO' : (S.toggle ? 'TOCÁ' : 'MANTENÉ');
+  $('#pttSub').textContent = mode === 'tx' ? 'HABLÁ KINKIMAN' : talker ? 'OCUPADO' : (S.toggle ? 'TOCÁ' : 'MANTENÉ');
 }
 function setLevel(v, color){
   lvl = v; const r = $('#pttRing'); if (!r) return;

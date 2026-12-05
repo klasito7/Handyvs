@@ -587,7 +587,7 @@ html{touch-action:manipulation}
   <div class="sheet-body">
     <div class="panel">
       <div class="ph">00 · VERSIÓN</div>
-      <div class="tg"><div><div class="t" id="verNow">TENÉS LA V3.3</div><div class="s" id="verInfo">Tocá buscar para ver si hay una nueva</div></div></div>
+      <div class="tg"><div><div class="t" id="verNow">TENÉS LA V3.4</div><div class="s" id="verInfo">Tocá buscar para ver si hay una nueva</div></div></div>
       <div class="lseg"><button class="lbtn" id="oUpd">BUSCAR ACTUALIZACIÓN</button></div>
       <button class="lbtn wide hidden" id="oUpdGo" style="margin-top:8px">⬇ ACTUALIZAR AHORA</button>
       <button class="lbtn wide hidden" id="oInstall" style="margin-top:8px">📲 INSTALAR COMO APP</button>
@@ -667,7 +667,7 @@ html{touch-action:manipulation}
       <div class="ph">08 · AYUDA</div>
       <div class="lseg"><button class="lbtn" id="oTut">TUTORIAL</button><button class="lbtn" id="oFaq">PREGUNTAS</button></div>
     </div>
-    <div class="help" style="text-align:center">HANDYVS V3.3 · hecho para los tuyos</div>
+    <div class="help" style="text-align:center">HANDYVS V3.4 · hecho para los tuyos</div>
   </div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
@@ -707,7 +707,7 @@ const ONLINE_MS = 80000;
 const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IS_STANDALONE = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
 function setAudioSession(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
-const APP_VER = '3.3';
+const APP_VER = '3.4';
 const dbg = window.__hvs = { tx:0, rx:0, rxStart:0, rxEnd:0, buzz:0, pres:0, errors:[] };
 
 /* ---------------- Estado guardado ---------------- */
@@ -948,16 +948,16 @@ function buildFx(){
   comp.threshold.value = -26; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.18;
   const out = ctx.createGain();
   let chain;
-  if (S.fx === 'off') { chain = [f('highpass', 90, 0.7)]; out.gain.value = 1.5; }
-  else if (S.fx === 'soft') { chain = [f('highpass', 220, 0.7), f('peaking', 2600, 0.9, 3), f('lowpass', 4200, 0.7)]; out.gain.value = 1.6; }
+  if (S.fx === 'off') { chain = [f('highpass', 90, 0.7), f('peaking', 2800, 1, 2)]; out.gain.value = 1.5; }
+  else if (S.fx === 'soft') { chain = [f('highpass', 180, 0.7), f('lowshelf', 250, 0, -3), f('peaking', 2500, 0.9, 4), f('lowpass', 5200, 0.7)]; out.gain.value = 1.6; }
   else {
     // "handy real": banda de radio (300-3400 Hz, como la telefonía) con realce donde se entienden las palabras
-    chain = [f('highpass', 300, 0.75), f('highpass', 300, 0.75), f('peaking', 1900, 0.9, 4), f('peaking', 3000, 1.2, 3),
-             f('lowpass', 3500, 0.75), f('lowpass', 3500, 0.75)];
-    const sh = ctx.createWaveShaper(), n = 2048, cur = new Float32Array(n), drive = 1.8;
+    chain = [f('highpass', 260, 0.75), f('highpass', 260, 0.75), f('peaking', 1900, 0.9, 3), f('peaking', 3000, 1.1, 4),
+             f('lowpass', 3900, 0.75)];
+    const sh = ctx.createWaveShaper(), n = 2048, cur = new Float32Array(n), drive = 1.25;
     for (let i = 0; i < n; i++){ const x = i/(n-1)*2-1; cur[i] = Math.tanh(drive*x)/Math.tanh(drive); }
     sh.curve = cur; sh.oversample = '2x'; chain.push(sh);
-    out.gain.value = 1.9;
+    out.gain.value = 1.8;
   }
   let prev = rxIn; for (const node of [...chain, comp, out]) { prev.connect(node); prev = node; }
   out.connect(master);
@@ -969,12 +969,12 @@ function startHiss(){
   for (let i = 0; i < len; i++) d[i] = Math.random()*2-1;
   const s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
   s.buffer = b; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.6;
-  g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(0.009, ctx.currentTime + 0.05);
+  g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(0.005, ctx.currentTime + 0.05);
   s.connect(bp); bp.connect(g); g.connect(master); s.start(); hiss = { s, g };
 }
 function stopHiss(delay = 0){
   if (!hiss) return; const h = hiss; hiss = null;
-  const t = ctx.currentTime + delay; h.g.gain.setValueAtTime(0.009, t); h.g.gain.linearRampToValueAtTime(0, t + 0.06);
+  const t = ctx.currentTime + delay; h.g.gain.setValueAtTime(0.005, t); h.g.gain.linearRampToValueAtTime(0, t + 0.06);
   try { h.s.stop(t + 0.08); } catch(e){}
 }
 function tone(freq, t0, dur, vol=0.12, type='sine'){
@@ -1094,24 +1094,26 @@ async function pttDown(){
   me.start = Date.now(); me.ready = true;
   const src = ctx.createMediaStreamSource(stream);
   const hpTx = ctx.createBiquadFilter(); hpTx.type = 'highpass'; hpTx.frequency.value = 150; hpTx.Q.value = 0.7;   // viento, motores, golpes
+  // anti-aliasing: corta todo arriba de ~5 kHz antes de bajar a 12 kHz (si no, las S y las T se vuelven "chasquidos")
+  const aa1 = ctx.createBiquadFilter(); aa1.type = 'lowpass'; aa1.frequency.value = 4400; aa1.Q.value = 0.54;
+  const aa2 = ctx.createBiquadFilter(); aa2.type = 'lowpass'; aa2.frequency.value = 4400; aa2.Q.value = 1.31;
   const proc = ctx.createScriptProcessor(2048, 1, 1);
   const ratio = ctx.sampleRate / RATE;
-  me.gate = { g: S.nr === 'off' ? 1 : 0.15, hold: 0 };
+  me.gate = { g: S.nr === 'off' ? 1 : 0.2, hold: 0 }; me.agc = { g: 1.6, lvl: 0 }; me.prev = 0; me.nx = 1;
   proc.onaudioprocess = ev => {
     ev.outputBuffer.getChannelData(0).fill(0);
     if (tx !== me) return;
     const d = ev.inputBuffer.getChannelData(0); let peak = 0;
-    gateBlock(d, me.gate, ctx.sampleRate); limitBlock(d, me);
+    const voiced = gateBlock(d, me.gate, ctx.sampleRate); agcBlock(d, me.agc, voiced); limitBlock(d, me);
     for (let i = 0; i < d.length; i++) {
       const v = d[i]; if (v > peak) peak = v; else if (-v > peak) peak = -v;
-      me.acc += v; me.cnt++; me.ph += 1;
-      if (me.ph >= ratio) { me.buf[me.bl++] = me.acc / me.cnt; me.acc = 0; me.cnt = 0; me.ph -= ratio;
-        if (me.bl === CHUNK) { flushTx(me); } }
+      while (me.nx <= 1) { me.buf[me.bl++] = me.prev + (v - me.prev) * me.nx; me.nx += ratio; if (me.bl === CHUNK) flushTx(me); }
+      me.nx -= 1; me.prev = v;
     }
     setLevel(Math.min(1, peak * 1.6));
   };
-  src.connect(hpTx); hpTx.connect(proc); proc.connect(ctx.destination);
-  me.nodes = [src, hpTx, proc];
+  src.connect(hpTx); hpTx.connect(aa1); aa1.connect(aa2); aa2.connect(proc); proc.connect(ctx.destination);
+  me.nodes = [src, hpTx, aa1, aa2, proc];
   me.timer = setInterval(() => {
     const s = (Date.now() - me.start) / 1000;
     if (s >= MAX_TX) pttUp();
@@ -1120,25 +1122,31 @@ async function pttDown(){
 /* Supresor de ruido: aprende el nivel del ruido de fondo y solo deja pasar la voz */
 let nrFloor = 0.004; const nrHist = [];
 function gateBlock(d, st, sr){
-  if (S.nr === 'off') return;
+  if (S.nr === 'off') { let e = 0; for (let i = 0; i < d.length; i++) e += d[i] * d[i]; return Math.sqrt(e / d.length) > 0.01; }
   let sum = 0; for (let i = 0; i < d.length; i++) sum += d[i] * d[i];
   const rms = Math.sqrt(sum / d.length), now = performance.now();
   // el ruido de fondo es el nivel más bajo de los últimos ~3 s (las pausas entre palabras)
   nrHist.push(rms); if (nrHist.length > 70) nrHist.shift();
   const mn = Math.min(...nrHist);
   nrFloor = Math.max(0.0008, Math.min(0.04, nrFloor * 0.7 + mn * 0.3));
-  const k = S.nr === 'strong' ? 3.2 : 2.2, thr = Math.max(nrFloor * k, 0.005);
-  if (rms > thr) st.hold = now + (S.nr === 'strong' ? 220 : 320);
-  const target = now < st.hold ? 1 : (S.nr === 'strong' ? 0.02 : 0.1);
+  const k = S.nr === 'strong' ? 2.8 : 1.9, thr = Math.max(nrFloor * k, 0.004);
+  if (rms > thr) st.hold = now + (S.nr === 'strong' ? 300 : 420);
+  const open = now < st.hold, target = open ? 1 : (S.nr === 'strong' ? 0.05 : 0.2);
   const up = 1 - Math.exp(-1 / (sr * 0.006)), down = 1 - Math.exp(-1 / (sr * 0.09));
   let g = st.g;
   for (let i = 0; i < d.length; i++) { g += (target - g) * (target > g ? up : down); d[i] *= g; }
-  st.g = g;
+  st.g = g; return open && rms > thr * 0.8;
+}
+/* Volumen parejo: sube al que habla bajito o lejos del celu, baja al que grita (solo se ajusta mientras hay voz) */
+function agcBlock(d, st, voiced){
+  if (voiced) { let e = 0; for (let i = 0; i < d.length; i++) e += d[i] * d[i]; const rms = Math.sqrt(e / d.length) || 1e-4;
+    const want = Math.max(0.7, Math.min(4.5, 0.13 / rms)); st.g += (want - st.g) * (want < st.g ? 0.35 : 0.08); }
+  const g = st.g; for (let i = 0; i < d.length; i++) d[i] *= g;
 }
 function limitBlock(d, st){
   let pk = 0; for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > pk) pk = a; }
-  const target = pk > 0.55 ? 0.55 / pk : 1; if (st.lim == null) st.lim = 1;
-  for (let i = 0; i < d.length; i++) { st.lim += (target - st.lim) * (target < st.lim ? 0.05 : 0.0004); d[i] *= st.lim; }
+  const target = pk > 0.8 ? 0.8 / pk : 1; if (st.lim == null) st.lim = 1;
+  for (let i = 0; i < d.length; i++) { st.lim += (target - st.lim) * (target < st.lim ? 0.05 : 0.0004); const y = d[i] * st.lim; d[i] = y > 0.95 ? 0.95 : y < -0.95 ? -0.95 : y; }
 }
 /* Efectos de voz (se aplican al mandar: todos lo escuchan igual) */
 const FX_LIST = ['off','robot','ardilla','grave','vader','eco','megafono'];
@@ -1251,11 +1259,17 @@ function onAudio(p){
     playChunk(st, f);
   } else if (type === 3) endRx(uid);
 }
+let jbGood = 0.2;   // colchón que se adapta a la señal (más grande si hubo cortes)
 function playChunk(st, f){
   if (!audioReady()) return;
-  const b = makeBuffer(f), s = ctx.createBufferSource(); s.buffer = b; s.connect(rxIn);
   const now = ctx.currentTime;
-  if (st.next < now + 0.02) st.next = now + 0.12;   // colchón chico contra cortes
+  if (st.jb == null) st.jb = jbGood;
+  if (st.next < now + 0.02) {                       // se vació el colchón: arranco o hubo un corte
+    if (st.next) { st.jb = Math.min(0.6, st.jb + 0.08); jbGood = Math.min(0.45, Math.max(jbGood, st.jb)); dbg.under = (dbg.under || 0) + 1; }
+    st.next = now + st.jb;
+    const n = Math.min(f.length, 48); for (let i = 0; i < n; i++) f[i] *= i / n;   // sin "clic" al reanudar
+  }
+  const b = makeBuffer(f), s = ctx.createBufferSource(); s.buffer = b; s.connect(rxIn);
   s.start(st.next); st.next += b.duration;
   let lvl = 0; for (let i = 0; i < f.length; i += 4) lvl = Math.max(lvl, Math.abs(f[i]));
   setTimeout(() => { if (rx.get(st.uid) === st) setLevel(Math.min(1, lvl*1.6), st.c); }, Math.max(0, (st.next - b.duration - now) * 1000));

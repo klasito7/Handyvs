@@ -39,8 +39,59 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
 .lcdf{font-family:HandyLCD,monospace;text-transform:uppercase}
 
 /* ====== Cuerpo del handy ====== */
-#device{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
+#device{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;perspective:1600px;
   padding:calc(6px + var(--st)) 10px calc(10px + var(--sb))}
+.flip3d{position:relative;width:100%;max-width:440px;flex:1;min-height:0;transform-style:preserve-3d;touch-action:pan-y}
+.face{position:absolute;inset:0;display:flex;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.brand-r{display:flex;align-items:center;gap:24px}
+.minib{width:30px;height:30px;border-radius:8px;font-size:16px;background:linear-gradient(180deg,var(--k1,#3b3f45),var(--k2,#2c2f34));box-shadow:0 3px 0 var(--kb,#121315),inset 0 1px 0 rgba(255,255,255,.15)}
+.minib:active{transform:translateY(2px);box-shadow:0 1px 0 var(--kb,#121315)}
+.fxk{position:relative;width:30px;height:30px;border-radius:50%;background:repeating-conic-gradient(var(--kn1,#2a2d31) 0 8deg,var(--kn2,#1a1c1f) 8deg 16deg);box-shadow:0 2px 4px rgba(0,0,0,.6),0 0 0 2px #0c0d0f}
+.fxk .cap{position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 40% 30%,var(--cap1,#4a4e54),var(--cap2,#24272b) 70%);transition:transform .15s}
+.fxk .cap::after{content:"";position:absolute;left:50%;top:2px;width:2px;height:7px;margin-left:-1px;background:var(--orange);border-radius:1px}
+.fxk b{position:absolute;right:100%;top:50%;transform:translate(-4px,-50%);font-size:8px}
+.fxk.on .cap::after{background:#3dff7a;box-shadow:0 0 6px #3dff7a}
+/* ===== Radio a válvulas (atrás) ===== */
+.cab{position:relative;flex:1;display:flex;flex-direction:column;gap:12px;padding:26px 18px 16px;border-radius:180px 180px 28px 28px / 120px 120px 28px 28px;
+  background:repeating-linear-gradient(92deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px,rgba(255,255,255,.03) 9px 10px,transparent 10px 15px),
+    radial-gradient(140% 90% at 30% 10%,#8a4b22 0%,#5e2f13 45%,#3e1d0a 100%);
+  box-shadow:inset 0 0 0 3px #2a1205,inset 0 0 0 6px #b8862e,inset 0 0 0 8px #5a3410,inset 0 18px 30px rgba(255,200,140,.12),0 18px 50px rgba(0,0,0,.75)}
+.cab-logo{text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:26px;color:#f2cf73;text-shadow:0 1px 0 #3a1a06,0 0 12px rgba(242,207,115,.35);margin-top:8px}
+.cab-logo i{font-size:18px;opacity:.85}
+.dial{position:relative;height:118px;border-radius:12px;overflow:hidden;touch-action:none;cursor:ew-resize;
+  background:linear-gradient(180deg,#f7dc9a,#e5b25a 70%,#c98f36);box-shadow:inset 0 0 0 3px #b8862e,inset 0 0 0 5px #3a1a06,inset 0 6px 14px rgba(0,0,0,.35),0 2px 0 rgba(255,220,150,.2)}
+.dial-glow{position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 60%,rgba(255,240,190,.75),transparent 70%);opacity:.2;transition:opacity .4s}
+.dial.lit .dial-glow{opacity:.9}
+.dial-scale{position:absolute;left:14px;right:14px;top:14px;bottom:14px}
+.dial-scale .tk{position:absolute;bottom:22px;width:1px;height:10px;background:#4a2a0c}
+.dial-scale .tk.big{height:18px;width:2px}
+.dial-scale .nm{position:absolute;bottom:2px;transform:translateX(-50%);font:700 12px Georgia,serif;color:#3a1a06}
+.dial-scale .st{position:absolute;top:30px;transform:translateX(-50%) rotate(-28deg);transform-origin:0 100%;font:700 9px/1 var(--silkfont);color:#6a1a08;white-space:nowrap;letter-spacing:.04em}
+.needle{position:absolute;top:8px;bottom:8px;width:3px;margin-left:-1.5px;background:linear-gradient(#e02020,#8a0a0a);box-shadow:0 0 6px rgba(255,60,40,.6);left:50%;transition:left .05s}
+.dial-band{position:absolute;right:10px;top:6px;font:700 11px Georgia,serif;color:#3a1a06}
+.cab-row{display:flex;align-items:center;gap:12px}
+.eye{width:40px;height:40px;border-radius:50%;flex:none;background:#0c1a0c;box-shadow:inset 0 0 0 3px #b8862e,0 0 0 2px #2a1205;position:relative;overflow:hidden}
+.eye i{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(from calc(180deg - var(--eye,0.2)*180deg),#2bff6a 0 calc(var(--eye,0.2)*360deg),#062a10 0);filter:drop-shadow(0 0 6px #2bff6a);opacity:.9}
+.plate{flex:1;padding:8px 12px;border-radius:6px;text-align:center;font:700 16px Georgia,serif;letter-spacing:.06em;color:#2a1205;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(180deg,#fbe7a8,#d9ab4e 60%,#b8862e);box-shadow:inset 0 1px 0 #fff4cf,0 2px 0 #3a1a06}
+.cloth{flex:1;min-height:70px;border-radius:12px;position:relative;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,.1) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 4px),linear-gradient(180deg,#c9b38a,#a88e63);
+  box-shadow:inset 0 0 0 3px #b8862e,inset 0 0 0 5px #3a1a06,inset 0 6px 16px rgba(0,0,0,.4)}
+.cloth .orn{position:absolute;inset:14px 18%;background:repeating-linear-gradient(90deg,transparent 0 14px,#b8862e 14px 17px,#6a4410 17px 18px,transparent 18px 32px);opacity:.85;border-radius:40px 40px 8px 8px}
+.cab-ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bk-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bk-wrap b{font:700 9px var(--silkfont);letter-spacing:.14em;color:#f2cf73}
+.bk{position:relative;width:62px;height:62px;border-radius:50%;touch-action:none;background:repeating-conic-gradient(#3a1a08 0 7deg,#1e0c03 7deg 14deg);box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 0 3px #b8862e}
+.bcap{position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#7a4422,#2a1205 75%);box-shadow:inset 0 2px 2px rgba(255,200,150,.3)}
+.bcap::after{content:"";position:absolute;left:50%;top:4px;width:3px;height:12px;margin-left:-1.5px;background:#f2cf73;border-radius:2px}
+.pianos{display:flex;gap:3px}
+.piano{width:44px;height:50px;border-radius:0 0 6px 6px;font:700 9px var(--silkfont);letter-spacing:.06em;color:#3a2a1a;
+  background:linear-gradient(180deg,#fffaf0,#e9dfc8);box-shadow:0 4px 0 #8a7a5a,inset 0 -2px 0 rgba(0,0,0,.08)}
+.piano.on{transform:translateY(3px);box-shadow:0 1px 0 #8a7a5a;background:linear-gradient(180deg,#f2e6c8,#d9cba8)}
+.piano.pw{background:linear-gradient(180deg,#c83a2a,#8a1a10);color:#fff3e0}
+.piano.pw.on{background:linear-gradient(180deg,#3a8a3a,#1a5a1a)}
+.cab-back{align-self:center;padding:8px 16px;border-radius:20px;font:700 11px var(--silkfont);letter-spacing:.12em;color:#f2cf73;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px #b8862e}
 .shell{position:relative;width:100%;max-width:440px;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;
   border-radius:34px 34px 44px 44px;padding:14px 14px 30px;
   background:
@@ -404,6 +455,8 @@ html{touch-action:manipulation}
 
 <!-- ================= EL HANDY ================= -->
 <section id="device" class="hidden">
+ <div class="flip3d" id="flip">
+ <div class="face front">
   <div class="shell">
     <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
     <div class="top">
@@ -420,7 +473,7 @@ html{touch-action:manipulation}
         <div class="ln" id="l4"></div>
       </div>
     </div>
-    <div class="brand"><b>HANDY<i>VS</i></b><button class="eco" id="kEcho" aria-label="Escuchar lo que mandé"><span class="sl"><i></i></span><span class="silk">ECO</span></button></div>
+    <div class="brand"><b>HANDY<i>VS</i></b><div class="brand-r"><button class="minib" id="kWord" aria-label="Tirar una palabra inventada">🎲</button><button class="fxk" id="kFx" aria-label="Efecto de voz"><span class="cap" id="fxCap"></span><b class="silk">FX</b></button><button class="eco" id="kEcho" aria-label="Escuchar lo que mandé"><span class="sl"><i></i></span><span class="silk">ECO</span></button></div></div>
     <div class="grille" id="grille">
       <button id="ptt" aria-label="Hablar: mantené apretado"><span class="ptt-ring" id="pttRing"></span><span id="pttLbl">PTT</span><small class="silk" id="pttSub">MANTENÉ</small></button>
     </div>
@@ -433,6 +486,22 @@ html{touch-action:manipulation}
       <button class="key" id="kMenu"><svg><use href="#i-menu"/></svg><span class="silk">MENÚ</span></button>
     </div>
   </div>
+ </div>
+ <div class="face back" id="radioFace" aria-label="Radio a válvulas">
+  <div class="cab">
+    <div class="cab-logo">Handyvs <i>Radio</i></div>
+    <div class="dial" id="dial"><div class="dial-glow"></div><div class="dial-scale" id="dialScale"></div><div class="needle" id="needle"></div><div class="dial-band" id="dialBand">FM</div></div>
+    <div class="cab-row"><div class="eye" id="eye" title="Ojo mágico"><i></i></div><div class="plate" id="rStName">APAGADA</div></div>
+    <div class="cloth"><div class="orn"></div></div>
+    <div class="cab-ctrl">
+      <div class="bk-wrap"><button class="bk" id="rVol" aria-label="Volumen de la radio: girá"><span class="bcap" id="rVolCap"></span></button><b>VOLUMEN</b></div>
+      <div class="pianos"><button class="piano" data-b="AM">AM</button><button class="piano" data-b="FM">FM</button><button class="piano" data-b="MU">MUNDO</button><button class="piano pw" id="rPow">PRENDER</button></div>
+      <div class="bk-wrap"><button class="bk" id="rTune" aria-label="Sintonía: girá"><span class="bcap" id="rTuneCap"></span></button><b>SINTONÍA</b></div>
+    </div>
+    <button class="cab-back" id="rBack">↺ VOLVER AL HANDY</button>
+  </div>
+ </div>
+ </div>
 </section>
 
 <!-- Hoja: canal (gente + transmisiones) -->
@@ -452,7 +521,7 @@ html{touch-action:manipulation}
 <!-- Hoja: tutorial -->
 <section class="sheet hidden" id="shHelp"><div class="sheet-in">
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title" id="tutTitle">TUTORIAL 1/6</div></div></div>
-  <div class="sheet-body"><div class="panel tpanel"><div class="tstep" data-step="0"><div class="tbig">PTT</div><div class="ttl">MANTENÉ PARA HABLAR</div><div class="help tx">Apretá el botón grande <b>PTT</b> y hablá. Soltalo para cortar: suena el "cambio" y los demás saben que terminaste. Si otro está hablando dice <b>OCUPADO</b>, como en un handy de verdad.</div></div><div class="tstep hidden" data-step="1"><div class="tbig">CH</div><div class="ttl">CANALES</div><div class="help tx">Cada canal es un grupo con código secreto (Familia, Amigos…). La perilla <b>CANAL</b> pasa de uno a otro y <b>VOL</b> sube el volumen. Para sumar gente: tecla <b>CANAL → INVITAR</b> y mandás el link por WhatsApp.</div></div><div class="tstep hidden" data-step="2"><div class="tbig">LCD</div><div class="ttl">LA PANTALLA</div><div class="help tx">Arriba: señal, TX (hablás) o RX (escuchás), hora y batería. Después el canal y cuántos hay conectados. En grande: <b>LISTO</b>, tu tiempo al aire o quién te habla, con su distancia. El LED se pone <b>rojo</b> al hablar y <b>verde</b> al escuchar.</div></div><div class="tstep hidden" data-step="3"><div class="tbig">KEYS</div><div class="ttl">LAS TECLAS</div><div class="help tx"><b>LLAMAR</b> le hace sonar un timbre a todos. <b>UBIC</b> elige cómo compartís tu ubicación. <b>MAPA</b> muestra dónde está cada uno. <b>CANAL</b>: quién está y lo último que se dijo. <b>LUZ</b> deja la pantalla prendida. <b>MENÚ</b>: todo lo demás. El botón rojo <b>⏻</b> de arriba apaga la radio (mantenelo apretado 1 segundo). El interruptor <b>ECO</b> (al lado del logo) repite lo que mandaste para que escuches cómo salió.</div></div><div class="tstep hidden" data-step="4"><div class="tbig">✓</div><div class="ttl">VERIFICÁ A TU GENTE</div><div class="help tx">Cualquiera con el link puede entrar y ponerse cualquier nombre. Para estar seguro: tecla <b>CANAL</b>, tocá a la persona y comparen el número de 12 cifras (por teléfono o en persona). Si coincide, aparece <b>✓</b>. Si después alguien usa su nombre desde otro celu, aparece <b>!</b>.</div></div><div class="tstep hidden" data-step="5"><div class="tbig">ON</div><div class="ttl">PARA QUE TE LLEGUE</div><div class="help tx">La app tiene que estar <b>abierta</b> para escuchar: con el celu bloqueado no llega el audio. Si lo vas a dejar quieto, tocá <b>LUZ</b>. Agregala a la pantalla de inicio para usarla como app y en pantalla completa.</div></div></div><div class="tdots"><i data-d="0"></i><i data-d="1"></i><i data-d="2"></i><i data-d="3"></i><i data-d="4"></i><i data-d="5"></i></div></div>
+  <div class="sheet-body"><div class="panel tpanel"><div class="tstep" data-step="0"><div class="tbig">PTT</div><div class="ttl">MANTENÉ PARA HABLAR</div><div class="help tx">Apretá el botón grande <b>PTT</b> y hablá. Soltalo para cortar: suena el "cambio" y los demás saben que terminaste. Si otro está hablando dice <b>OCUPADO</b>, como en un handy de verdad.</div></div><div class="tstep hidden" data-step="1"><div class="tbig">CH</div><div class="ttl">CANALES</div><div class="help tx">Cada canal es un grupo con código secreto (Familia, Amigos…). La perilla <b>CANAL</b> pasa de uno a otro y <b>VOL</b> sube el volumen. Para sumar gente: tecla <b>CANAL → INVITAR</b> y mandás el link por WhatsApp.</div></div><div class="tstep hidden" data-step="2"><div class="tbig">LCD</div><div class="ttl">LA PANTALLA</div><div class="help tx">Arriba: señal, TX (hablás) o RX (escuchás), hora y batería. Después el canal y cuántos hay conectados. En grande: <b>LISTO</b>, tu tiempo al aire o quién te habla, con su distancia. El LED se pone <b>rojo</b> al hablar y <b>verde</b> al escuchar.</div></div><div class="tstep hidden" data-step="3"><div class="tbig">KEYS</div><div class="ttl">LAS TECLAS</div><div class="help tx"><b>LLAMAR</b> le hace sonar un timbre a todos. <b>UBIC</b> elige cómo compartís tu ubicación. <b>MAPA</b> muestra dónde está cada uno. <b>CANAL</b>: quién está y lo último que se dijo. <b>LUZ</b> deja la pantalla prendida. <b>MENÚ</b>: todo lo demás. El botón rojo <b>⏻</b> de arriba apaga la radio (mantenelo apretado 1 segundo). El interruptor <b>ECO</b> (al lado del logo) repite lo que mandaste. La perillita <b>FX</b> cambia tu voz (robot, ardilla, grave, Vader, caverna, megáfono) y el <b>🎲</b> tira una palabra inventada que suena en todos los celus. Arrastrá el handy de costado: atrás tiene una <b>radio a válvulas</b> con radios argentinas.</div></div><div class="tstep hidden" data-step="4"><div class="tbig">✓</div><div class="ttl">VERIFICÁ A TU GENTE</div><div class="help tx">Cualquiera con el link puede entrar y ponerse cualquier nombre. Para estar seguro: tecla <b>CANAL</b>, tocá a la persona y comparen el número de 12 cifras (por teléfono o en persona). Si coincide, aparece <b>✓</b>. Si después alguien usa su nombre desde otro celu, aparece <b>!</b>.</div></div><div class="tstep hidden" data-step="5"><div class="tbig">ON</div><div class="ttl">PARA QUE TE LLEGUE</div><div class="help tx">La app tiene que estar <b>abierta</b> para escuchar: con el celu bloqueado no llega el audio. Si lo vas a dejar quieto, tocá <b>LUZ</b>. Agregala a la pantalla de inicio para usarla como app y en pantalla completa.</div></div></div><div class="tdots"><i data-d="0"></i><i data-d="1"></i><i data-d="2"></i><i data-d="3"></i><i data-d="4"></i><i data-d="5"></i></div></div>
   <div class="sheet-foot">
     <button class="key" id="tutPrev"><svg><use href="#i-back"/></svg><span class="silk" id="tutPrevL">SALTAR</span></button>
     <button class="key orange" id="tutNext"><span id="tutNextL">SIGUIENTE ▶</span></button>
@@ -462,7 +531,7 @@ html{touch-action:manipulation}
 <!-- Hoja: preguntas -->
 <section class="sheet hidden" id="shFaq"><div class="sheet-in">
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title">PREGUNTAS</div></div></div>
-  <div class="sheet-body"><div class="panel"><details class="faq"><summary>Me pide el nombre cada vez que la abro</summary><div class="help tx">El navegador está borrando lo que guarda la app. Pasa si la abrís en modo incógnito, dentro de WhatsApp/Instagram (abrila en Chrome) o, en iPhone, si a veces entrás por Safari y a veces por el ícono (son memorias distintas: usá siempre el ícono). Lo mejor: instalala (MENÚ → 00 · VERSIÓN → INSTALAR COMO APP). Ahora además guarda una copia de respaldo y la recupera sola.</div></details><details class="faq"><summary>¿Cómo actualizo la app?</summary><div class="help tx">La app se fija sola si hay versión nueva y te avisa con un cartel: tocá ACTUALIZAR. También podés ir a MENÚ → 00 · VERSIÓN → BUSCAR ACTUALIZACIÓN.</div></details><details class="faq"><summary>Dice que revise el micrófono</summary><div class="help tx">Tocá PROBAR MICRÓFONO en el cartel o en MENÚ → SONIDO: te dice la causa exacta. Lo más común: el permiso de Chrome en el sistema (Ajustes del celu → Aplicaciones → Chrome → Permisos → Micrófono), otra app usando el micrófono, o abrir el link dentro de WhatsApp/Instagram en vez de Chrome.</div></details><details class="faq"><summary>¿Cómo apago la radio?</summary><div class="help tx">Mantené apretado 1 segundo el botón rojo ⏻ de arriba, al lado de la luz TX · RX. Se desconecta, deja de usar datos, batería y GPS, y los demás te ven desconectado. Después cerrá la app como cualquier otra (en algunos celus se cierra sola). Para volver, abrila y tocá el botón grande.</div></details><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Puedo escuchar lo que mandé?</summary><div class="help tx">Sí: prendé el interruptor ECO al lado del logo HANDYVS. Al soltar el PTT se repite tu mensaje tal cual les llegó a los demás. También queda en CANAL como "VOS ▲" para escucharlo de nuevo.</div></details><details class="faq"><summary>Se escucha bajo o con mucho ruido</summary><div class="help tx">En MENÚ → SONIDO: probá el filtro SUAVE o LIMPIO (el HANDY imita una radio y suena más finito) y subí la perilla VOL. El SUPRESOR DE RUIDO (NORMAL o FUERTE) saca la calle o la tele de lo que mandás: lo tiene que tener prendido el que habla.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>El mapa se ve negro o vacío</summary><div class="help tx">Tocá el botón ◐ del mapa para cambiar de estilo (CLARO, CALLES u OSCURO). Si un servidor de mapas no responde, la app prueba sola con otro. Las personas igual aparecen y en CANAL ves la distancia.</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, todo: voz, mapa, ubicación, verificación y avisos. Abrila en Safari, tocá Compartir → Agregar a inicio y usala desde ese ícono (pantalla completa). Suena aunque tengas el iPhone en silencio (iOS 17 o más nuevo). Lo único que el iPhone no hace es vibrar desde una web.</div></details></div></div>
+  <div class="sheet-body"><div class="panel"><details class="faq"><summary>¿Qué es la radio de atrás?</summary><div class="help tx">Arrastrá el handy de costado y se da vuelta: atrás hay una radio a válvulas. Tocá PRENDER, elegí AM, FM o MUNDO y girá la perilla SINTONÍA (o arrastrá el dial) hasta que se prenda el ojo verde. Son radios argentinas en vivo por internet (gasta datos como cualquier radio online). Cuando alguien habla por el handy, la radio baja sola.</div></details><details class="faq"><summary>¿Cómo cambio mi voz?</summary><div class="help tx">Tocá la perillita FX al lado del logo: ROBOT, ARDILLA, VOZ GRAVE, VADER, CAVERNA, MEGÁFONO o SIN EFECTO. El efecto va en lo que mandás, así que todos te escuchan con esa voz. Prendé ECO para escucharte vos también.</div></details><details class="faq"><summary>Me pide el nombre cada vez que la abro</summary><div class="help tx">El navegador está borrando lo que guarda la app. Pasa si la abrís en modo incógnito, dentro de WhatsApp/Instagram (abrila en Chrome) o, en iPhone, si a veces entrás por Safari y a veces por el ícono (son memorias distintas: usá siempre el ícono). Lo mejor: instalala (MENÚ → 00 · VERSIÓN → INSTALAR COMO APP). Ahora además guarda una copia de respaldo y la recupera sola.</div></details><details class="faq"><summary>¿Cómo actualizo la app?</summary><div class="help tx">La app se fija sola si hay versión nueva y te avisa con un cartel: tocá ACTUALIZAR. También podés ir a MENÚ → 00 · VERSIÓN → BUSCAR ACTUALIZACIÓN.</div></details><details class="faq"><summary>Dice que revise el micrófono</summary><div class="help tx">Tocá PROBAR MICRÓFONO en el cartel o en MENÚ → SONIDO: te dice la causa exacta. Lo más común: el permiso de Chrome en el sistema (Ajustes del celu → Aplicaciones → Chrome → Permisos → Micrófono), otra app usando el micrófono, o abrir el link dentro de WhatsApp/Instagram en vez de Chrome.</div></details><details class="faq"><summary>¿Cómo apago la radio?</summary><div class="help tx">Mantené apretado 1 segundo el botón rojo ⏻ de arriba, al lado de la luz TX · RX. Se desconecta, deja de usar datos, batería y GPS, y los demás te ven desconectado. Después cerrá la app como cualquier otra (en algunos celus se cierra sola). Para volver, abrila y tocá el botón grande.</div></details><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Puedo escuchar lo que mandé?</summary><div class="help tx">Sí: prendé el interruptor ECO al lado del logo HANDYVS. Al soltar el PTT se repite tu mensaje tal cual les llegó a los demás. También queda en CANAL como "VOS ▲" para escucharlo de nuevo.</div></details><details class="faq"><summary>Se escucha bajo o con mucho ruido</summary><div class="help tx">En MENÚ → SONIDO: probá el filtro SUAVE o LIMPIO (el HANDY imita una radio y suena más finito) y subí la perilla VOL. El SUPRESOR DE RUIDO (NORMAL o FUERTE) saca la calle o la tele de lo que mandás: lo tiene que tener prendido el que habla.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>El mapa se ve negro o vacío</summary><div class="help tx">Tocá el botón ◐ del mapa para cambiar de estilo (CLARO, CALLES u OSCURO). Si un servidor de mapas no responde, la app prueba sola con otro. Las personas igual aparecen y en CANAL ves la distancia.</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, todo: voz, mapa, ubicación, verificación y avisos. Abrila en Safari, tocá Compartir → Agregar a inicio y usala desde ese ícono (pantalla completa). Suena aunque tengas el iPhone en silencio (iOS 17 o más nuevo). Lo único que el iPhone no hace es vibrar desde una web.</div></details></div></div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
 
@@ -518,7 +587,7 @@ html{touch-action:manipulation}
   <div class="sheet-body">
     <div class="panel">
       <div class="ph">00 · VERSIÓN</div>
-      <div class="tg"><div><div class="t" id="verNow">TENÉS LA V3.1</div><div class="s" id="verInfo">Tocá buscar para ver si hay una nueva</div></div></div>
+      <div class="tg"><div><div class="t" id="verNow">TENÉS LA V3.2</div><div class="s" id="verInfo">Tocá buscar para ver si hay una nueva</div></div></div>
       <div class="lseg"><button class="lbtn" id="oUpd">BUSCAR ACTUALIZACIÓN</button></div>
       <button class="lbtn wide hidden" id="oUpdGo" style="margin-top:8px">⬇ ACTUALIZAR AHORA</button>
       <button class="lbtn wide hidden" id="oInstall" style="margin-top:8px">📲 INSTALAR COMO APP</button>
@@ -598,7 +667,7 @@ html{touch-action:manipulation}
       <div class="ph">08 · AYUDA</div>
       <div class="lseg"><button class="lbtn" id="oTut">TUTORIAL</button><button class="lbtn" id="oFaq">PREGUNTAS</button></div>
     </div>
-    <div class="help" style="text-align:center">HANDYVS V3.1 · hecho para los tuyos</div>
+    <div class="help" style="text-align:center">HANDYVS V3.2 · hecho para los tuyos</div>
   </div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
@@ -638,7 +707,7 @@ const ONLINE_MS = 80000;
 const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IS_STANDALONE = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
 function setAudioSession(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
-const APP_VER = '3.1';
+const APP_VER = '3.2';
 const dbg = window.__hvs = { tx:0, rx:0, rxStart:0, rxEnd:0, buzz:0, pres:0, errors:[] };
 
 /* ---------------- Estado guardado ---------------- */
@@ -650,7 +719,7 @@ function load(){
   try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
   return Object.assign({
     uid: null, name: '', color: COLORS[0], groups: [], active: null,
-    loc: 'talk', toggle: false, fx: 'real', chirp: true, lcd: 'ambar', full: true, hist: 'session', echo: false, tutDone: false, nr: 'normal', mapStyle: 'claro', skin: 'moderno', volPtt: true, words: 'off', myWords: '', verified: {}, known: {}, idk: null, vib: true, vol: 1.2, brokers: null, setupDone: false
+    loc: 'talk', toggle: false, fx: 'real', chirp: true, lcd: 'ambar', full: true, hist: 'session', echo: false, tutDone: false, nr: 'normal', mapStyle: 'claro', skin: 'moderno', volPtt: true, words: 'off', myWords: '', fxv: 'off', radioSeen: false, verified: {}, known: {}, idk: null, vib: true, vol: 1.2, brokers: null, setupDone: false
   }, s);
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} backupState(); }
@@ -1011,6 +1080,7 @@ async function pttDown(){
   if (!conn) { sfx.busy(); toast('Sin conexión con la radio. Probando de nuevo…'); conns.forEach(c=>c.kick()); return; }
   const me = tx = { txid: (Math.random()*65535)|0, seq: 0, start: 0, conn, acc:0, cnt:0, ph:0, buf:new Float32Array(CHUNK), bl:0, ready:false };
   if (S.words !== 'off') refreshWords();
+  duckRadio(true);
   setPtt('tx'); lightUp(); renderLcd();
   let stream;
   try { stream = await getMic(); }
@@ -1071,8 +1141,40 @@ function limitBlock(d, st){
   const target = pk > 0.55 ? 0.55 / pk : 1; if (st.lim == null) st.lim = 1;
   for (let i = 0; i < d.length; i++) { st.lim += (target - st.lim) * (target < st.lim ? 0.05 : 0.0004); d[i] *= st.lim; }
 }
+/* Efectos de voz (se aplican al mandar: todos lo escuchan igual) */
+const FX_LIST = ['off','robot','ardilla','grave','vader','eco','megafono'];
+const FX_NAME = { off:'SIN EFECTO', robot:'ROBOT', ardilla:'ARDILLA', grave:'VOZ GRAVE', vader:'VADER', eco:'CAVERNA', megafono:'MEGAFONO' };
+function fxState(){ return { t:0, buf:new Float32Array(4096), w:0, p:0, del:new Float32Array(2600), dw:0, hp:0, lp:0, prev:0, lp2:0 }; }
+function pitchShift(st, x, r){
+  const N = st.buf.length, win = 900;
+  st.buf[st.w] = x; st.w = (st.w + 1) % N;
+  st.p += (1 - r) / win; if (st.p >= 1) st.p -= 1; if (st.p < 0) st.p += 1;
+  const tap = ph => { let idx = st.w - (ph * win + 2); while (idx < 0) idx += N; const i0 = Math.floor(idx), fr = idx - i0, a = st.buf[i0 % N], b = st.buf[(i0 + 1) % N]; return a + (b - a) * fr; };
+  const p2 = (st.p + 0.5) % 1, g1 = Math.sin(Math.PI * st.p) ** 2, g2 = Math.sin(Math.PI * p2) ** 2;
+  return tap(st.p) * g1 + tap(p2) * g2;
+}
+function fxProcess(b, n, st, mode){
+  for (let i = 0; i < n; i++) {
+    const x = b[i]; let y = x;
+    if (mode === 'robot') { y = x * Math.sin(2 * Math.PI * 48 * st.t / RATE) * 1.7; st.t++; }
+    else if (mode === 'ardilla') y = pitchShift(st, x, 1.65);
+    else if (mode === 'grave') y = pitchShift(st, x, 0.7) * 1.15;
+    else if (mode === 'vader') { y = pitchShift(st, x, 0.76); st.lp2 += 0.45 * (y - st.lp2); y = Math.tanh(st.lp2 * 2.6) * 0.75; }
+    else if (mode === 'eco') { const d = st.del[st.dw]; y = x + d * 0.55; st.del[st.dw] = x + d * 0.45; st.dw = (st.dw + 1) % st.del.length; y *= 0.8; }
+    else if (mode === 'megafono') { st.hp = 0.92 * (st.hp + x - st.prev); st.prev = x; st.lp += 0.38 * (st.hp - st.lp); y = Math.max(-0.45, Math.min(0.45, st.lp * 4.5)) * 1.5; }
+    b[i] = y;
+  }
+}
+function nextFx(){
+  initAudio();
+  const i = (FX_LIST.indexOf(S.fxv || 'off') + 1) % FX_LIST.length;
+  S.fxv = FX_LIST[i]; save(); renderFx();
+  lcdMsg('FX: ' + FX_NAME[S.fxv], 2200); clickSnd(2600);
+}
+function renderFx(){ const c = $('#fxCap'); if (!c) return; const i = FX_LIST.indexOf(S.fxv || 'off'); c.style.transform = 'rotate(' + (i * 45 - 135) + 'deg)'; $('#kFx').classList.toggle('on', i > 0); }
 function flushTx(me){
   if (!me.bl) return;
+  if (S.fxv && S.fxv !== 'off') fxProcess(me.buf, me.bl, me.fxs || (me.fxs = fxState()), S.fxv);
   const out = new Uint8Array(me.bl);
   for (let i = 0; i < me.bl; i++) out[i] = lin2mu(Math.max(-32768, Math.min(32767, Math.round(me.buf[i] * 32767))));
   me.bl = 0;
@@ -1104,7 +1206,7 @@ function pttUp(){
       if (S.echo) setTimeout(() => { if (!tx && !rx.size) replayEntry(h, true); }, 600);
     }
   }
-  stopMic(); setLevel(0); setPtt(); renderStatus();
+  stopMic(); setLevel(0); setPtt(); renderStatus(); if (!rx.size) duckRadio(false);
 }
 function fmtSec(s){ s = Math.floor(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
 
@@ -1118,6 +1220,11 @@ function onAudio(p){
   if (seen.has(k)) return; seen.add(k); if (seen.size > 3000) seen.clear();
   dbg.rx++;
   let st = rx.get(uid);
+  if (type === 5) {                                // palabra inventada para decir en voz alta
+    let info = {}; try { info = JSON.parse(td.decode(data)); } catch(e){}
+    if (info.w) sayWord(String(info.w).slice(0, 24), { p: Math.max(0.2, Math.min(2, +info.p || 1)), r: Math.max(0.5, Math.min(1.6, +info.r || 1)) }, String(info.n || who(uid).n).slice(0, 20));
+    return;
+  }
   if (type === 4) {                                // llamada (timbre)
     let info = {}; try { info = JSON.parse(td.decode(data)); } catch(e){}
     dbg.buzz++; showRing(info.n || who(uid).n); return;
@@ -1133,7 +1240,7 @@ function onAudio(p){
       else if (tr === 'ok' && typeof info.sg === 'string') { const s0 = st; verifySig(mm.pk, info.sg, G.tid + '|' + uid + '|' + txid).then(v => { s0.mark = v ? '✓' : '!'; renderLcd(); }); }
       else if (tr === 'ok') st.mark = '!'; }
     if (st.loc) { const mm = members.get(uid); if (mm) { mm.loc = st.loc; updateMap(); } }
-    sfx.open(); startHiss(); vib(40); announce(st.n + ' está hablando');
+    sfx.open(); startHiss(); vib(40); announce(st.n + ' está hablando'); duckRadio(true);
     if (!audioReady()) showUnlock();
     renderStatus(); renderMembers();
   }
@@ -1166,7 +1273,7 @@ function endRx(uid, silent){
   clearTimeout(st.to); rx.delete(uid); dbg.rxEnd++;
   const wait = audioReady() ? Math.max(0, (st.next - ctx.currentTime) * 1000) : 0;
   stopHiss(wait/1000);
-  setTimeout(() => { if (!silent && !rx.size) sfx.roger(); if (!rx.size) setLevel(0); renderStatus(); renderMembers(); }, wait);
+  setTimeout(() => { if (!rx.size && !tx) duckRadio(false); if (!silent && !rx.size) sfx.roger(); if (!rx.size) setLevel(0); renderStatus(); renderMembers(); }, wait);
   if (st.samples > RATE * 0.3) {
     addHist({ uid, n: st.n, c: st.c, t: st.t, dur: st.samples / RATE, mu: joinMu(st.chunks), loc: st.loc });
   }
@@ -1604,6 +1711,28 @@ function refreshWords(){
 function word(slot, normal){ if (S.words === 'off' || !S.words) return normal; if (!W[slot]) refreshWords(); return W[slot] || normal; }
 setInterval(() => { if (S.words !== 'off' && !tx && !rx.size) { refreshWords(); setPtt(); } }, 20000);
 
+/* ---------------- Palabras que se escuchan ---------------- */
+let wordLast = 0;
+function sayWord(w, v, n){
+  lcdMsg((n ? n + ': ' : '') + '"' + w + '"', 3500); lightUp();
+  try {
+    const u = new SpeechSynthesisUtterance(w.toLowerCase()); u.lang = 'es-AR'; u.pitch = v.p; u.rate = v.r; u.volume = 1;
+    const vs = speechSynthesis.getVoices().filter(x => /^es/i.test(x.lang)); if (vs.length) u.voice = vs.find(x => /AR|419/.test(x.lang)) || vs[0];
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch(e){}
+}
+async function sendWord(){
+  initAudio();
+  if (Date.now() - wordLast < 2500) return; wordLast = Date.now();
+  const mine = myWordList(), w = (S.words === 'mine' && mine.length) ? pick(mine) : inventWord(12);
+  const v = { p: +(0.5 + Math.random() * 1.3).toFixed(2), r: +(0.8 + Math.random() * 0.5).toFixed(2) };
+  sayWord(w, v, 'VOS');
+  const c = bestConn(); if (!c || !G) return;
+  const pl = await seal(G.key, packet(5, (Math.random() * 65535) | 0, 0, te.encode(JSON.stringify({ w, p: v.p, r: v.r, n: S.name }))));
+  c.pub(G.base + '/a', pl, false);
+}
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch(e){}
+
 /* ---------------- Pantalla LCD ---------------- */
 const COLS = 18, BCOLS = 9;
 let lvl = 0, lcdMsgQ = null, bootUntil = 0, litT = null, lastRxName = null;
@@ -1901,6 +2030,150 @@ async function doInstall(){
   installEvt.prompt(); try { await installEvt.userChoice; } catch(e){} installEvt = null; $('#oInstall').classList.add('hidden');
 }
 
+/* ---------------- Radio a válvulas (atrás del handy) ---------------- */
+const RB_MIRRORS = ['https://de1.api.radio-browser.info', 'https://nl1.api.radio-browser.info', 'https://at1.api.radio-browser.info', 'https://all.api.radio-browser.info'];
+const RADIO_SEED = [
+  { re:/con ?vos/i, n:'Con Vos', b:'FM', f:89.9 }, { re:/delta/i, n:'Delta', b:'FM', f:90.3 }, { re:/vorterix/i, n:'Vorterix', b:'FM', f:92.1 },
+  { re:/nacional ?rock/i, n:'Nac. Rock', b:'FM', f:93.7 }, { re:/disney/i, n:'Disney', b:'FM', f:94.3 }, { re:/metro/i, n:'Metro', b:'FM', f:95.1 },
+  { re:/rock ?(&|and|y|n) ?pop/i, n:'Rock&Pop', b:'FM', f:95.9 }, { re:/\bmega\b/i, n:'Mega', b:'FM', f:98.3 }, { re:/folkl/i, n:'Folklórica', b:'FM', f:98.7 },
+  { re:/la ?100|la cien/i, n:'La 100', b:'FM', f:99.9 }, { re:/\bblue\b/i, n:'Blue', b:'FM', f:100.7 }, { re:/\bpop ?101|radio pop\b/i, n:'Pop', b:'FM', f:101.5 },
+  { re:/aspen/i, n:'Aspen', b:'FM', f:102.3 }, { re:/urbana/i, n:'Urbana', b:'FM', f:104.3 }, { re:/futurock/i, n:'Futurock', b:'FM', f:106.3 },
+  { re:/continental/i, n:'Continental', b:'AM', f:590 }, { re:/rivadavia/i, n:'Rivadavia', b:'AM', f:630 }, { re:/cadena ?3/i, n:'Cadena 3', b:'AM', f:700 },
+  { re:/radio ?10\b/i, n:'Radio 10', b:'AM', f:710 }, { re:/\b750\b/i, n:'AM 750', b:'AM', f:750 }, { re:/mitre/i, n:'Mitre', b:'AM', f:790 },
+  { re:/radio nacional|nacional 870|lra ?1\b/i, n:'Nacional', b:'AM', f:870 }, { re:/la red\b/i, n:'La Red', b:'AM', f:910 },
+  { re:/destape/i, n:'El Destape', b:'AM', f:1070 }, { re:/ciudad|once ?diez|1110/i, n:'Ciudad', b:'AM', f:1110 }
+];
+const BANDS = { AM:{ min:530, max:1610, tol:14, marks:[540,600,700,800,1000,1200,1400,1600] }, FM:{ min:87.5, max:108, tol:0.22, marks:[88,92,96,100,104,108] }, MU:{ min:0, max:100, tol:2.2, marks:[] } };
+const radio = { on:false, band:'FM', pos:{ AM:790, FM:99.9, MU:50 }, list:{ AM:[], FM:[], MU:[] }, loaded:false, cur:null, audio:new Audio(), vol:0.8, noise:null, t:null, duck:false };
+radio.audio.preload = 'none';
+async function loadStations(){
+  if (radio.loaded) return true;
+  let data = null;
+  try { const c = JSON.parse(localStorage.getItem('hvsRadios') || 'null'); if (c && Date.now() - c.t < 86400000) data = c.d; } catch(e){}
+  if (!data) for (const m of RB_MIRRORS) {
+    try {
+      const r = await fetch(m + '/json/stations/bycountrycodeexact/AR?order=clickcount&reverse=true&limit=400&hidebroken=true', { headers: { 'Accept': 'application/json' } });
+      if (!r.ok) continue; const j = await r.json();
+      data = j.filter(x => /^https:/.test(x.url_resolved || '')).map(x => ({ n: String(x.name || '').trim(), u: x.url_resolved, c: x.clickcount || 0 }));
+      try { localStorage.setItem('hvsRadios', JSON.stringify({ t: Date.now(), d: data })); } catch(e){}
+      break;
+    } catch(e){}
+  }
+  if (!data || !data.length) return false;
+  const used = new Set();
+  for (const sd of RADIO_SEED) { const hit = data.find(x => sd.re.test(x.n) && !used.has(x.u)); if (hit) { used.add(hit.u); radio.list[sd.b].push({ n: sd.n, u: hit.u, f: sd.f, full: hit.n }); } }
+  const rest = data.filter(x => !used.has(x.u)).slice(0, 18);
+  rest.forEach((x, i) => radio.list.MU.push({ n: x.n.slice(0, 14), u: x.u, f: Math.round((i + 0.5) * (100 / rest.length) * 10) / 10, full: x.n }));
+  radio.loaded = true; return true;
+}
+function drawDial(){
+  const b = BANDS[radio.band], el = $('#dialScale'); let h = '';
+  const pct = f => ((f - b.min) / (b.max - b.min) * 100).toFixed(2) + '%';
+  if (radio.band === 'FM') for (let f = 88; f <= 108; f += 1) h += '<i class="tk' + (f % 4 === 0 ? ' big' : '') + '" style="left:' + pct(f) + '"></i>';
+  if (radio.band === 'AM') for (let f = 550; f <= 1600; f += 50) h += '<i class="tk' + (f % 200 === 0 ? ' big' : '') + '" style="left:' + pct(f) + '"></i>';
+  if (radio.band === 'MU') for (let f = 0; f <= 100; f += 5) h += '<i class="tk' + (f % 20 === 0 ? ' big' : '') + '" style="left:' + pct(f) + '"></i>';
+  b.marks.forEach(m => h += '<span class="nm" style="left:' + pct(m) + '">' + m + '</span>');
+  radio.list[radio.band].forEach(st => h += '<span class="st" style="left:' + pct(st.f) + '">' + esc(st.n) + '</span>');
+  el.innerHTML = h; $('#dialBand').textContent = radio.band === 'MU' ? 'MUNDO' : radio.band;
+  $$('.piano[data-b]').forEach(k => k.classList.toggle('on', k.dataset.b === radio.band));
+  moveNeedle();
+}
+function moveNeedle(){
+  const b = BANDS[radio.band], v = radio.pos[radio.band];
+  $('#needle').style.left = 'calc(14px + (100% - 28px) * ' + ((v - b.min) / (b.max - b.min)).toFixed(4) + ')';
+}
+function nearest(){
+  const b = BANDS[radio.band], v = radio.pos[radio.band]; let best = null, bd = 1e9;
+  for (const st of radio.list[radio.band]) { const d = Math.abs(st.f - v); if (d < bd) { bd = d; best = st; } }
+  return { st: best, d: bd, near: best ? Math.max(0, 1 - bd / (b.tol * 6)) : 0, locked: best && bd <= b.tol };
+}
+function radioNoise(level){
+  if (!audioReady()) return;
+  if (!radio.noise) {
+    const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.002 ? 3 : 1);
+    const s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = buf; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 1700; bp.Q.value = 0.5; g.gain.value = 0;
+    s.connect(bp); bp.connect(g); g.connect(ctx.destination); s.start(); radio.noise = g;
+  }
+  radio.noise.gain.setTargetAtTime(level * radio.vol * (radio.duck ? 0.2 : 1), ctx.currentTime, 0.05);
+}
+function retune(){
+  moveNeedle();
+  if (!radio.on) return;
+  const n = nearest();
+  $('#eye').style.setProperty('--eye', (0.15 + n.near * 0.8).toFixed(2));
+  $('#dial').classList.toggle('lit', true);
+  radioNoise(n.locked ? 0 : 0.06 * (0.4 + n.near));
+  clearTimeout(radio.t);
+  if (n.locked) {
+    if (radio.cur !== n.st) radio.t = setTimeout(() => playStation(n.st), 350);
+  } else if (radio.cur) { radio.cur = null; radio.audio.pause(); $('#rStName').textContent = '· · · ' + (radio.band === 'FM' ? radio.pos.FM.toFixed(1) + ' MHZ' : radio.band === 'AM' ? Math.round(radio.pos.AM) + ' KHZ' : '') + ' · · ·'; }
+  else $('#rStName').textContent = '· · · ' + (radio.band === 'FM' ? radio.pos.FM.toFixed(1) + ' MHZ' : radio.band === 'AM' ? Math.round(radio.pos.AM) + ' KHZ' : 'BUSCANDO') + ' · · ·';
+}
+function playStation(st){
+  radio.cur = st; $('#rStName').textContent = st.n + (st.f && radio.band !== 'MU' ? ' · ' + st.f : '');
+  radio.audio.src = st.u; radio.audio.volume = radio.vol * (radio.duck ? 0.2 : 1);
+  radio.audio.play().then(() => { radioNoise(0); }).catch(() => { $('#rStName').textContent = st.n + ' · SIN SEÑAL'; radioNoise(0.05); });
+}
+radio.audio.addEventListener('error', () => { if (radio.cur) { $('#rStName').textContent = radio.cur.n + ' · SIN SEÑAL'; radioNoise(0.05); } });
+async function radioPower(on){
+  initAudio(); radio.on = on;
+  $('#rPow').classList.toggle('on', on); $('#rPow').textContent = on ? 'APAGAR' : 'PRENDER';
+  if (!on) { radio.audio.pause(); radio.cur = null; radioNoise(0); $('#rStName').textContent = 'APAGADA'; $('#dial').classList.remove('lit'); $('#eye').style.setProperty('--eye', 0); return; }
+  $('#rStName').textContent = 'CALENTANDO VÁLVULAS…'; $('#dial').classList.add('lit');
+  const ok = await loadStations();
+  if (!ok) { $('#rStName').textContent = 'SIN LISTA DE RADIOS'; toast('No pude bajar la lista de radios. Revisá internet.'); return; }
+  drawDial(); retune();
+}
+function duckRadio(on){
+  radio.duck = on;
+  if (radio.on) { radio.audio.volume = radio.vol * (on ? 0.2 : 1); if (radio.noise && audioReady()) radio.noise.gain.setTargetAtTime(radio.noise.gain.value * (on ? 0.2 : 1), ctx.currentTime, 0.05); }
+}
+function spinKnob(el, cap, onDelta){
+  let prev = null;
+  const ang = e => { const r = el.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+  el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); initAudio(); try { el.setPointerCapture(e.pointerId); } catch(_){} prev = ang(e); });
+  el.addEventListener('pointermove', e => { if (prev === null) return; const a = ang(e); let d = a - prev; if (d > 180) d -= 360; if (d < -180) d += 360; prev = a;
+    cap.dataset.r = (+(cap.dataset.r || 0)) + d; cap.style.transform = 'rotate(' + cap.dataset.r + 'deg)'; onDelta(d); });
+  const end = () => { prev = null; }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}
+function bindRadio(){
+  spinKnob($('#rTune'), $('#rTuneCap'), d => { const b = BANDS[radio.band]; radio.pos[radio.band] = Math.max(b.min, Math.min(b.max, radio.pos[radio.band] + d / 1080 * (b.max - b.min))); retune(); });
+  spinKnob($('#rVol'), $('#rVolCap'), d => { radio.vol = Math.max(0, Math.min(1, radio.vol + d / 270)); if (radio.on) { radio.audio.volume = radio.vol * (radio.duck ? 0.2 : 1); } });
+  $('#rVolCap').style.transform = 'rotate(' + (radio.vol * 270 - 135) + 'deg)'; $('#rVolCap').dataset.r = radio.vol * 270 - 135;
+  const dial = $('#dial'); let dx = null;
+  dial.addEventListener('pointerdown', e => { e.stopPropagation(); initAudio(); try { dial.setPointerCapture(e.pointerId); } catch(_){} dx = e.clientX; });
+  dial.addEventListener('pointermove', e => { if (dx === null) return; const b = BANDS[radio.band], w = dial.clientWidth - 28; radio.pos[radio.band] = Math.max(b.min, Math.min(b.max, radio.pos[radio.band] + (e.clientX - dx) / w * (b.max - b.min))); dx = e.clientX; retune(); });
+  dial.addEventListener('pointerup', () => { dx = null; }); dial.addEventListener('pointercancel', () => { dx = null; });
+  $$('.piano[data-b]').forEach(k => k.onclick = () => { radio.band = k.dataset.b; clickSnd(1500); if (radio.loaded) drawDial(); else { $$('.piano[data-b]').forEach(x => x.classList.toggle('on', x === k)); $('#dialBand').textContent = radio.band === 'MU' ? 'MUNDO' : radio.band; } radio.cur = null; radio.audio.pause(); retune(); });
+  $('#rPow').onclick = () => radioPower(!radio.on);
+  $('#rBack').onclick = () => setFlip(0, true);
+  $$('.piano[data-b]').forEach(k => k.classList.toggle('on', k.dataset.b === radio.band));
+}
+
+/* ---------------- Giro 3D del handy ---------------- */
+let flipAng = 0, flipDrag = null;
+function setFlip(a, anim){
+  const f = $('#flip'); f.style.transition = anim ? 'transform .6s cubic-bezier(.2,.8,.2,1)' : 'none'; f.style.transform = 'rotateY(' + a + 'deg)'; flipAng = a;
+  if (anim) { const back = ((Math.round(a / 180) % 2) + 2) % 2 === 1; $('#radioFace').setAttribute('aria-hidden', back ? 'false' : 'true'); if (back) { announce('Radio a válvulas'); if (!S.radioSeen) { S.radioSeen = true; save(); } } }
+}
+function bindFlip(){
+  const f = $('#flip');
+  f.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,input,textarea,a,.knob,#ptt,.key,.eco,.bk,.piano,.dial,.fxk,.minib,.pwr')) return;
+    flipDrag = { x: e.clientX, y: e.clientY, a0: flipAng, on: false, id: e.pointerId };
+  });
+  f.addEventListener('pointermove', e => {
+    if (!flipDrag || e.pointerId !== flipDrag.id) return;
+    const dx = e.clientX - flipDrag.x, dy = e.clientY - flipDrag.y;
+    if (!flipDrag.on) { if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.3) { flipDrag.on = true; try { f.setPointerCapture(e.pointerId); } catch(_){} } else return; }
+    setFlip(flipDrag.a0 + dx / f.clientWidth * 200, false);
+  });
+  const end = () => { if (!flipDrag) return; const d = flipDrag; flipDrag = null; if (!d.on) return; setFlip(Math.round(flipAng / 180) * 180, true); clickSnd(1200); };
+  f.addEventListener('pointerup', end); f.addEventListener('pointercancel', end);
+}
+
 /* ---------------- Apagar / prender ---------------- */
 let poweredOff = false;
 async function powerOff(){
@@ -1909,7 +2182,7 @@ async function powerOff(){
   lcdMsg('APAGANDO...', 1500); clickSnd(1800);
   try { await pubPresence(true); } catch(e){}               // los demás te ven desconectado
   poweredOff = true;
-  stopAllRx(); stopHiss(); stopMic();
+  stopAllRx(); stopHiss(); stopMic(); if (radio.on) radioPower(false); setFlip(0, true);
   if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
   if (wakeLock) { try { await wakeLock.release(); } catch(e){} wakeLock = null; } wakeWanted = false; renderWake();
   setTimeout(() => {
@@ -1952,7 +2225,9 @@ function bindPower(){
 let bound = false;
 function bind(){
   if (bound) return; bound = true;
-  bindHelp(); bindPower();
+  bindHelp(); bindPower(); bindFlip(); bindRadio();
+  $('#kFx').onclick = nextFx; $('#kWord').onclick = sendWord; renderFx();
+  if (!S.radioSeen) setTimeout(() => lcdMsg('ARRASTRA EL HANDY DE COSTADO: ATRAS HAY UNA RADIO', 7000), 15000);
   $('#oUpd').onclick = () => checkUpdate(true);
   $$('#oWords button').forEach(b => b.onclick = () => { S.words = b.dataset.v; save(); refreshWords(); fillSettings(); setPtt(); renderLcd();
     lcdMsg(S.words === 'off' ? 'PALABRAS NORMALES' : S.words === 'mine' ? 'PALABRAS TUYAS' : 'PALABRAS AL AZAR', 2000); });

@@ -44,13 +44,15 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
 .flip3d{position:relative;width:100%;max-width:440px;flex:1;min-height:0;transform-style:preserve-3d;touch-action:pan-y}
 .face{position:absolute;inset:0;display:flex;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face.back{transform:rotateY(180deg)}
-.brand-r{display:flex;align-items:center;gap:24px}
+.brand-r{display:flex;align-items:center;gap:10px}
+.brand-r .fxk{margin-left:20px}
+#kFx b.silk{font-size:9px;letter-spacing:.1em}
 .minib{width:30px;height:30px;border-radius:8px;font-size:16px;background:linear-gradient(180deg,var(--k1,#3b3f45),var(--k2,#2c2f34));box-shadow:0 3px 0 var(--kb,#121315),inset 0 1px 0 rgba(255,255,255,.15)}
 .minib:active{transform:translateY(2px);box-shadow:0 1px 0 var(--kb,#121315)}
 .fxk{position:relative;width:30px;height:30px;border-radius:50%;background:repeating-conic-gradient(var(--kn1,#2a2d31) 0 8deg,var(--kn2,#1a1c1f) 8deg 16deg);box-shadow:0 2px 4px rgba(0,0,0,.6),0 0 0 2px #0c0d0f}
 .fxk .cap{position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 40% 30%,var(--cap1,#4a4e54),var(--cap2,#24272b) 70%);transition:transform .15s}
 .fxk .cap::after{content:"";position:absolute;left:50%;top:2px;width:2px;height:7px;margin-left:-1px;background:var(--orange);border-radius:1px}
-.fxk b{position:absolute;right:100%;top:50%;transform:translate(-4px,-50%);font-size:8px}
+.fxk b{position:absolute;right:100%;top:50%;transform:translate(-3px,-50%);font-size:8px;pointer-events:none}
 .fxk.on .cap::after{background:#3dff7a;box-shadow:0 0 6px #3dff7a}
 /* ===== Radio a válvulas (atrás) ===== */
 .cab{position:relative;flex:1;display:flex;flex-direction:column;gap:12px;padding:26px 18px 16px;border-radius:180px 180px 28px 28px / 120px 120px 28px 28px;

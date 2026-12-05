@@ -44,8 +44,8 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
 .shell{position:relative;width:100%;max-width:440px;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;
   border-radius:34px 34px 44px 44px;padding:14px 14px 30px;
   background:
-    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px),
-    linear-gradient(180deg,#2b2e32 0%,#212327 30%,#1b1d20 100%);
+    var(--shtex,repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px)),
+    linear-gradient(180deg,var(--sh1,#2b2e32) 0%,var(--sh2,#212327) 30%,var(--sh3,#1b1d20) 100%);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -3px 0 rgba(0,0,0,.6),inset 3px 0 0 rgba(255,255,255,.03),
     0 0 0 2px #0a0b0c,0 18px 50px rgba(0,0,0,.7)}
 .screw{position:absolute;width:12px;height:12px;border-radius:50%;
@@ -55,9 +55,9 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
 
 .top{display:flex;align-items:center;gap:12px;padding:0 18px;height:60px;flex:none}
 .knob{width:54px;height:54px;border-radius:50%;position:relative;flex:none;
-  background:repeating-conic-gradient(from 0deg,#2a2d31 0 6deg,#1a1c1f 6deg 12deg);
+  background:repeating-conic-gradient(from 0deg,var(--kn1,#2a2d31) 0 6deg,var(--kn2,#1a1c1f) 6deg 12deg);
   box-shadow:0 4px 8px rgba(0,0,0,.6),inset 0 2px 1px rgba(255,255,255,.12),0 0 0 2px #0c0d0f}
-.knob .cap{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#4a4e54,#24272b 70%);
+.knob .cap{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 40% 30%,var(--cap1,#4a4e54),var(--cap2,#24272b) 70%);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.15);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
 .knob .cap::after{content:"";position:absolute;left:50%;top:3px;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;background:var(--orange)}
 .knob b{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);font-size:9px;white-space:nowrap}
@@ -103,8 +103,9 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
 .lcd.boot .ln::before{opacity:.9}
 
 .brand{flex:none;display:flex;align-items:baseline;justify-content:space-between;padding:0 6px}
-.brand b{font-family:var(--silkfont);font-style:italic;font-weight:900;font-size:19px;letter-spacing:.22em;color:#d5d8dd;
-  text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,255,255,.08)}
+.brand b{font-family:var(--silkfont);font-style:italic;font-weight:900;font-size:19px;letter-spacing:.22em;color:var(--brand,#d5d8dd);
+  text-shadow:var(--brandsh,0 1px 0 #000,0 -1px 0 rgba(255,255,255,.08))}
+.brand b i{color:var(--brandi,var(--orange))!important}
 .brand b i{color:var(--orange);font-style:inherit}
 .brand small{font-size:9px}
 .eco{display:flex;align-items:center;gap:7px;font-size:10px}
@@ -115,13 +116,13 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
 
 /* ====== Parlante + PTT ====== */
 .grille{flex:1;min-height:150px;position:relative;border-radius:22px;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle,#050506 40%,transparent 46%) 0 0/13px 13px,linear-gradient(180deg,#24272a,#1d1f22);
+  background:radial-gradient(circle,var(--hole,#050506) 40%,transparent 46%) 0 0/13px 13px,linear-gradient(180deg,var(--gr1,#24272a),var(--gr2,#1d1f22));
   box-shadow:inset 0 3px 8px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.05)}
 #ptt{position:relative;width:min(56vw,var(--pttmax,220px));aspect-ratio:1;border-radius:50%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;
-  background:radial-gradient(circle at 50% 30%,#4a4e54 0%,#33363b 45%,#25282c 75%);
-  box-shadow:0 10px 0 #111214,0 14px 24px rgba(0,0,0,.7),inset 0 3px 2px rgba(255,255,255,.14),inset 0 -6px 10px rgba(0,0,0,.45),0 0 0 4px #121315;
+  background:radial-gradient(circle at 50% 30%,var(--pt1,#4a4e54) 0%,var(--pt2,#33363b) 45%,var(--pt3,#25282c) 75%);
+  box-shadow:0 10px 0 var(--ptb,#111214),0 14px 24px rgba(0,0,0,.7),inset 0 3px 2px rgba(255,255,255,.14),inset 0 -6px 10px rgba(0,0,0,.45),0 0 0 4px #121315;
   transition:transform .06s,box-shadow .06s}
 #ptt::before{content:"";position:absolute;inset:12%;border-radius:50%;
   background:repeating-radial-gradient(circle,rgba(0,0,0,.18) 0 2px,transparent 2px 7px);opacity:.6}
@@ -129,7 +130,7 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
   background:conic-gradient(var(--ring,var(--orange)) calc(var(--lvl,0)*1turn),transparent 0);
   -webkit-mask:radial-gradient(circle,transparent 63%,#000 64%);mask:radial-gradient(circle,transparent 63%,#000 64%);opacity:.9}
 #pttLbl{position:relative;font-family:var(--silkfont);font-weight:900;font-size:clamp(30px,10vw,44px);letter-spacing:.12em;
-  color:#151618;text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 0 rgba(0,0,0,.6)}
+  color:var(--ptl,#151618);text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 0 rgba(0,0,0,.6)}
 #pttSub{position:relative;font-size:10px;text-align:center}
 #ptt.tx #pttSub{font-size:12px;letter-spacing:.1em}
 #ptt.tx{transform:translateY(8px);box-shadow:0 2px 0 #111214,0 4px 10px rgba(0,0,0,.7),inset 0 3px 8px rgba(0,0,0,.5),0 0 0 4px #121315;
@@ -142,8 +143,8 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
 /* ====== Teclas de goma ====== */
 .keys{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .key{height:56px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  background:linear-gradient(180deg,#3b3f45,#2c2f34);color:#d8dbe0;
-  box-shadow:0 4px 0 #121315,0 6px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .05s}
+  background:linear-gradient(180deg,var(--k1,#3b3f45),var(--k2,#2c2f34));color:var(--kc,#d8dbe0);
+  box-shadow:0 4px 0 var(--kb,#121315),0 6px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .05s}
 .key:active,.key.press{transform:translateY(3px);box-shadow:0 1px 0 #121315,0 2px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
 .key svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .key span{font-size:10px}
@@ -151,6 +152,37 @@ input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
 .key.on svg{filter:drop-shadow(0 0 4px var(--orange))}
 .key.orange{background:linear-gradient(180deg,#ff9b3d,#e2700e);color:#2a1300}
 .key.orange span{color:#2a1300;text-shadow:none;font-family:var(--silkfont);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.shell .silk{color:var(--silkc,var(--silk));text-shadow:var(--silksh,0 1px 0 #000)}
+.shell .key .silk{color:var(--kc,#d8dbe0);text-shadow:var(--ksh,0 1px 0 #000)}
+.shell .key.on .silk,.shell .key.on{color:var(--orange)}
+/* Carcasas de handys viejos */
+body[data-skin=militar]{--sh1:#626a3a;--sh2:#4d5330;--sh3:#3c4125;
+  --shtex:radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.5px) 0 0/5px 5px;
+  --kn1:#1f2114;--kn2:#121309;--cap1:#3b3f26;--cap2:#1c1e12;--gr1:#3d4226;--gr2:#30341d;--hole:#0d0e07;
+  --pt1:#5a6140;--pt2:#3d4228;--pt3:#272b19;--k1:#4f5531;--k2:#3e4325;--kc:#ece7c9;--kb:#1d200f;
+  --brand:#ece7c9;--brandi:#ece7c9;--silkc:#ece7c9}
+body[data-skin=obra]{--sh1:#ffc21a;--sh2:#f0ad00;--sh3:#d69600;
+  --shtex:repeating-linear-gradient(135deg,rgba(0,0,0,.035) 0 6px,transparent 6px 12px);
+  --gr1:#1c1c1c;--gr2:#121212;--pt1:#3a3a3a;--pt2:#262626;--pt3:#191919;
+  --k1:#2e2e2e;--k2:#1d1d1d;--kc:#ffcf33;--kb:#7a5600;
+  --brand:#151515;--brandi:#151515;--brandsh:0 1px 0 rgba(255,255,255,.35);--silkc:#1b1b1b;--silksh:0 1px 0 rgba(255,255,255,.35)}
+body[data-skin=cromo]{--sh1:#e3e6e9;--sh2:#bfc4ca;--sh3:#9ea4ab;
+  --shtex:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,rgba(0,0,0,.04) 1px 3px);
+  --kn1:#d7dadd;--kn2:#9aa0a6;--cap1:#f2f3f4;--cap2:#9fa5ab;--gr1:#3b3f44;--gr2:#2c2f33;
+  --pt1:#7a8087;--pt2:#5a5f65;--pt3:#3e4247;--k1:#eef0f2;--k2:#c7ccd1;--kc:#23262a;--kb:#6f757b;--ksh:0 1px 0 rgba(255,255,255,.8);
+  --brand:#2a2d31;--brandi:#c0392b;--brandsh:0 1px 0 rgba(255,255,255,.8);--silkc:#2a2d31;--silksh:0 1px 0 rgba(255,255,255,.7)}
+body[data-skin=naranja]{--sh1:#ef7a35;--sh2:#d9601f;--sh3:#b84d16;
+  --shtex:linear-gradient(90deg,transparent 0 8%,rgba(255,255,255,.07) 8% 9%,transparent 9% 91%,rgba(0,0,0,.08) 91% 92%,transparent 92%);
+  --kn1:#f1e5cc;--kn2:#cfbf9f;--cap1:#fbf3e2;--cap2:#cbb994;--gr1:#3b2a20;--gr2:#2c1f17;--hole:#140c07;
+  --pt1:#f4e9d2;--pt2:#e2d3b3;--pt3:#cbb98f;--ptl:#4a3424;--ptb:#6b3a1a;
+  --k1:#f4e9d2;--k2:#dccdae;--kc:#3d2b1c;--kb:#7a3d14;--ksh:0 1px 0 rgba(255,255,255,.6);
+  --brand:#fff3dc;--brandi:#3d2b1c;--silkc:#fff3dc}
+body[data-skin=juguete]{--sh1:#e0353b;--sh2:#c8242a;--sh3:#a91a20;
+  --shtex:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.5px) 0 0/22px 22px;
+  --kn1:#ffd23f;--kn2:#e6b400;--cap1:#fff0a6;--cap2:#e3b000;--gr1:#1f3f8f;--gr2:#173070;--hole:#0a1736;
+  --pt1:#5b9bff;--pt2:#2f6fe0;--pt3:#1e4fb0;--ptl:#0b1f4d;--ptb:#122d6b;
+  --k1:#ffe066;--k2:#f2c200;--kc:#1d1d1d;--kb:#8a6a00;--ksh:0 1px 0 rgba(255,255,255,.6);
+  --brand:#fff;--brandi:#ffd23f;--silkc:#fff}
 .grow-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 
 /* ====== Hojas (lista, menú, mapa, ubicación) ====== */
@@ -384,7 +416,7 @@ html{touch-action:manipulation}
 <!-- Hoja: preguntas -->
 <section class="sheet hidden" id="shFaq"><div class="sheet-in">
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title">PREGUNTAS</div></div></div>
-  <div class="sheet-body"><div class="panel"><details class="faq"><summary>¿Cómo apago la radio?</summary><div class="help tx">Mantené apretado 1 segundo el botón rojo ⏻ de arriba, al lado de la luz TX · RX. Se desconecta, deja de usar datos, batería y GPS, y los demás te ven desconectado. Después cerrá la app como cualquier otra (en algunos celus se cierra sola). Para volver, abrila y tocá el botón grande.</div></details><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Puedo escuchar lo que mandé?</summary><div class="help tx">Sí: prendé el interruptor ECO al lado del logo HANDYVS. Al soltar el PTT se repite tu mensaje tal cual les llegó a los demás. También queda en CANAL como "VOS ▲" para escucharlo de nuevo.</div></details><details class="faq"><summary>Se escucha bajo o con mucho ruido</summary><div class="help tx">En MENÚ → SONIDO: probá el filtro SUAVE o LIMPIO (el HANDY imita una radio y suena más finito) y subí la perilla VOL. El SUPRESOR DE RUIDO (NORMAL o FUERTE) saca la calle o la tele de lo que mandás: lo tiene que tener prendido el que habla.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>El mapa se ve negro o vacío</summary><div class="help tx">Tocá el botón ◐ del mapa para cambiar de estilo (CLARO, CALLES u OSCURO). Si un servidor de mapas no responde, la app prueba sola con otro. Las personas igual aparecen y en CANAL ves la distancia.</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, todo: voz, mapa, ubicación, verificación y avisos. Abrila en Safari, tocá Compartir → Agregar a inicio y usala desde ese ícono (pantalla completa). Suena aunque tengas el iPhone en silencio (iOS 17 o más nuevo). Lo único que el iPhone no hace es vibrar desde una web.</div></details></div></div>
+  <div class="sheet-body"><div class="panel"><details class="faq"><summary>¿Cómo actualizo la app?</summary><div class="help tx">La app se fija sola si hay versión nueva y te avisa con un cartel: tocá ACTUALIZAR. También podés ir a MENÚ → 00 · VERSIÓN → BUSCAR ACTUALIZACIÓN.</div></details><details class="faq"><summary>Dice que revise el micrófono</summary><div class="help tx">Tocá PROBAR MICRÓFONO en el cartel o en MENÚ → SONIDO: te dice la causa exacta. Lo más común: el permiso de Chrome en el sistema (Ajustes del celu → Aplicaciones → Chrome → Permisos → Micrófono), otra app usando el micrófono, o abrir el link dentro de WhatsApp/Instagram en vez de Chrome.</div></details><details class="faq"><summary>¿Cómo apago la radio?</summary><div class="help tx">Mantené apretado 1 segundo el botón rojo ⏻ de arriba, al lado de la luz TX · RX. Se desconecta, deja de usar datos, batería y GPS, y los demás te ven desconectado. Después cerrá la app como cualquier otra (en algunos celus se cierra sola). Para volver, abrila y tocá el botón grande.</div></details><details class="faq"><summary>¿Tengo que tener la app abierta para escuchar?</summary><div class="help tx">Sí. Es una página web: con la pantalla bloqueada o en otra app, el celu la pausa y no llega el audio. Usá la tecla LUZ para que la pantalla no se apague.</div></details><details class="faq"><summary>¿Quién puede entrar a mi canal?</summary><div class="help tx">Cualquiera que tenga el link o el código. Pasalo solo a quien quieras. La radio te avisa cuando entra alguien nuevo. Si el código se filtró, creá un canal nuevo (MENÚ → CANALES → CREAR) y salí del viejo.</div></details><details class="faq"><summary>¿Alguien más puede escucharme?</summary><div class="help tx">No. La voz y las ubicaciones salen cifradas (AES-256) con el código del canal antes de dejar tu celu. Los servidores por donde pasan solo ven datos ilegibles. No hay cuentas ni se guarda nada en internet.</div></details><details class="faq"><summary>¿Qué significan ✓ y !?</summary><div class="help tx">✓: verificaste a esa persona y es ella. !: alguien usa ese nombre con otra clave. Puede que haya cambiado de celu o borrado la app, o que sea un impostor: no le creas hasta volver a verificar.</div></details><details class="faq"><summary>¿Cambié de celu o borré la app, qué pasa?</summary><div class="help tx">Se crea una clave nueva, así que a los que te habían verificado les vas a aparecer con !. Verifíquense de nuevo. Los canales se recuperan abriendo otra vez el link de invitación.</div></details><details class="faq"><summary>¿Puedo escuchar lo que mandé?</summary><div class="help tx">Sí: prendé el interruptor ECO al lado del logo HANDYVS. Al soltar el PTT se repite tu mensaje tal cual les llegó a los demás. También queda en CANAL como "VOS ▲" para escucharlo de nuevo.</div></details><details class="faq"><summary>Se escucha bajo o con mucho ruido</summary><div class="help tx">En MENÚ → SONIDO: probá el filtro SUAVE o LIMPIO (el HANDY imita una radio y suena más finito) y subí la perilla VOL. El SUPRESOR DE RUIDO (NORMAL o FUERTE) saca la calle o la tele de lo que mandás: lo tiene que tener prendido el que habla.</div></details><details class="faq"><summary>¿Se guardan los mensajes?</summary><div class="help tx">Lo elegís en MENÚ → TRANSMISIONES: NO (se escuchan una vez y chau), SESIÓN (mientras la app está abierta) o EN EL CELU (cifrado, últimos 30, hasta 7 días). Nunca se guardan en servidores.</div></details><details class="faq"><summary>¿Por qué tarda un poquito?</summary><div class="help tx">La voz va a un servidor y vuelve: entre un tercio y medio segundo según la señal. Es normal, los handys de verdad también tienen su demora.</div></details><details class="faq"><summary>¿Cuántos datos gasta?</summary><div class="help tx">Hablar o escuchar usa unos 0,8 MB por minuto. En espera casi nada. Compartir ubicación "Siempre" suma muy poco, pero usa más batería por el GPS.</div></details><details class="faq"><summary>¿Qué pasa si dos hablan a la vez?</summary><div class="help tx">No te deja: si alguien está hablando, el PTT dice OCUPADO y suena un aviso. Esperá a que suelte.</div></details><details class="faq"><summary>No escucho nada</summary><div class="help tx">1) Tocá el botón de encendido si aparece. 2) Subí la perilla VOL y el volumen del celu. 3) Mirá que diga LISTO y no SIN SEÑAL. 4) La otra persona tiene que estar en el mismo canal (CH).</div></details><details class="faq"><summary>El mapa se ve negro o vacío</summary><div class="help tx">Tocá el botón ◐ del mapa para cambiar de estilo (CLARO, CALLES u OSCURO). Si un servidor de mapas no responde, la app prueba sola con otro. Las personas igual aparecen y en CANAL ves la distancia.</div></details><details class="faq"><summary>No se ve mi ubicación</summary><div class="help tx">Revisá la tecla UBIC (que no esté en NO) y que el navegador tenga permiso de ubicación. Con "Al hablar" se actualiza recién cuando apretás el PTT.</div></details><details class="faq"><summary>¿Funciona en iPhone?</summary><div class="help tx">Sí, todo: voz, mapa, ubicación, verificación y avisos. Abrila en Safari, tocá Compartir → Agregar a inicio y usala desde ese ícono (pantalla completa). Suena aunque tengas el iPhone en silencio (iOS 17 o más nuevo). Lo único que el iPhone no hace es vibrar desde una web.</div></details></div></div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
 
@@ -439,6 +471,12 @@ html{touch-action:manipulation}
   <div class="sheet-head"><div class="lcd lit"><div class="sheet-title">MENÚ</div></div></div>
   <div class="sheet-body">
     <div class="panel">
+      <div class="ph">00 · VERSIÓN</div>
+      <div class="tg"><div><div class="t" id="verNow">TENÉS LA V2.8</div><div class="s" id="verInfo">Tocá buscar para ver si hay una nueva</div></div></div>
+      <div class="lseg"><button class="lbtn" id="oUpd">BUSCAR ACTUALIZACIÓN</button></div>
+      <button class="lbtn wide hidden" id="oUpdGo" style="margin-top:8px">⬇ ACTUALIZAR AHORA</button>
+    </div>
+    <div class="panel">
       <div class="ph">01 · VOS</div>
       <input id="cfName" maxlength="14" placeholder="TU NOMBRE">
       <div style="height:10px"></div>
@@ -451,6 +489,12 @@ html{touch-action:manipulation}
     </div>
     <div class="panel">
       <div class="ph">03 · PANTALLA</div>
+      <div class="t lcdf" style="font-size:15px;margin-bottom:7px">CARCASA</div>
+      <div class="lseg" id="oSkin" style="grid-template-columns:repeat(3,1fr);grid-auto-flow:row;margin-bottom:12px">
+        <button class="lbtn" data-v="moderno">MODERNO</button><button class="lbtn" data-v="militar">MILITAR</button><button class="lbtn" data-v="obra">OBRA 90</button>
+        <button class="lbtn" data-v="cromo">CROMO 80</button><button class="lbtn" data-v="naranja">NARANJA 70</button><button class="lbtn" data-v="juguete">JUGUETE</button>
+      </div>
+      <div class="t lcdf" style="font-size:15px;margin-bottom:7px">COLOR DE PANTALLA</div>
       <div class="lseg" id="oLcd" style="grid-template-columns:repeat(5,1fr);grid-auto-flow:row">
         <button class="lbtn" data-v="ambar">ÁMB</button><button class="lbtn" data-v="verde">VER</button><button class="lbtn" data-v="celeste">CEL</button><button class="lbtn" data-v="naranja">NAR</button><button class="lbtn" data-v="blanco">BLA</button>
       </div>
@@ -464,6 +508,7 @@ html{touch-action:manipulation}
       <div style="padding:9px 0;border-top:2px dotted color-mix(in srgb,var(--ink) 30%,transparent)"><div class="t lcdf" style="font-size:15px;margin-bottom:4px">SUPRESOR DE RUIDO</div>
         <div class="s" style="font-family:var(--silkfont);font-size:12px;opacity:.8;margin-bottom:7px">Saca el ruido de fondo (calle, tele, viento) de lo que mandás</div>
         <div class="lseg" id="oNr"><button class="lbtn" data-v="off">NO</button><button class="lbtn" data-v="normal">NORMAL</button><button class="lbtn" data-v="strong">FUERTE</button></div></div>
+      <button class="lbtn wide" id="oMicTest" style="margin:4px 0 6px">🎙️ PROBAR MICRÓFONO</button>
       <div class="tg"><div><div class="t">VOLUMEN</div></div><input type="range" id="oVol" min="0.3" max="2.5" step="0.1" style="width:150px"></div>
     </div>
     <div class="panel">
@@ -494,7 +539,7 @@ html{touch-action:manipulation}
       <div class="ph">08 · AYUDA</div>
       <div class="lseg"><button class="lbtn" id="oTut">TUTORIAL</button><button class="lbtn" id="oFaq">PREGUNTAS</button></div>
     </div>
-    <div class="help" style="text-align:center">HANDYVS V2.7 · hecho para los tuyos</div>
+    <div class="help" style="text-align:center">HANDYVS V2.8 · hecho para los tuyos</div>
   </div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
@@ -504,6 +549,8 @@ html{touch-action:manipulation}
   <div><div class="silk" style="font-size:18px">PRENDER LA RADIO</div><div class="help" style="margin-top:6px">Tocá para escuchar a los demás</div></div></div>
 <div id="ring" class="hidden"><div class="big">&#xe004;</div><div id="ringTxt"></div><div style="font-size:14px">TOCÁ PARA CERRAR</div></div>
 <div id="toast" role="status"></div>
+<div id="updTip" class="tip hidden" role="dialog" aria-label="Versión nueva"><div class="grow">⬇ <b>Hay una versión nueva</b> de Handyvs (<span id="updVer"></span>).</div><button class="lbtn" id="updGo">ACTUALIZAR</button><button class="lbtn" id="updLater">DESPUÉS</button></div>
+<div id="micTip" class="tip hidden" role="alertdialog" aria-label="Problema con el micrófono" style="flex-direction:column;align-items:stretch"><div id="micTxt" style="line-height:1.45"></div><div class="lseg"><button class="lbtn" id="micTest">PROBAR MICRÓFONO</button><button class="lbtn" id="micOk">OK</button></div></div>
 <div id="sr" class="sr" aria-live="assertive"></div>
 <div id="iosTip" class="tip hidden" role="dialog" aria-label="Instalar en iPhone"><div class="grow">📲 <b>En iPhone:</b> tocá <b>Compartir</b> (el cuadrado con flecha) → <b>Agregar a inicio</b>. Así se abre en pantalla completa y funciona mejor.</div><button class="lbtn" id="iosTipOk">OK</button></div>
 
@@ -531,6 +578,7 @@ const ONLINE_MS = 80000;
 const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IS_STANDALONE = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
 function setAudioSession(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
+const APP_VER = '2.8';
 const dbg = window.__hvs = { tx:0, rx:0, rxStart:0, rxEnd:0, buzz:0, pres:0, errors:[] };
 
 /* ---------------- Estado guardado ---------------- */
@@ -541,7 +589,7 @@ function load(){
   try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
   return Object.assign({
     uid: null, name: '', color: COLORS[0], groups: [], active: null,
-    loc: 'talk', toggle: false, fx: 'real', chirp: true, lcd: 'ambar', full: true, hist: 'session', echo: false, tutDone: false, nr: 'normal', mapStyle: 'claro', verified: {}, known: {}, idk: null, vib: true, vol: 1.2, brokers: null, setupDone: false
+    loc: 'talk', toggle: false, fx: 'real', chirp: true, lcd: 'ambar', full: true, hist: 'session', echo: false, tutDone: false, nr: 'normal', mapStyle: 'claro', skin: 'moderno', verified: {}, known: {}, idk: null, vib: true, vol: 1.2, brokers: null, setupDone: false
   }, s);
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
@@ -834,9 +882,44 @@ let mic = null, micStop = null, tx = null;
 async function getMic(){
   clearTimeout(micStop);
   if (mic && mic.getAudioTracks().some(t => t.readyState === 'live')) return mic;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { const e = new Error('sin mediaDevices'); e.name = 'NoMedia'; throw e; }
   setAudioSession('play-and-record');
-  mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: IS_IOS, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  try {
+    mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: IS_IOS, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  } catch(e) {
+    if (e.name === 'NotAllowedError' || e.name === 'SecurityError') throw e;
+    // algunos celus (ej. LG K50s) rechazan los ajustes: pruebo pidiendo el micrófono "a secas"
+    dbg.errors.push('mic1:' + e.name);
+    mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+  }
   return mic;
+}
+const IS_WEBVIEW = /; wv\)|FBAN|FBAV|Instagram|Line\//.test(navigator.userAgent);
+function micErrorText(e){
+  const n = (e && e.name) || 'Error';
+  const chrome = IS_IOS ? '' : ' También fijate en <b>Ajustes del celu → Aplicaciones → Chrome → Permisos → Micrófono → Permitir</b> (además del permiso de la página).';
+  let t;
+  if (n === 'NoMedia' || IS_WEBVIEW) t = 'Este navegador no deja usar el micrófono. Si abriste el link desde WhatsApp, Instagram o Facebook, tocá <b>⋮ → Abrir en Chrome</b>' + (IS_IOS ? ' (en iPhone: abrilo en Safari)' : '') + '.';
+  else if (n === 'NotAllowedError' || n === 'SecurityError') t = 'El micrófono está bloqueado. En Chrome tocá el <b>candado</b> al lado de la dirección → <b>Permisos → Micrófono → Permitir</b> y recargá.' + chrome;
+  else if (n === 'NotReadableError' || n === 'AbortError' || n === 'TrackStartError') t = 'El micrófono está ocupado o el celu no deja usarlo. Cerrá otras apps que lo usen (llamada, grabadora, "Ok Google", apps de voz) y probá de nuevo.' + chrome;
+  else if (n === 'NotFoundError' || n === 'DevicesNotFoundError') t = 'El celu no encontró ningún micrófono.';
+  else if (n === 'OverconstrainedError') t = 'El micrófono no acepta la configuración. Probá de nuevo; si sigue, avisá este código.';
+  else t = 'No se pudo abrir el micrófono.' + chrome;
+  return t + '<div style="opacity:.7;margin-top:6px;font-size:12px">Código: ' + esc(n) + (e && e.message ? ' · ' + esc(String(e.message).slice(0, 80)) : '') + '</div>';
+}
+function showMicError(e){ $('#micTxt').innerHTML = '🎙️ ' + micErrorText(e); $('#micTip').classList.remove('hidden'); announce('Problema con el micrófono'); }
+async function testMic(){
+  initAudio();
+  try {
+    const st = await getMic(), src = ctx.createMediaStreamSource(st), an = ctx.createAnalyser(); an.fftSize = 1024; src.connect(an);
+    const buf = new Float32Array(an.fftSize); let peak = 0; const t0 = Date.now();
+    lcdMsg('HABLA PARA PROBAR...', 3200);
+    await new Promise(res => { const tick = () => { an.getFloatTimeDomainData(buf); for (const v of buf) peak = Math.max(peak, Math.abs(v)); setLevel(Math.min(1, peak * 1.6));
+      if (Date.now() - t0 < 3000) requestAnimationFrame(tick); else res(); }; tick(); });
+    src.disconnect(); stopMic(); setLevel(0);
+    $('#micTip').classList.add('hidden');
+    toast(peak > 0.02 ? '✓ Micrófono OK (nivel ' + Math.round(peak * 100) + '%)' : 'El micrófono abre pero no se escucha nada. Revisá que no esté tapado ni en silencio.', 4500);
+  } catch(e){ stopMic(); showMicError(e); }
 }
 function stopMic(){ clearTimeout(micStop); if (mic) mic.getTracks().forEach(t => t.stop()); mic = null; setAudioSession('playback'); }
 function releaseMicSoon(){ clearTimeout(micStop); micStop = setTimeout(() => { if (tx) return; mic && mic.getTracks().forEach(t=>t.stop()); mic = null; }, 45000); }
@@ -856,7 +939,7 @@ async function pttDown(){
   setPtt('tx'); lightUp(); renderLcd();
   let stream;
   try { stream = await getMic(); }
-  catch(e){ tx = null; setPtt(); renderStatus(); toast('No pude usar el micrófono. Revisá el permiso del navegador.', 4000); return; }
+  catch(e){ tx = null; setPtt(); renderStatus(); stopMic(); showMicError(e); return; }
   if (tx !== me) { releaseMicSoon(); return; }   // soltó antes de que abriera el micrófono
   if (S.loc === 'talk') grabLocation(true);
   const startInfo = { n:S.name, c:S.color }; if (S.loc !== 'off' && sharedLoc) startInfo.loc = sharedLoc;
@@ -1603,6 +1686,8 @@ function fillSettings(){
   onoff('#oToggle', S.toggle); onoff('#oChirp', S.chirp); onoff('#oVib', S.vib); onoff('#oFull', S.full);
   $$('#oFxSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === S.fx));
   $$('#oLcd button').forEach(b => b.classList.toggle('on', b.dataset.v === S.lcd));
+  $$('#oSkin button').forEach(b => b.classList.toggle('on', b.dataset.v === (S.skin || 'moderno')));
+  $('#verNow').textContent = 'TENÉS LA V' + APP_VER;
   $$('#oHist button').forEach(b => b.classList.toggle('on', b.dataset.v === S.hist));
   $$('#oNr button').forEach(b => b.classList.toggle('on', b.dataset.v === S.nr)); onoff('#oEcho', S.echo);
   $('#histHelp').textContent = { off:'No queda nada: lo que se dice se escucha una vez y desaparece.', session:'Se puede volver a escuchar mientras la app está abierta. Al cerrarla se borra.', device:'Se guarda cifrado en este celu (últimos 30, hasta 7 días). Nunca en servidores.' }[S.hist];
@@ -1648,6 +1733,36 @@ function nextVolume(){
 }
 function applyKnobs(){
   const i = Math.max(0, VOLS.findIndex(v => v >= S.vol - 0.05)); const c = $('#volCap'); c.dataset.r = i * 30; c.style.transform = 'rotate(' + (i * 30) + 'deg)';
+}
+
+/* ---------------- Carcasas ---------------- */
+const SKIN_LCD = { moderno:'ambar', militar:'verde', obra:'verde', cromo:'naranja', naranja:'verde', juguete:'blanco' };
+function applySkin(){ document.body.dataset.skin = S.skin || 'moderno'; }
+
+/* ---------------- Actualizar ---------------- */
+let newVer = null;
+function verNewer(a, b){ const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i]||0) !== (y[i]||0)) return (x[i]||0) > (y[i]||0); } return false; }
+async function checkUpdate(manual){
+  if (manual) { $('#verInfo').textContent = 'Buscando…'; }
+  try {
+    const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
+    const m = (await r.text()).match(/const APP_VER = '([\d.]+)'/);
+    if (!m) throw new Error('sin versión');
+    if (verNewer(m[1], APP_VER)) {
+      newVer = m[1];
+      $('#verInfo').textContent = 'Hay una nueva: V' + newVer; $('#oUpdGo').classList.remove('hidden'); $('#oUpdGo').textContent = '⬇ ACTUALIZAR A V' + newVer;
+      $('#kMenu').classList.add('on');
+      if (!manual && !sessionStorage.getItem('hvsUpdLater')) { $('#updVer').textContent = 'V' + newVer; $('#updTip').classList.remove('hidden'); }
+      lcdMsg('HAY VERSION NUEVA V' + newVer, 5000);
+    } else if (manual) { $('#verInfo').textContent = 'Ya tenés la última (V' + APP_VER + ')'; toast('Ya tenés la última versión (V' + APP_VER + ')'); }
+  } catch(e){ if (manual) { $('#verInfo').textContent = 'No pude revisar (¿sin internet?)'; toast('No pude revisar si hay versión nueva'); } }
+}
+async function doUpdate(){
+  lcdMsg('ACTUALIZANDO...', 5000); toast('Actualizando…');
+  try { if (window.caches) { for (const k of await caches.keys()) await caches.delete(k); } } catch(e){}
+  try { const reg = await navigator.serviceWorker?.getRegistration(); if (reg) await reg.update(); } catch(e){}
+  try { if (!poweredOff) await pubPresence(true); } catch(e){}
+  setTimeout(() => location.replace(location.pathname + '?u=' + Date.now()), 400);   // dirección nueva: el celu no puede usar la copia vieja
 }
 
 /* ---------------- Apagar / prender ---------------- */
@@ -1702,6 +1817,14 @@ let bound = false;
 function bind(){
   if (bound) return; bound = true;
   bindHelp(); bindPower();
+  $('#oUpd').onclick = () => checkUpdate(true);
+  $('#oUpdGo').onclick = doUpdate; $('#updGo').onclick = doUpdate;
+  $('#updLater').onclick = () => { $('#updTip').classList.add('hidden'); try { sessionStorage.setItem('hvsUpdLater', '1'); } catch(e){} };
+  $('#micOk').onclick = () => $('#micTip').classList.add('hidden');
+  $('#micTest').onclick = testMic; $('#oMicTest').onclick = testMic;
+  $$('#oSkin button').forEach(b => b.onclick = () => { S.skin = b.dataset.v; S.lcd = SKIN_LCD[S.skin] || S.lcd; save(); applySkin(); applyLcdColor(); fillSettings(); lcdMsg('CARCASA ' + b.textContent, 2000); });
+  setTimeout(() => checkUpdate(false), 6000);
+  setInterval(() => { if (!poweredOff && document.visibilityState === 'visible') checkUpdate(false); }, 30 * 60000);
   $('#iosTipOk').onclick = () => { $('#iosTip').classList.add('hidden'); try { sessionStorage.setItem('hvsTip', '1'); } catch(e){} };
   const p = $('#ptt');
   p.addEventListener('pointerdown', e => { e.preventDefault(); try { p.setPointerCapture(e.pointerId); } catch(_){}
@@ -1825,7 +1948,7 @@ async function finishSetup(g, created){
 }
 async function openApp(code, booted){
   $('#device').classList.remove('hidden');
-  applyLcdColor(); applyKnobs(); renderEcho(); sizeLcd();
+  applySkin(); applyLcdColor(); applyKnobs(); renderEcho(); sizeLcd();
   if (document.fonts) document.fonts.ready.then(sizeLcd);
   await initIdentity();
   bind(); startNet();
@@ -1842,7 +1965,8 @@ async function openApp(code, booted){
   const inv = parseInvite(location.hash);
   if (inv) { history.replaceState(null, '', location.pathname + location.search); if (S.setupDone) { addGroup(inv.code, inv.name || 'Canal'); S.active = normCode(inv.code); save(); } else pendingInvite = inv; }
   if (!window.isSecureContext || !crypto.subtle) { document.body.innerHTML = '<div style="padding:30px">Handyvs necesita abrirse con https:// (por ejemplo desde GitHub Pages).</div>'; return; }
-  applyLcdColor();
+  applySkin(); applyLcdColor();
+  if (qs.get('u')) history.replaceState(null, '', location.pathname + location.hash);
   if (!S.setupDone || !S.groups.length) { S.setupDone = false; runSetup(); }
   else { openApp(S.active).then(() => { if (inv) setTimeout(() => lcdMsg('ENTRASTE A ' + ((S.groups.find(g => g.code === normCode(inv.code)) || {}).name || '')), 1800); }); }
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});

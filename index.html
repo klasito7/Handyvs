@@ -518,7 +518,7 @@ html{touch-action:manipulation}
   <div class="sheet-body">
     <div class="panel">
       <div class="ph">00 · VERSIÓN</div>
-      <div class="tg"><div><div class="t" id="verNow">TENÉS LA V3.0</div><div class="s" id="verInfo">Tocá buscar para ver si hay una nueva</div></div></div>
+      <div class="tg"><div><div class="t" id="verNow">TENÉS LA V3.1</div><div class="s" id="verInfo">Tocá buscar para ver si hay una nueva</div></div></div>
       <div class="lseg"><button class="lbtn" id="oUpd">BUSCAR ACTUALIZACIÓN</button></div>
       <button class="lbtn wide hidden" id="oUpdGo" style="margin-top:8px">⬇ ACTUALIZAR AHORA</button>
       <button class="lbtn wide hidden" id="oInstall" style="margin-top:8px">📲 INSTALAR COMO APP</button>
@@ -560,6 +560,16 @@ html{touch-action:manipulation}
       <div class="tg"><div><div class="t">VOLUMEN</div></div><input type="range" id="oVol" min="0.2" max="2.5" step="0.05" style="width:150px"></div>
     </div>
     <div class="panel">
+      <div class="ph">04B · PALABRAS INVENTADAS</div>
+      <div class="s" style="font-family:var(--silkfont);font-size:12px;opacity:.8;margin-bottom:8px">Cambia "LISTO", "MANTENÉ", "AL AIRE" y "SOLTÁ PARA CORTAR" por palabras sin sentido. Nombres, tiempo y distancias quedan igual.</div>
+      <div class="lseg" id="oWords"><button class="lbtn" data-v="off">NO</button><button class="lbtn" data-v="rand">AL AZAR</button><button class="lbtn" data-v="mine">LAS MÍAS</button></div>
+      <div id="myWordsBox" style="margin-top:8px">
+        <textarea id="oMyWords" rows="3" placeholder="KINKIMAN, CHURRITO, PLOFRÁN… (separadas por coma o renglón)" style="text-transform:uppercase"></textarea>
+      </div>
+      <div class="lseg" style="margin-top:8px"><button class="lbtn" id="oWordsTry">🎲 PROBAR</button></div>
+      <div class="t lcdf" id="oWordsPrev" style="font-size:16px;text-align:center;margin-top:8px;min-height:20px"></div>
+    </div>
+    <div class="panel">
       <div class="ph">05 · TRANSMISIONES</div>
       <div class="t lcdf" style="font-size:15px;margin-bottom:7px">GUARDAR HISTORIAL</div>
       <div class="lseg" id="oHist"><button class="lbtn" data-v="off">NO</button><button class="lbtn" data-v="session">SESIÓN</button><button class="lbtn" data-v="device">EN EL CELU</button></div>
@@ -588,7 +598,7 @@ html{touch-action:manipulation}
       <div class="ph">08 · AYUDA</div>
       <div class="lseg"><button class="lbtn" id="oTut">TUTORIAL</button><button class="lbtn" id="oFaq">PREGUNTAS</button></div>
     </div>
-    <div class="help" style="text-align:center">HANDYVS V3.0 · hecho para los tuyos</div>
+    <div class="help" style="text-align:center">HANDYVS V3.1 · hecho para los tuyos</div>
   </div>
   <div class="sheet-foot"><button class="key" data-close><svg><use href="#i-back"/></svg><span class="silk">VOLVER</span></button></div>
 </div></section>
@@ -628,7 +638,7 @@ const ONLINE_MS = 80000;
 const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IS_STANDALONE = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
 function setAudioSession(t){ try { if (navigator.audioSession) navigator.audioSession.type = t; } catch(e){} }
-const APP_VER = '3.0';
+const APP_VER = '3.1';
 const dbg = window.__hvs = { tx:0, rx:0, rxStart:0, rxEnd:0, buzz:0, pres:0, errors:[] };
 
 /* ---------------- Estado guardado ---------------- */
@@ -640,7 +650,7 @@ function load(){
   try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
   return Object.assign({
     uid: null, name: '', color: COLORS[0], groups: [], active: null,
-    loc: 'talk', toggle: false, fx: 'real', chirp: true, lcd: 'ambar', full: true, hist: 'session', echo: false, tutDone: false, nr: 'normal', mapStyle: 'claro', skin: 'moderno', volPtt: true, verified: {}, known: {}, idk: null, vib: true, vol: 1.2, brokers: null, setupDone: false
+    loc: 'talk', toggle: false, fx: 'real', chirp: true, lcd: 'ambar', full: true, hist: 'session', echo: false, tutDone: false, nr: 'normal', mapStyle: 'claro', skin: 'moderno', volPtt: true, words: 'off', myWords: '', verified: {}, known: {}, idk: null, vib: true, vol: 1.2, brokers: null, setupDone: false
   }, s);
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} backupState(); }
@@ -1000,6 +1010,7 @@ async function pttDown(){
   const conn = bestConn();
   if (!conn) { sfx.busy(); toast('Sin conexión con la radio. Probando de nuevo…'); conns.forEach(c=>c.kick()); return; }
   const me = tx = { txid: (Math.random()*65535)|0, seq: 0, start: 0, conn, acc:0, cnt:0, ph:0, buf:new Float32Array(CHUNK), bl:0, ready:false };
+  if (S.words !== 'off') refreshWords();
   setPtt('tx'); lightUp(); renderLcd();
   let stream;
   try { stream = await getMic(); }
@@ -1570,6 +1581,29 @@ async function renderPeer(){
   if (un) un.onclick = () => { delete S.verified[m.uid]; save(); renderPeer(); renderMembers(); };
 }
 
+/* ---------------- Palabras inventadas ---------------- */
+const SIL_A = ['KIN','PLO','ZUM','CHU','BRU','FRI','GA','TRO','PI','MO','SKA','LU','BOR','TIN','CRA','JU','ÑA','PE','ZA','FLO','GLU','TU','RRA','QUI','BLA','CHI','PAN','TOR'];
+const SIL_B = ['KI','FRI','BA','RRO','LLO','TI','MA','CHO','PO','LE','NGA','RU','SO','TE','BU','DI','NE','QUE','VI','ZO'];
+const FIN = ['MAN','TO','RRÓN','LÉ','ITO','OSO','ÑO','ZZ','NGO','LA','ÓN','RÍN','TIN','CHI','DO','PÍ'];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function inventWord(max = 9){
+  for (let i = 0; i < 20; i++) {
+    const n = Math.random() < 0.55 ? 1 : 2;
+    let w = pick(SIL_A); for (let j = 0; j < n; j++) w += pick(SIL_B); w += pick(FIN);
+    if (w.length <= max) return w;
+  }
+  return pick(SIL_A) + pick(FIN);
+}
+function myWordList(){ return String(S.myWords || '').split(/[\n,]+/).map(w => w.trim().toUpperCase()).filter(Boolean); }
+const W = {};
+function refreshWords(){
+  if (S.words === 'off') return;
+  const mine = myWordList(), get = max => (S.words === 'mine' && mine.length) ? pick(mine) : inventWord(max);
+  W.idle = get(9); W.pttIdle = get(14); W.pttTx = get(14); W.tx = get(18); W.hint = get(18);
+}
+function word(slot, normal){ if (S.words === 'off' || !S.words) return normal; if (!W[slot]) refreshWords(); return W[slot] || normal; }
+setInterval(() => { if (S.words !== 'off' && !tx && !rx.size) { refreshWords(); setPtt(); } }, 20000);
+
 /* ---------------- Pantalla LCD ---------------- */
 const COLS = 18, BCOLS = 9;
 let lvl = 0, lcdMsgQ = null, bootUntil = 0, litT = null, lastRxName = null;
@@ -1618,7 +1652,7 @@ function renderLcd(){
     const s = tx.start ? (now - tx.start) / 1000 : 0;
     l2 = tx.ready ? 'TX ' + fmtSec(s) : 'ABRIENDO';
     l3 = '' + bars(lvl, COLS - 1);
-    l4 = S.toggle ? 'TOCA PARA CORTAR' : 'SOLTA PARA CORTAR';
+    l4 = word('tx', S.toggle ? 'TOCA PARA CORTAR' : 'SOLTA PARA CORTAR');
   } else if (t) {
     l2 = (t.mark || '') + t.n;
     l3 = t.loc ? ' ' + (myPos ? 'A ' + fmtDist(dist(myPos, t.loc)) : 'CON UBICACION') : 'HABLANDO...';
@@ -1626,9 +1660,9 @@ function renderLcd(){
   } else if (!G) { l2 = 'SIN CANAL'; l3 = 'MENU > CANALES'; l4 = ''; }
   else if (!n) { l2 = blink ? 'BUSCANDO' : ''; l3 = 'SIN SEÑAL'; l4 = 'REVISA INTERNET'; }
   else {
-    l2 = 'LISTO';
+    l2 = word('idle', 'LISTO');
     const h = txHist[0];
-    l3 = h ? (h.mine ? 'ENVIADO ' : 'ULT ' + h.n + ' ') + hhmm(h.t) : (S.toggle ? 'TOCA EL PTT' : 'MANTENE EL PTT');
+    l3 = h ? (h.mine ? 'ENVIADO ' : 'ULT ' + h.n + ' ') + hhmm(h.t) : word('hint', S.toggle ? 'TOCA EL PTT' : 'MANTENE EL PTT');
     l4 = 'UBIC: ' + ({ live:'EN VIVO', talk:'AL HABLAR', manual:'CON BOTON', off:'OCULTA' }[S.loc]);
   }
   if (lcdMsgQ) { if (now > lcdMsgQ.until) lcdMsgQ = null; else if (!tx && !t) l4 = marquee(lcdMsgQ.text, COLS); }
@@ -1648,7 +1682,7 @@ function setPtt(mode){
   const talker = currentTalker();
   b.className = mode || (talker ? 'busy' : '');
   if (!mode && !bestConn()) b.classList.add('off');
-  $('#pttSub').textContent = mode === 'tx' ? 'AL AIRE' : talker ? 'OCUPADO' : (S.toggle ? 'TOCÁ' : 'MANTENÉ');
+  $('#pttSub').textContent = mode === 'tx' ? word('pttTx', 'AL AIRE') : talker ? 'OCUPADO' : word('pttIdle', S.toggle ? 'TOCÁ' : 'MANTENÉ');
 }
 function setLevel(v, color){
   lvl = v; const r = $('#pttRing'); if (!r) return;
@@ -1753,6 +1787,8 @@ function fillSettings(){
   $$('#oFxSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === S.fx));
   $$('#oLcd button').forEach(b => b.classList.toggle('on', b.dataset.v === S.lcd));
   $$('#oSkin button').forEach(b => b.classList.toggle('on', b.dataset.v === (S.skin || 'moderno')));
+  $$('#oWords button').forEach(b => b.classList.toggle('on', b.dataset.v === (S.words || 'off')));
+  $('#oMyWords').value = S.myWords || ''; $('#myWordsBox').classList.toggle('hidden', S.words !== 'mine');
   $('#verNow').textContent = 'TENÉS LA V' + APP_VER;
   $$('#oHist button').forEach(b => b.classList.toggle('on', b.dataset.v === S.hist));
   $$('#oNr button').forEach(b => b.classList.toggle('on', b.dataset.v === S.nr)); onoff('#oEcho', S.echo);
@@ -1918,6 +1954,10 @@ function bind(){
   if (bound) return; bound = true;
   bindHelp(); bindPower();
   $('#oUpd').onclick = () => checkUpdate(true);
+  $$('#oWords button').forEach(b => b.onclick = () => { S.words = b.dataset.v; save(); refreshWords(); fillSettings(); setPtt(); renderLcd();
+    lcdMsg(S.words === 'off' ? 'PALABRAS NORMALES' : S.words === 'mine' ? 'PALABRAS TUYAS' : 'PALABRAS AL AZAR', 2000); });
+  $('#oMyWords').oninput = e => { S.myWords = e.target.value.slice(0, 600); save(); refreshWords(); setPtt(); };
+  $('#oWordsTry').onclick = () => { const mine = myWordList(), list = []; for (let i = 0; i < 4; i++) list.push((S.words === 'mine' && mine.length) ? pick(mine) : inventWord(12)); $('#oWordsPrev').textContent = list.join(' · '); clickSnd(3000); };
   $('#oInstall').onclick = doInstall; $('#instGo').onclick = doInstall;
   $('#instLater').onclick = () => { $('#instTip').classList.add('hidden'); try { sessionStorage.setItem('hvsInst', '1'); } catch(e){} };
   if (installEvt) $('#oInstall').classList.remove('hidden');
